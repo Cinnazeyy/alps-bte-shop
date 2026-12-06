@@ -1,0 +1,76 @@
+.banner {
+  position: fixed;
+  z-index: 60;
+  left: $sp-4;
+  right: $sp-4;
+  bottom: $sp-4;
+  max-width: 760px;
+  margin-inline: auto;
+  background: $white;
+  color: $black;
+  border: 2px solid $black;
+  border-radius: $radius-lg;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.24);
+  max-height: calc(100vh - 2rem);
+  overflow-y: auto;
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+.inner {
+  padding: $sp-5;
+  display: flex;
+  flex-direction: column;
+  gap: $sp-4;
+}
+.text {
+  h2 {
+    font-size: $fs-h4;
+    margin-bottom: $sp-2;
+  }
+  p {
+    font-size: $fs-sm;
+    color: $gray-700;
+  }
+  a {
+    color: $black;
+    text-decoration-color: $red;
+    text-underline-offset: 3px;
+    font-weight: 700;
+  }
+}
+.demo {
+  margin-top: $sp-2;
+  font-style: italic;
+}
+.cats {
+  border: 1px solid $gray-200;
+  border-radius: $radius;
+  padding: $sp-3 $sp-4;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: $sp-2;
+  font-size: $fs-sm;
+  legend {
+    font-weight: 700;
+    padding-inline: $sp-1;
+  }
+  label {
+    display: flex;
+    gap: $sp-2;
+    align-items: flex-start;
+  }
+  input {
+    width: 20px;
+    height: 20px;
+    margin-top: 2px;
+    accent-color: $red;
+    flex: none;
+  }
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $sp-2;
+}

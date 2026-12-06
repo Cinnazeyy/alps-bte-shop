@@ -1,0 +1,15 @@
+.hex {
+  pointer-events: none;
+  overflow: visible;
+}
+.cell {
+  fill: none;
+  stroke-width: 2.25;
+  vector-effect: non-scaling-stroke;
+}
+.light .cell {
+  stroke: rgba(255, 255, 255, 0.55);
+}
+.dark .cell {
+  stroke: $gray-300;
+}

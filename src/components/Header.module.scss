@@ -1,0 +1,155 @@
+.header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  color: $white;
+  transition:
+    background-color 0.25s $ease,
+    color 0.25s $ease,
+    box-shadow 0.25s $ease;
+  &::before {
+    // soft scrim so white nav stays legible over bright photos
+    content: '';
+    position: absolute;
+    inset: 0 0 -40px;
+    background: linear-gradient(rgba(0, 0, 0, 0.45), transparent);
+    pointer-events: none;
+    transition: opacity 0.25s $ease;
+  }
+}
+.solid {
+  background: $white;
+  color: $black;
+  box-shadow: 0 1px 0 $gray-200;
+  &::before {
+    opacity: 0;
+  }
+}
+.inner {
+  @include container($container + 120px);
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: $sp-5;
+  height: $header-h;
+}
+.brand {
+  text-decoration: none;
+  flex: none;
+}
+.nav {
+  display: none;
+  gap: 0.15rem;
+  margin-left: auto;
+  @include up(xl) {
+    display: flex;
+  }
+  a {
+    position: relative;
+    padding: 0.5rem 0.7rem;
+    font-size: $fs-sm;
+    font-weight: 700;
+    text-decoration: none;
+    opacity: 0.88;
+    white-space: nowrap;
+    &::after {
+      content: '';
+      position: absolute;
+      left: 0.7rem;
+      right: 0.7rem;
+      bottom: 0.2rem;
+      height: 2px;
+      background: $red;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.2s $ease;
+    }
+    &:hover,
+    &.active {
+      opacity: 1;
+      &::after {
+        transform: scaleX(1);
+      }
+    }
+  }
+}
+.actions {
+  display: flex;
+  align-items: center;
+  gap: $sp-2;
+  margin-left: auto;
+  @include up(xl) {
+    margin-left: $sp-3;
+  }
+}
+.play {
+  display: none !important;
+  @include up(sm) {
+    display: inline-flex !important;
+  }
+}
+.burger {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  @include up(xl) {
+    display: none;
+  }
+}
+.drawer {
+  position: fixed;
+  inset: $header-h 0 0;
+  background: $white;
+  color: $black;
+  overflow-y: auto;
+  padding: $sp-5 $gutter $sp-7;
+  display: flex;
+  flex-direction: column;
+  gap: $sp-6;
+  nav {
+    display: flex;
+    flex-direction: column;
+    a {
+      padding: 0.8rem 0;
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      text-decoration: none;
+      border-bottom: 1px solid $gray-200;
+      &[aria-current='page'] {
+        color: $red;
+      }
+    }
+  }
+  &:not(.open) {
+    display: none;
+  }
+  @include up(xl) {
+    display: none !important;
+  }
+}
+.drawerFoot {
+  display: flex;
+  flex-direction: column;
+  gap: $sp-3;
+  > a {
+    width: 100%;
+  }
+}
+.iconLink {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: $radius;
+  opacity: 0.88;
+  &:hover,
+  &[aria-current='page'] {
+    opacity: 1;
+    color: $red;
+  }
+}

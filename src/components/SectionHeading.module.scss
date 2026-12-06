@@ -1,0 +1,21 @@
+.head {
+  margin-bottom: $sp-6;
+  max-width: 900px;
+}
+.lead {
+  margin-top: $sp-5;
+}
+.right {
+  margin-left: auto;
+  text-align: right;
+  .lead {
+    margin-left: auto;
+  }
+}
+.center {
+  margin-inline: auto;
+  text-align: center;
+  .lead {
+    margin-inline: auto;
+  }
+}

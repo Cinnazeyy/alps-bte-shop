@@ -1,0 +1,122 @@
+.footer {
+  position: relative;
+  overflow: hidden;
+  background: $black;
+  color: $white;
+  padding-top: $sp-8;
+}
+.hex {
+  position: absolute;
+  right: -40px;
+  top: -30px;
+  width: min(560px, 70vw);
+  opacity: 0.18;
+}
+.grid {
+  position: relative;
+  display: grid;
+  gap: $sp-6;
+  grid-template-columns: 1fr 1fr;
+  @include up(md) {
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+  }
+}
+.brand {
+  grid-column: 1 / -1;
+  @include up(md) {
+    grid-column: auto;
+  }
+  p {
+    margin: $sp-5 0;
+    max-width: 36ch;
+    color: $gray-400;
+    font-size: $fs-sm;
+  }
+}
+.socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $sp-2;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  a {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border: 1px solid $gray-700;
+    border-radius: $radius;
+    color: $gray-300;
+    transition: all 0.2s $ease;
+    &:hover {
+      color: $white;
+      border-color: $red;
+      background: $red;
+    }
+  }
+}
+.col {
+  display: flex;
+  flex-direction: column;
+  gap: $sp-3;
+  h2 {
+    @include eyebrow;
+    color: $gray-400;
+    margin-bottom: $sp-2;
+  }
+  a,
+  .linkBtn {
+    color: $gray-200;
+    text-decoration: none;
+    font-size: $fs-sm;
+    text-align: left;
+    &:hover {
+      color: $white;
+      text-decoration: underline;
+      text-decoration-color: $red;
+      text-underline-offset: 4px;
+    }
+  }
+}
+.bottom {
+  position: relative;
+  margin-top: $sp-7;
+  padding-block: $sp-5 $sp-6;
+  border-top: 1px solid $gray-800;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: $sp-5;
+  color: $gray-300;
+}
+.lang {
+  align-self: flex-start;
+  // line the trigger's text up with the container edge
+  margin-left: -0.6rem;
+}
+.legal {
+  font-size: $fs-xs;
+  color: $gray-400;
+  display: flex;
+  flex-direction: column;
+  gap: $sp-1;
+  max-width: 90ch;
+}
+.legalLinks {
+  display: flex;
+  gap: $sp-4;
+  @include up(md) {
+    justify-content: flex-end;
+  }
+  a {
+    color: $gray-400;
+  }
+}
+
+.linkBtn {
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}

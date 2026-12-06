@@ -1,0 +1,42 @@
+.hero {
+  position: relative;
+  overflow: hidden;
+  background: $black;
+  color: $white;
+  padding: calc(#{$header-h} + #{$sp-7}) 0 $sp-7;
+  @include up(md) {
+    padding-bottom: $sp-8;
+  }
+}
+.bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.38;
+}
+.hex {
+  position: absolute;
+  right: -60px;
+  top: 50%;
+  translate: 0 -50%;
+  width: min(620px, 80vw);
+  opacity: 0.5;
+  @include down(md) {
+    opacity: 0.22;
+  }
+}
+.inner {
+  position: relative;
+  h1 {
+    max-width: 16ch;
+  }
+}
+.lead {
+  margin-top: $sp-5;
+  color: $gray-200 !important;
+}
+.extra {
+  margin-top: $sp-6;
+}

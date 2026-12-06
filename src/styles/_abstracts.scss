@@ -1,0 +1,123 @@
+// Design tokens + mixins. Injected into every SCSS file via vite.config.ts —
+// keep this file free of CSS output (variables, functions and mixins only).
+@use 'sass:map';
+@use 'sass:math';
+
+// ---- Colour (DESIGN.md §2: strict grayscale + Alps Red) -------------------
+$red: #d0252b;
+$red-dark: #a91c21;
+$black: #000;
+$white: #fff;
+$gray-50: #f7f7f7;
+$gray-100: #efefef;
+$gray-200: #e2e2e2;
+$gray-300: #c9c9c9;
+$gray-400: #9d9d9d;
+$gray-500: #717171;
+$gray-600: #4d4d4d;
+$gray-700: #2f2f2f;
+$gray-800: #1d1d1d;
+$gray-900: #121212;
+
+// ---- Type (DESIGN.md §3: Inter 800/700/400, golden-ratio scale) ----------
+$phi: 1.618;
+$font: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+$fs-xs: 0.8125rem;
+$fs-sm: 0.875rem;
+$fs-base: 1rem;
+$fs-md: 1.125rem;
+$fs-lg: 1.375rem;
+// heading sizes follow ~φ steps, clamped for small screens
+$fs-h4: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+$fs-h3: clamp(1.5rem, 1.2rem + 1vw, 1.95rem);
+$fs-h2: clamp(2rem, 1.4rem + 2.2vw, 3.15rem);
+$fs-h1: clamp(2.6rem, 1.6rem + 4.4vw, 5.1rem);
+
+// ---- Spacing (φ-ish rhythm) -----------------------------------------------
+$sp-1: 0.25rem;
+$sp-2: 0.5rem;
+$sp-3: 0.75rem;
+$sp-4: 1rem;
+$sp-5: 1.618rem;
+$sp-6: 2.618rem;
+$sp-7: 4.236rem;
+$sp-8: 6.854rem;
+$section-y: clamp(4rem, 3rem + 5vw, 8rem);
+
+$container: 1280px;
+$container-narrow: 820px;
+$gutter: clamp(1rem, 0.5rem + 2.5vw, 2.5rem);
+$radius: 4px;
+$radius-lg: 8px;
+$header-h: 72px;
+$ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+// ---- Breakpoints ------------------------------------------------------------
+$bp: (
+  sm: 560px,
+  md: 820px,
+  lg: 1080px,
+  xl: 1320px,
+);
+
+@mixin up($key) {
+  @media (min-width: map.get($bp, $key)) {
+    @content;
+  }
+}
+@mixin down($key) {
+  @media (max-width: (map.get($bp, $key) - 1px)) {
+    @content;
+  }
+}
+
+@mixin container($max: $container) {
+  width: 100%;
+  max-width: $max + 2 * 40px;
+  margin-inline: auto;
+  padding-inline: $gutter;
+}
+
+@mixin focus-ring {
+  outline: 2px solid $red;
+  outline-offset: 3px;
+}
+
+@mixin eyebrow {
+  font-size: $fs-xs;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+@mixin visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+// DESIGN.md §5 — Heading highlight bar.
+// Bar height = cap height of the text (Inter cap height ≈ 0.727em), shifted
+// down by half that height. Flush on the aligned side, extended on the other.
+// Works on an inline element and survives line wraps (box-decoration-break).
+$hl-cap: 0.727em;
+$hl-ext: 0.28em;
+@mixin heading-bar($side: left) {
+  // The inline content box starts ~0.242em above cap top for Inter.
+  $top: 0.242em + math.div($hl-cap, 2);
+  background-image: linear-gradient($red, $red);
+  background-repeat: no-repeat;
+  background-size: 100% $hl-cap;
+  background-position: 0 $top;
+  padding-bottom: 0.16em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  @if $side == left {
+    padding-right: $hl-ext;
+  } @else {
+    padding-left: $hl-ext;
+  }
+}
