@@ -279,7 +279,7 @@ export default function Konto() {
             <h2 id="k-inv" className={styles.cardTitle}>
               Rechnungen
             </h2>
-            <div className="table-wrap" tabIndex={0} role="region" aria-label="Rechnungen">
+            <div className="table-wrap" tabIndex={0} role="region" aria-label="Rechnungstabelle">
               <table className="table">
                 <caption>Deine Rechnungen (Demo-Daten)</caption>
                 <thead>

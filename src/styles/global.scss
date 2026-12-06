@@ -39,6 +39,8 @@ h4 {
   line-height: 1.08;
   letter-spacing: -0.02em;
   text-wrap: balance;
+  overflow-wrap: break-word;
+  hyphens: auto;
 }
 h1 {
   font-size: $fs-h1;
@@ -242,6 +244,7 @@ h1[tabindex='-1']:focus {
 
 /** Accessible, horizontally scrollable data table. Wrap <table> in .table-wrap. */
 .table-wrap {
+  position: relative; // contain absolutely positioned .visually-hidden children
   overflow-x: auto;
   max-width: 100%;
   border: 1px solid $gray-200;

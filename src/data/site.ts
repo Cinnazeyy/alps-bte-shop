@@ -11,7 +11,8 @@ export const VEREIN = {
   representative: 'Leon Louis Johannes Graber',
   representativeRole: 'Obmann',
   address: {
-    co: 'c/o Leon Louis Johannes Graber',
+    // Zustellanschrift laut Vereinsregister (dort: c/o Nikola Luca Satrapa – Name ohne Zustimmung nicht veröffentlicht)
+    co: 'Verein Alps BTE',
     street: 'Montleartstraße 1B/5/22',
     zip: '1140',
     city: 'Wien',

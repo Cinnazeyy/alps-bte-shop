@@ -1,0 +1,652 @@
+// Über uns & Marken
+
+.anchor {
+  scroll-margin-top: $header-h;
+}
+
+.text {
+  display: grid;
+  gap: $sp-4;
+  max-width: 62ch;
+  color: $gray-700;
+  font-size: $fs-md;
+  line-height: 1.7;
+  a {
+    color: $black;
+    font-weight: 700;
+    text-decoration-color: $red;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+  }
+}
+
+.note {
+  margin-top: $sp-5;
+  font-size: $fs-sm;
+  color: $gray-600;
+  max-width: 90ch;
+  a {
+    color: $black;
+    font-weight: 700;
+    text-decoration-color: $red;
+    text-underline-offset: 3px;
+  }
+}
+
+.smallH {
+  font-size: $fs-sm;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: $gray-600;
+  margin-bottom: $sp-4;
+}
+.spaced {
+  margin-top: $sp-7;
+}
+
+// ---- in-page navigation in hero -------------------------------------------
+.toc ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: $sp-2;
+}
+.toc a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: $sp-2 $sp-4;
+  border: 1px solid $gray-500;
+  border-radius: 999px;
+  color: $white;
+  font-size: $fs-sm;
+  font-weight: 700;
+  text-decoration: none;
+  transition: border-color 0.2s $ease, background 0.2s $ease;
+  &:hover {
+    border-color: $white;
+    background: rgba(255, 255, 255, 0.08);
+  }
+}
+
+// ---- story + timeline ---------------------------------------------------------
+.storyGrid {
+  display: grid;
+  gap: $sp-7;
+  @include up(lg) {
+    grid-template-columns: 1.3fr 1fr;
+    align-items: start;
+  }
+}
+.storyImg {
+  margin-top: $sp-6;
+}
+.timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-left: 2px solid $gray-200;
+  li {
+    position: relative;
+    padding: 0 0 $sp-5 $sp-5;
+    &::before {
+      content: '';
+      position: absolute;
+      left: -7px;
+      top: 0.35em;
+      width: 12px;
+      height: 12px;
+      // pointy-top hexagon dot
+      clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+      background: $red;
+    }
+    &:last-child {
+      padding-bottom: 0;
+    }
+  }
+  p {
+    color: $gray-700;
+  }
+}
+.when {
+  display: block;
+  font-weight: 800;
+  font-size: $fs-lg;
+  letter-spacing: -0.02em;
+  margin-bottom: $sp-1;
+}
+
+// ---- mission pillars ----------------------------------------------------------
+.pillars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: $sp-5;
+  @include up(sm) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  @include up(lg) {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  li {
+    border-top: 2px solid $red;
+    padding-top: $sp-4;
+  }
+  svg {
+    width: 28px;
+    height: 28px;
+    color: $white;
+    margin-bottom: $sp-3;
+  }
+  h3 {
+    font-size: $fs-h4;
+    margin-bottom: $sp-2;
+  }
+  p {
+    color: $gray-300;
+  }
+}
+
+// ---- verein --------------------------------------------------------------------
+.split {
+  display: grid;
+  gap: $sp-6;
+  @include up(lg) {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+}
+.facts {
+  margin: 0;
+  border: 1px solid $gray-200;
+  border-top: 4px solid $black;
+  border-radius: $radius;
+  > div {
+    display: grid;
+    gap: $sp-1;
+    padding: $sp-3 $sp-4;
+    border-top: 1px solid $gray-200;
+    &:first-child {
+      border-top: 0;
+    }
+    @include up(sm) {
+      grid-template-columns: 170px minmax(0, 1fr);
+      gap: $sp-4;
+    }
+  }
+  dt {
+    font-weight: 700;
+    font-size: $fs-sm;
+  }
+  dd {
+    margin: 0;
+    color: $gray-700;
+    font-size: $fs-sm;
+    overflow-wrap: anywhere;
+  }
+}
+
+// ---- Aufgabe-0 cards -------------------------------------------------------------
+.cards {
+  display: grid;
+  gap: $sp-4;
+  @include up(md) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  @include up(lg) {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+.card {
+  background: $white;
+  border: 1px solid $gray-200;
+  border-radius: $radius-lg;
+  padding: $sp-5;
+  display: grid;
+  align-content: start;
+  gap: $sp-3;
+  color: $gray-700;
+  font-size: $fs-sm;
+  h3 {
+    font-size: $fs-h4;
+    color: $black;
+  }
+  ul {
+    margin: 0;
+    padding-left: 1.2em;
+    display: grid;
+    gap: $sp-2;
+  }
+  .note {
+    margin-top: 0;
+  }
+}
+.cardWide {
+  @include up(md) {
+    grid-column: 1 / -1;
+  }
+}
+.planList {
+  @include up(md) {
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: $sp-6 !important;
+  }
+}
+.cardLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $sp-5;
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: $sp-2;
+    min-height: 32px;
+    color: $black;
+    font-weight: 700;
+    text-decoration: none;
+    border-bottom: 2px solid $red;
+    svg {
+      width: 16px;
+      height: 16px;
+    }
+    &:hover {
+      color: $red-dark;
+    }
+  }
+}
+
+// ---- marks ---------------------------------------------------------------------------
+.status {
+  margin-bottom: $sp-6;
+  padding: $sp-4;
+  border-left: 4px solid $red;
+  background: $gray-50;
+  font-size: $fs-sm;
+  color: $gray-800;
+  max-width: 90ch;
+}
+.mark {
+  display: grid;
+  gap: $sp-5;
+  padding-block: $sp-6;
+  border-top: 1px solid $gray-200;
+  @include up(lg) {
+    grid-template-columns: 1fr 1.1fr;
+    gap: $sp-7;
+    align-items: start;
+  }
+}
+.markType {
+  @include eyebrow;
+  display: block;
+  color: $red-dark;
+  margin-bottom: $sp-2;
+}
+.markText {
+  h3 {
+    margin-bottom: $sp-4;
+  }
+  dl {
+    margin: 0;
+    display: grid;
+    gap: $sp-1;
+  }
+  dt {
+    font-weight: 700;
+    margin-top: $sp-3;
+    &:first-child {
+      margin-top: 0;
+    }
+  }
+  dd {
+    margin: 0;
+    color: $gray-700;
+  }
+  sup {
+    line-height: 0;
+  }
+}
+.markVisual {
+  display: grid;
+  gap: $sp-3;
+}
+.visualCaption {
+  font-size: $fs-xs;
+  color: $gray-600;
+}
+.specimen {
+  margin: 0;
+  border-radius: $radius-lg;
+  display: grid;
+  place-items: center;
+  padding: $sp-6 $sp-4;
+  min-height: 220px;
+  figcaption {
+    margin-top: $sp-3;
+    font-size: $fs-xs;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  img {
+    width: 110px;
+    height: auto;
+  }
+}
+.specimenLight {
+  background: $white;
+  border: 1px solid $gray-200;
+  color: $black;
+  figcaption {
+    color: $gray-600;
+  }
+}
+.specimenDark {
+  background: $black;
+  color: $white;
+  figcaption {
+    color: $gray-300;
+  }
+}
+
+.wordmark {
+  font-family: $font;
+  font-weight: 800;
+  font-size: clamp(2.4rem, 1.4rem + 6vw, 5.5rem);
+  letter-spacing: -0.04em;
+  line-height: 1;
+  white-space: nowrap;
+  span {
+    color: $red;
+  }
+}
+.variants {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: $sp-2;
+  li {
+    display: grid;
+    place-items: center;
+    min-height: 72px;
+    padding: $sp-2;
+    border: 1px solid $gray-200;
+    border-radius: $radius;
+    font-size: clamp(1rem, 0.8rem + 1vw, 1.4rem);
+    text-align: center;
+  }
+}
+.variantSerif {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-style: italic;
+}
+.variantMono {
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+}
+.variantDark {
+  background: $black;
+  color: $white;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  border-color: $black !important;
+}
+
+.logoPair {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: $sp-3;
+}
+
+.swatch {
+  border: 1px solid $gray-200;
+  border-radius: $radius-lg;
+  overflow: hidden;
+  @include up(sm) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.swatchColor {
+  background: $red;
+  min-height: 200px;
+}
+.swatchValues {
+  margin: 0;
+  padding: $sp-4 $sp-5;
+  display: grid;
+  align-content: center;
+  gap: $sp-3;
+  > div {
+    display: flex;
+    justify-content: space-between;
+    gap: $sp-4;
+    border-bottom: 1px solid $gray-200;
+    padding-bottom: $sp-2;
+    &:last-child {
+      border-bottom: 0;
+    }
+  }
+  dt {
+    font-weight: 700;
+    font-size: $fs-sm;
+  }
+  dd {
+    margin: 0;
+    font-size: $fs-sm;
+  }
+}
+.inUse {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: $sp-4;
+  padding: $sp-4 $sp-5;
+  border: 1px solid $gray-200;
+  border-radius: $radius-lg;
+}
+.inUseHeading {
+  font-weight: 800;
+  font-size: $fs-h4;
+  letter-spacing: -0.02em;
+}
+.inUseBtn {
+  display: inline-block;
+  padding: $sp-2 $sp-4;
+  background: $red;
+  color: $white;
+  font-weight: 700;
+  font-size: $fs-sm;
+  border-radius: $radius;
+}
+
+// ---- nizza table ----------------------------------------------------------------------
+.cls {
+  display: block;
+  font-size: $fs-h4;
+  font-weight: 800;
+  color: $black;
+}
+.clsTitle {
+  display: block;
+  font-weight: 400;
+  font-size: $fs-xs;
+  color: $gray-600;
+  min-width: 12ch;
+  white-space: normal;
+}
+
+// ---- research ----------------------------------------------------------------------------
+.researchGrid {
+  display: grid;
+  gap: $sp-6;
+  @include up(md) {
+    grid-template-columns: 1fr 1fr;
+  }
+  @include up(lg) {
+    grid-template-columns: 1fr 1fr 1.3fr;
+  }
+}
+.dbList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: $sp-3;
+  li {
+    display: grid;
+    gap: 2px;
+  }
+  a {
+    font-weight: 700;
+    color: $black;
+    text-decoration-color: $red;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+  }
+  span {
+    font-size: $fs-sm;
+    color: $gray-600;
+  }
+}
+.tags {
+  list-style: none;
+  margin: 0 0 $sp-5;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: $sp-2;
+  li {
+    padding: $sp-1 $sp-3;
+    border: 1px solid $gray-300;
+    border-radius: 999px;
+    font-size: $fs-sm;
+    font-weight: 700;
+  }
+}
+.result {
+  padding: $sp-5;
+  background: $gray-50;
+  border-left: 4px solid $red;
+  border-radius: $radius;
+  display: grid;
+  gap: $sp-3;
+  align-content: start;
+  color: $gray-800;
+  h3 {
+    margin-bottom: 0;
+  }
+}
+.boundaries {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: $sp-4;
+  @include up(md) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  li {
+    border: 1px solid $gray-200;
+    border-radius: $radius-lg;
+    padding: $sp-5;
+  }
+  h4 {
+    font-size: $fs-md;
+    margin-bottom: $sp-2;
+  }
+  p {
+    color: $gray-700;
+    font-size: $fs-sm;
+  }
+}
+
+// ---- team -------------------------------------------------------------------------------------
+.team {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: $sp-4;
+  @include up(sm) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  @include up(lg) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  li {
+    background: $white;
+    border: 1px solid $gray-200;
+    border-radius: $radius-lg;
+    padding: $sp-5;
+  }
+  svg {
+    width: 24px;
+    height: 24px;
+    color: $red-dark;
+    margin-bottom: $sp-3;
+  }
+  h3 {
+    font-size: $fs-md;
+    margin-bottom: $sp-2;
+  }
+  p {
+    color: $gray-700;
+    font-size: $fs-sm;
+  }
+}
+.who {
+  font-weight: 700;
+  color: $black !important;
+  margin-bottom: $sp-1;
+}
+
+// ---- final CTA ----------------------------------------------------------------------------------
+.final {
+  position: relative;
+  overflow: hidden;
+  background: $black;
+  color: $white;
+  padding-block: $sp-8;
+}
+.finalHex {
+  position: absolute;
+  left: -40px;
+  bottom: -40px;
+  width: min(520px, 70vw);
+  opacity: 0.35;
+}
+.finalInner {
+  position: relative;
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  :global(.hl) {
+    @include heading-bar(right);
+    padding-right: 0;
+  }
+  :global(.lead) {
+    margin-top: $sp-5;
+    color: $gray-200;
+  }
+}
+.finalCtas {
+  margin-top: $sp-6;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: $sp-3;
+}
+.disclaimer {
+  margin-top: $sp-6;
+  max-width: 70ch;
+  font-size: $fs-xs;
+  color: $gray-400;
+}

@@ -1,0 +1,133 @@
+// FAQ
+
+.jump ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: $sp-2;
+}
+.jump a {
+  display: inline-flex;
+  align-items: center;
+  gap: $sp-1;
+  min-height: 44px;
+  padding: $sp-2 $sp-5;
+  border: 1px solid $gray-500;
+  border-radius: 999px;
+  color: $white;
+  font-weight: 700;
+  text-decoration: none;
+  transition: border-color 0.2s $ease, background 0.2s $ease;
+  &:hover {
+    border-color: $white;
+    background: rgba(255, 255, 255, 0.08);
+  }
+}
+.count {
+  font-weight: 400;
+  color: $gray-300;
+}
+
+.grid {
+  display: grid;
+  gap: $sp-5;
+  @include up(lg) {
+    grid-template-columns: minmax(260px, 1fr) 2fr;
+    gap: $sp-7;
+    align-items: start;
+  }
+}
+.side {
+  @include up(lg) {
+    position: sticky;
+    top: $header-h + 24px;
+  }
+  // SectionHeading has a large bottom margin; tighten inside the sidebar
+  > header {
+    margin-bottom: $sp-5;
+  }
+}
+
+.more {
+  border-left: 2px solid $red;
+  padding-left: $sp-4;
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: $sp-1;
+  }
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: $sp-2;
+    min-height: 32px;
+    color: $black;
+    font-weight: 700;
+    font-size: $fs-sm;
+    text-decoration: none;
+    svg {
+      width: 16px;
+      height: 16px;
+      flex: none;
+      color: $red-dark;
+    }
+    &:hover {
+      text-decoration: underline;
+      text-decoration-color: $red;
+      text-underline-offset: 4px;
+    }
+  }
+}
+.moreH {
+  @include eyebrow;
+  color: $gray-600;
+  margin-bottom: $sp-2;
+}
+
+// ---- final CTA (pattern from the Alps BTE website) -----------------------------
+.final {
+  position: relative;
+  overflow: hidden;
+  background: $black;
+  color: $white;
+  padding-block: $sp-8;
+}
+.finalHex {
+  position: absolute;
+  left: -40px;
+  bottom: -40px;
+  width: min(520px, 70vw);
+  opacity: 0.35;
+}
+.finalInner {
+  position: relative;
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  :global(.hl) {
+    @include heading-bar(right);
+    padding-right: 0;
+  }
+  :global(.lead) {
+    margin-top: $sp-5;
+    color: $gray-200;
+  }
+}
+.finalCtas {
+  margin-top: $sp-6;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: $sp-3;
+}
+.disclaimer {
+  margin-top: $sp-6;
+  max-width: 70ch;
+  font-size: $fs-xs;
+  color: $gray-400;
+}

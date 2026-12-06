@@ -319,7 +319,6 @@ export default function Home() {
                     type="button"
                     className={styles.thumb}
                     onClick={() => setLb(i)}
-                    aria-label={`${g.place} vergrößern`}
                     aria-haspopup="dialog"
                   >
                     <img src={g.src} width={g.w} height={g.h} alt={g.alt} loading="lazy" decoding="async" />
@@ -327,6 +326,7 @@ export default function Home() {
                       Community-Build
                     </span>
                     <Expand aria-hidden="true" className={styles.expand} />
+                    <span className="visually-hidden">{g.place} vergrößern</span>
                   </button>
                   <figcaption>
                     <strong>{g.place}</strong> · Beispiel aus dem Community-Server – nicht im Produkt enthalten.
