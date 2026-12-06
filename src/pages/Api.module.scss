@@ -17,3 +17,17 @@
   font-size: $fs-sm;
   line-height: 1.5;
 }
+.figure {
+  margin: $sp-5 0;
+  img {
+    width: 100%;
+    height: auto;
+    border-radius: $radius-lg;
+    background: $gray-100;
+  }
+  figcaption {
+    margin-top: $sp-2;
+    font-size: $fs-xs;
+    color: $gray-600;
+  }
+}

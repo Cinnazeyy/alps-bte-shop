@@ -14,7 +14,19 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: 0.38;
+  object-position: center 35%;
+}
+// Contrast guard (WCAG 1.4.3): white text needs a background no brighter than
+// ~#787878. Black at ≥ 0.6 alpha over the brightest pixel (white snow/sky) gives
+// ≤ #666, i.e. ≥ 5.7:1 for white and ≥ 4.6:1 for the #e2e2e2 lead text.
+.scrim {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.66);
+  @include up(md) {
+    // text sits in the left ~65 %; the right side may show more of the photo
+    background: linear-gradient(90deg, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0.66) 65%, rgba(0, 0, 0, 0.4) 100%);
+  }
 }
 .hex {
   position: absolute;
@@ -22,7 +34,7 @@
   top: 50%;
   translate: 0 -50%;
   width: min(620px, 80vw);
-  opacity: 0.5;
+  opacity: 0.35;
   @include down(md) {
     opacity: 0.22;
   }

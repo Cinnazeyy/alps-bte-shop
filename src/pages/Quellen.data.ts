@@ -55,16 +55,18 @@ export const GEO_SOURCES: { source: string; use: string; license: string; key: L
 ];
 
 const BUILD = '© Alps BTE / Builder:innen der Community; Nutzungsrechte vom Verein eingeräumt';
+const TERRAIN = '© Alps BTE, eigene Screenshots des mit Alps BTE Terrain generierten Geländes; zugrunde liegende Geodaten siehe Tabelle oben (u. a. © swisstopo, © OpenStreetMap contributors)';
 
 export const MEDIA: { medium: string; type: string; rights: string; key?: LicenseKey }[] = [
   { medium: 'Logo „Cube im Hexagon“ (/img/logo/logo.webp)', type: 'Grafik', rights: '© Alps BTE, alle Rechte vorbehalten' },
   { medium: 'Favicon (/favicon.ico)', type: 'Grafik', rights: '© Alps BTE' },
   { medium: 'Hexagon-Muster, Hervorhebungsbalken, Markengrafiken', type: 'Grafik (SVG/CSS)', rights: '© Alps BTE, eigene Gestaltung' },
-  { medium: 'Startseite: Stadt bei Sonnenuntergang (/img/home/hero.webp)', type: 'Bild (Screenshot)', rights: BUILD, key: 'minecraft' },
+  { medium: 'Startseite: Doldenhorn (/img/terrain/doldenhorn.webp)', type: 'Bild (Screenshot)', rights: TERRAIN, key: 'minecraft' },
+  { medium: 'Produktseite: Kranzberg, Vaduz, Waldhang, Waldlichtung (/img/terrain/kranzberg.webp, vaduz1.webp, wald3.webp, wald1.webp)', type: 'Bild (Screenshot)', rights: TERRAIN, key: 'minecraft' },
+  { medium: 'API-Seite: Vaduz (/img/terrain/vaduz2.webp)', type: 'Bild (Screenshot)', rights: TERRAIN, key: 'minecraft' },
   { medium: 'Wiener Rathaus (/img/gallery/wien/0.webp)', type: 'Bild (Screenshot)', rights: BUILD, key: 'minecraft' },
   { medium: 'Kapellbrücke Luzern (/img/gallery/luzern/3.webp)', type: 'Bild (Screenshot)', rights: BUILD, key: 'minecraft' },
   { medium: 'Hallstatt (/img/gallery/oesterreich/1.webp)', type: 'Bild (Screenshot)', rights: BUILD, key: 'minecraft' },
-  { medium: 'Schloss Schönbrunn (/img/gallery/wien/7.webp)', type: 'Bild (Screenshot)', rights: BUILD, key: 'minecraft' },
   { medium: 'Schrift Inter (selbst gehostet)', type: 'Schrift', rights: '© Rasmus Andersson, SIL OFL 1.1', key: 'ofl' },
   { medium: 'Icons (lucide-react)', type: 'Grafik (SVG)', rights: '© Lucide Contributors, ISC', key: 'isc' },
   { medium: 'Texte aller Seiten', type: 'Text', rights: '© Alps BTE, eigene Texte' },

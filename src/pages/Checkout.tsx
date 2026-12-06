@@ -7,10 +7,9 @@ import { EMAILS, PRODUCT, VEREIN, eur } from '@/data/site';
 import { usePageTitle } from '@/hooks/usePageTitle';
 import styles from './Checkout.module.scss';
 
-const COUNTRIES = ['Österreich', 'Deutschland', 'Anderes EU-Land', 'Schweiz', 'Liechtenstein'];
-/** Single price for everyone: 15 € incl. 20 % USt. */
-const VAT = Math.round((PRODUCT.priceEUR - PRODUCT.priceEUR / 1.2) * 100) / 100;
-const PRICE = { total: eur(PRODUCT.priceEUR), tax: `inkl. ${eur(VAT)} USt. (20 %)` };
+const COUNTRIES = ['Österreich', 'Deutschland', 'Anderes EU-Land'] as const;
+/** One-time price for everyone. The Verein is a Kleinunternehmer, so no USt. is calculated. */
+const TOTAL = eur(PRODUCT.priceEUR);
 
 /** Fake API key, random, generated locally, never sent anywhere. */
 function demoKey() {
@@ -31,6 +30,10 @@ const FAGG =
 interface Form {
   email: string;
   name: string;
+  company: string;
+  street: string;
+  zip: string;
+  city: string;
   country: string;
   payment: string;
   agb: boolean;
@@ -46,12 +49,37 @@ function validate(f: Form): FieldError[] {
   else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.email.trim()))
     e.push({ id: 'co-email', msg: 'Gib eine gültige E-Mail-Adresse ein, z. B. name@beispiel.at.' });
   if (!f.name.trim()) e.push({ id: 'co-name', msg: 'Gib deinen Namen ein.' });
+  if (!f.street.trim()) e.push({ id: 'co-street', msg: 'Gib Straße und Hausnummer ein.' });
+  if (!f.zip.trim()) e.push({ id: 'co-zip', msg: 'Gib deine Postleitzahl ein.' });
+  if (!f.city.trim()) e.push({ id: 'co-city', msg: 'Gib deinen Ort ein.' });
   if (!f.payment) e.push({ id: 'pay-card', msg: 'Wähle eine Zahlungsart.' });
   if (!f.agb) e.push({ id: 'co-agb', msg: 'Bitte akzeptiere die Lizenz- und Nutzungsbedingungen (AGB).' });
   if (!f.privacy) e.push({ id: 'co-privacy', msg: 'Bitte bestätige, dass du die Datenschutzerklärung gelesen hast.' });
   if (!f.fagg)
     e.push({ id: 'co-fagg', msg: 'Bitte bestätige die Zustimmung zum sofortigen Leistungsbeginn.' });
   return e;
+}
+
+/** Billing address lines for the order overview and the confirmation. */
+function BillingAddress({ form }: { form: Form }) {
+  const company = form.company.trim();
+  return (
+    <address>
+      {company && (
+        <>
+          {company}
+          <br />
+        </>
+      )}
+      {form.name.trim()}
+      <br />
+      {form.street.trim()}
+      <br />
+      {form.zip.trim()} {form.city.trim()}
+      <br />
+      {form.country}
+    </address>
+  );
 }
 
 /** Checkbox row with inline error wired via aria-describedby. */
@@ -105,6 +133,10 @@ export default function Checkout() {
   const [form, setForm] = useState<Form>({
     email: '',
     name: '',
+    company: '',
+    street: '',
+    zip: '',
+    city: '',
     country: COUNTRIES[0],
     payment: '',
     agb: false,
@@ -121,6 +153,9 @@ export default function Checkout() {
 
   const errors = showErrors ? validate(form) : [];
   const err = (id: string) => errors.find((e) => e.id === id)?.msg;
+  const hasBillingAddress = Boolean(
+    form.name.trim() && form.street.trim() && form.zip.trim() && form.city.trim(),
+  );
 
   useEffect(() => {
     if (errorTick) summaryRef.current?.focus();
@@ -143,7 +178,7 @@ export default function Checkout() {
     setOrder({
       no: `DEMO-2026-${String((n[0] % 9999) + 1).padStart(4, '0')}`,
       key: demoKey(),
-      total: price.total,
+      total: TOTAL,
       email: form.email.trim(),
     });
   };
@@ -153,7 +188,6 @@ export default function Checkout() {
     document.getElementById(id)?.focus();
   };
 
-  const price = PRICE;
   const emailDesc = ['co-email-hint', err('co-email') && 'co-email-error'].filter(Boolean).join(' ');
 
   return (
@@ -193,6 +227,13 @@ export default function Checkout() {
                     </dd>
                   </div>
                 </dl>
+                <p className={styles.small}>{PRODUCT.vatNote}</p>
+                {hasBillingAddress && (
+                  <div className={styles.address}>
+                    <h3 className={styles.addressTitle}>Rechnungsadresse</h3>
+                    <BillingAddress form={form} />
+                  </div>
+                )}
                 <p>
                   Installer und Anleitung findest du auf der <Link to="/produkt">Produktseite</Link>.
                 </p>
@@ -200,6 +241,10 @@ export default function Checkout() {
                   In der echten Version erhältst du an <strong>{order.email}</strong> eine Bestätigung per E-Mail
                   (dauerhafter Datenträger) mit Vertragsinhalt, API-Key, Widerrufsbelehrung und
                   Muster-Widerrufsformular. <strong>Demo: Es wurde nichts gesendet</strong> und keine Zahlung ausgeführt.
+                </p>
+                <p className={styles.small}>
+                  <strong>Widerruf:</strong> Für die Erklärung eines Widerrufs steht dir unsere{' '}
+                  <Link to="/widerruf">Online-Widerrufsfunktion</Link> zur Verfügung.
                 </p>
               </div>
             )}
@@ -254,76 +299,154 @@ export default function Checkout() {
                 )}
               </div>
 
-              <div className="field">
-                <label htmlFor="co-name">
-                  Name<span aria-hidden="true"> *</span>
-                </label>
-                <input
-                  id="co-name"
-                  autoComplete="name"
-                  required
-                  value={form.name}
-                  onChange={(e) => set('name', e.target.value)}
-                  aria-invalid={err('co-name') ? true : undefined}
-                  aria-describedby={err('co-name') ? 'co-name-error' : undefined}
-                />
-                {err('co-name') && (
-                  <span id="co-name-error" className="field-error">
-                    {err('co-name')}
-                  </span>
-                )}
-              </div>
+              <fieldset className={styles.fieldset}>
+                <legend>Rechnungsadresse</legend>
 
-              <div className="field">
-                <label htmlFor="co-country">
-                  Land<span aria-hidden="true"> *</span>
-                </label>
-                <select
-                  id="co-country"
-                  autoComplete="country-name"
-                  required
-                  value={form.country}
-                  onChange={(e) => set('country', e.target.value)}
-                  aria-describedby="co-country-hint"
-                >
-                  {COUNTRIES.map((c) => (
-                    <option key={c}>{c}</option>
-                  ))}
-                </select>
-                <span id="co-country-hint" className="field-hint">
-                  Für die Rechnungsangabe. Preis: {price.total}, {price.tax}.
-                </span>
-              </div>
+                <div className="field">
+                  <label htmlFor="co-name">
+                    Name<span aria-hidden="true"> *</span>
+                  </label>
+                  <input
+                    id="co-name"
+                    autoComplete="name"
+                    required
+                    value={form.name}
+                    onChange={(e) => set('name', e.target.value)}
+                    aria-invalid={err('co-name') ? true : undefined}
+                    aria-describedby={err('co-name') ? 'co-name-error' : undefined}
+                  />
+                  {err('co-name') && (
+                    <span id="co-name-error" className="field-error">
+                      {err('co-name')}
+                    </span>
+                  )}
+                </div>
+
+                <div className="field">
+                  <label htmlFor="co-company">
+                    Firma <span className={styles.optional}>(optional)</span>
+                  </label>
+                  <input
+                    id="co-company"
+                    autoComplete="organization"
+                    value={form.company}
+                    onChange={(e) => set('company', e.target.value)}
+                  />
+                </div>
+
+                <div className="field">
+                  <label htmlFor="co-street">
+                    Straße und Hausnummer<span aria-hidden="true"> *</span>
+                  </label>
+                  <input
+                    id="co-street"
+                    autoComplete="street-address"
+                    required
+                    value={form.street}
+                    onChange={(e) => set('street', e.target.value)}
+                    aria-invalid={err('co-street') ? true : undefined}
+                    aria-describedby={err('co-street') ? 'co-street-error' : undefined}
+                  />
+                  {err('co-street') && (
+                    <span id="co-street-error" className="field-error">
+                      {err('co-street')}
+                    </span>
+                  )}
+                </div>
+
+                <div className={styles.addressRow}>
+                  <div className="field">
+                    <label htmlFor="co-zip">
+                      Postleitzahl<span aria-hidden="true"> *</span>
+                    </label>
+                    <input
+                      id="co-zip"
+                      autoComplete="postal-code"
+                      required
+                      value={form.zip}
+                      onChange={(e) => set('zip', e.target.value)}
+                      aria-invalid={err('co-zip') ? true : undefined}
+                      aria-describedby={err('co-zip') ? 'co-zip-error' : undefined}
+                    />
+                    {err('co-zip') && (
+                      <span id="co-zip-error" className="field-error">
+                        {err('co-zip')}
+                      </span>
+                    )}
+                  </div>
+
+                  <div className="field">
+                    <label htmlFor="co-city">
+                      Ort<span aria-hidden="true"> *</span>
+                    </label>
+                    <input
+                      id="co-city"
+                      autoComplete="address-level2"
+                      required
+                      value={form.city}
+                      onChange={(e) => set('city', e.target.value)}
+                      aria-invalid={err('co-city') ? true : undefined}
+                      aria-describedby={err('co-city') ? 'co-city-error' : undefined}
+                    />
+                    {err('co-city') && (
+                      <span id="co-city-error" className="field-error">
+                        {err('co-city')}
+                      </span>
+                    )}
+                  </div>
+                </div>
+
+                <div className="field">
+                  <label htmlFor="co-country">
+                    Land<span aria-hidden="true"> *</span>
+                  </label>
+                  <select
+                    id="co-country"
+                    autoComplete="country-name"
+                    required
+                    value={form.country}
+                    onChange={(e) => set('country', e.target.value)}
+                    aria-describedby="co-country-hint"
+                  >
+                    {COUNTRIES.map((c) => (
+                      <option key={c}>{c}</option>
+                    ))}
+                  </select>
+                  <span id="co-country-hint" className="field-hint">
+                    Für die Rechnungsadresse. Preis: {TOTAL} einmalig.
+                  </span>
+                </div>
+              </fieldset>
 
               <fieldset
-                  className={styles.fieldset}
-                  aria-describedby={['pay-hint', err('pay-card') && 'pay-error'].filter(Boolean).join(' ')}
-                >
-                  <legend>
-                    Zahlungsart<span aria-hidden="true"> *</span>
-                  </legend>
-                  <p id="pay-hint" className="field-hint">
-                    Dies ist eine Demo ohne Zahlungsdaten. Es werden keine Karten- oder Kontodaten abgefragt oder übertragen.
+                className={styles.fieldset}
+                aria-describedby={['pay-hint', err('pay-card') && 'pay-error'].filter(Boolean).join(' ')}
+              >
+                <legend>
+                  Zahlungsart<span aria-hidden="true"> *</span>
+                </legend>
+                <p id="pay-hint" className="field-hint">
+                  Dies ist eine Demo ohne Zahlungsdaten. Es werden keine Karten- oder Kontodaten abgefragt oder übertragen.
+                </p>
+                {err('pay-card') && (
+                  <p id="pay-error" className="field-error">
+                    {err('pay-card')}
                   </p>
-                  {err('pay-card') && (
-                    <p id="pay-error" className="field-error">
-                      {err('pay-card')}
-                    </p>
-                  )}
-                  {PAYMENTS.map((p) => (
-                    <div className="check" key={p.id}>
-                      <input
-                        type="radio"
-                        name="payment"
-                        id={`pay-${p.id}`}
-                        value={p.id}
-                        checked={form.payment === p.id}
-                        onChange={() => set('payment', p.id)}
-                        aria-invalid={err('pay-card') ? true : undefined}
-                      />
-                      <label htmlFor={`pay-${p.id}`}>{p.label}</label>
-                    </div>
-                  ))}
+                )}
+                {PAYMENTS.map((p) => (
+                  <div className="check" key={p.id}>
+                    <input
+                      type="radio"
+                      name="payment"
+                      id={`pay-${p.id}`}
+                      value={p.id}
+                      checked={form.payment === p.id}
+                      onChange={() => set('payment', p.id)}
+                      aria-invalid={err('pay-card') ? true : undefined}
+                    />
+                    <label htmlFor={`pay-${p.id}`}>{p.label}</label>
+                  </div>
+                ))}
               </fieldset>
 
               <section className={styles.box} aria-labelledby="sum-title">
@@ -341,16 +464,21 @@ export default function Checkout() {
                   </div>
                   <div className={styles.total}>
                     <dt>Gesamtpreis</dt>
-                    <dd>{price.total} einmalig</dd>
-                  </div>
-                  <div className={styles.tax}>
-                    <dt className="visually-hidden">Steuer</dt>
-                    <dd>{price.tax}</dd>
+                    <dd>{TOTAL} einmalig</dd>
                   </div>
                 </dl>
+                <p className={styles.small}>{PRODUCT.vatNote}</p>
+                {hasBillingAddress && (
+                  <div className={styles.address}>
+                    <h3 className={styles.addressTitle}>Rechnungsadresse</h3>
+                    <BillingAddress form={form} />
+                  </div>
+                )}
                 <p className={styles.small}>
-                  Verkäufer: {VEREIN.short} (ZVR {VEREIN.zvr}), {VEREIN.address.street}, {VEREIN.address.zip}{' '}
-                  {VEREIN.address.city}, {EMAILS.office}. Digitale Bereitstellung, keine Versandkosten.
+                  Verkäufer: {VEREIN.short} (ZVR {VEREIN.zvr}), {VEREIN.address.co}, {VEREIN.address.street},{' '}
+                  {VEREIN.address.zip} {VEREIN.address.city}, {VEREIN.address.country}. E-Mail:{' '}
+                  <a href={`mailto:${EMAILS.office}`}>{EMAILS.office}</a>. Telefon:{' '}
+                  <a href={`tel:${VEREIN.phoneHref}`}>{VEREIN.phone}</a>. Digitale Bereitstellung, keine Versandkosten.
                 </p>
               </section>
 
@@ -371,7 +499,9 @@ export default function Checkout() {
                   {FAGG}{' '}
                   <span className={styles.ref}>
                     (§ 18 Abs 1 Z 11 FAGG; <TabLink to="/lizenz#widerruf">Widerrufsbelehrung</TabLink>)
-                  </span>
+                  </span>{' '}
+                  Du kannst den Widerruf auch über unsere{' '}
+                  <TabLink to="/widerruf">Online-Widerrufsfunktion</TabLink> erklären.
                 </CheckBox>
                 <CheckBox
                   id="co-newsletter"

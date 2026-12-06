@@ -29,6 +29,7 @@ export function Footer() {
           <Link to="/impressum">Impressum</Link>
           <Link to="/datenschutz">Datenschutz</Link>
           <Link to="/lizenz">Lizenz & AGB</Link>
+          <Link to="/widerruf">Widerruf</Link>
           <Link to="/barrierefreiheit">Barrierefreiheit</Link>
           <Link to="/cookies">Cookie-Einstellungen</Link>
           <button type="button" className={styles.linkBtn} onClick={openSettings}>

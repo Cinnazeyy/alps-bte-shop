@@ -68,7 +68,8 @@ export default function Lizenz() {
           </p>
           <p>
             Der Vertrag kommt zustande, wenn du im <Link to="/checkout">Checkout</Link> auf „Jetzt kaufen“ klickst und
-            wir per E-Mail bestätigen. Preise sind Endpreise in EUR inkl. 20 % USt. „Verbraucher:in“ und „Unternehmer:in“ im Sinne des
+            wir per E-Mail bestätigen. Preise sind Endpreise in EUR; Umsatzsteuer wird aufgrund der
+            Kleinunternehmerregelung nicht ausgewiesen. „Verbraucher:in“ und „Unternehmer:in“ im Sinne des
             § 1 KSchG; abweichende AGB von Unternehmer:innen gelten nur mit schriftlicher Zustimmung.
           </p>
         </Section>
@@ -181,9 +182,9 @@ export default function Lizenz() {
               Die <strong>Lizenz</strong> ist zeitlich unbefristet; die gekaufte Version darfst du dauerhaft nutzen.
             </li>
             <li>
-              Der <strong>API-Zugang</strong> ist unbefristet und besteht für die Dauer des Angebots im Rahmen von{' '}
-              {PRODUCT.fairUse}. Stellen wir das Angebot ein, kündigen wir das mindestens{' '}
-              <strong>3 Monate</strong> vorher per E-Mail an.
+              Der <strong>API-Zugang</strong> besteht, solange das Angebot betrieben wird, im Rahmen des
+              Fair-Use-Kontingents; eine Einstellung kündigen wir mindestens <strong>3 Monate</strong> vorher per E-Mail
+              an.
             </li>
             <li>
               Bei Verstößen gegen diese Bedingungen oder die Fair-Use-Regeln können wir den API-Key sperren. Bereits
@@ -233,6 +234,10 @@ export default function Lizenz() {
               (*) Unzutreffendes streichen.
             </p>
           </div>
+          <p>
+            Du kannst deinen Widerruf auch über unsere <Link to="/widerruf">Online-Widerrufsfunktion</Link> unter
+            /widerruf erklären.
+          </p>
           <p>
             So widerrufst du: per E-Mail an{' '}
             <a href={`mailto:${EMAILS.office}?subject=Widerruf`}>{EMAILS.office}</a> (Betreff „Widerruf“) oder per Post

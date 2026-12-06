@@ -10,8 +10,11 @@ export const VEREIN = {
   authority: 'Landespolizeidirektion Wien (Vereinsbehörde)',
   representative: 'Leon Louis Johannes Graber',
   representativeRole: 'Obmann',
+  phone: '+43 677 63997339',
+  phoneHref: '+4367763997339',
   address: {
-    // Zustellanschrift laut Vereinsregister (dort: c/o Nikola Luca Satrapa, Name ohne Zustimmung nicht veröffentlicht)
+    // Zustellanschrift laut Vereinsregister. Der Verein ist an einer Privatadresse
+    // ansässig; der c/o-Name wird auf der Website nicht veröffentlicht.
     co: 'Verein Alps BTE',
     street: 'Montleartstraße 1B/5/22',
     zip: '1140',
@@ -20,7 +23,12 @@ export const VEREIN = {
   },
   purpose:
     'Förderung von Kunst und Kultur durch den digitalen Nachbau von Städten und Landschaften in Österreich, der Schweiz und Liechtenstein; die Tätigkeit des Vereins ist nicht auf Gewinn gerichtet.',
-  founded: '2020', // community project since 2020
+  founded: '24.02.2026',
+  projectSince: '2020',
+  trade: 'Dienstleistungen in der automatischen Datenverarbeitung und Informationstechnik (freies Gewerbe)',
+  tradeAuthority: 'Magistrat der Stadt Wien',
+  vat: 'Kleinunternehmerregelung gemäß § 6 Abs 1 Z 27 UStG; Umsatzsteuer wird nicht ausgewiesen.',
+  uid: 'keine UID (Kleinunternehmerregelung)',
 } as const;
 
 export const EMAILS = {
@@ -38,17 +46,18 @@ export const LINKS = {
 
 /**
  * Business model: exactly ONE offer, a one-time purchase (Einmalkauf), no subscriptions, no free tier.
- * Price in EUR incl. 20 % Austrian USt. (OSS threshold of 10.000 € for EU B2C sales not exceeded → Austrian rate).
+ * Price in EUR. The Verein is a Kleinunternehmer: no Austrian USt. is charged or shown.
  */
 export const PRODUCT = {
   name: 'Alps BTE Terrain',
   priceEUR: 15,
   priceLabel: '15 €',
-  vatNote: 'Einmalzahlung, 15 € inkl. 20 % USt. (davon 2,50 € USt.). Keine Versandkosten, kein Abo.',
+  vatNote:
+    'Einmalzahlung, 15 €. Umsatzsteuer wird aufgrund der Kleinunternehmerregelung nicht ausgewiesen. Keine Versandkosten, kein Abo.',
   includes: [
     'Installer für Windows, macOS und Linux (lädt Paper/FAWE von den offiziellen Quellen)',
     'Vorkonfigurierter Server mit TerraPlusMinus-Plugin und leerer Welt',
-    'Persönlicher API-Key (unbefristet für die Dauer des Angebots, mit Fair-Use-Kontingent)',
+    'Persönlicher API-Key mit Fair-Use-Kontingent, solange das Angebot besteht',
     'Updates für 12 Monate',
     'E-Mail-Support',
   ],

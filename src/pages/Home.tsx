@@ -43,10 +43,10 @@ export default function Home() {
       <section className={styles.hero} aria-labelledby="home-title">
         <img
           className={styles.heroImg}
-          src={asset('/img/home/hero.webp')}
+          src={asset('/img/terrain/doldenhorn.webp')}
           width={1920}
           height={1080}
-          alt="Beispiel Minecraft-Nachbau von Lausanne Altstadt aus dem Alps BTE Community Server"
+          alt="Mit Alps BTE Terrain generiertes Gelände des Doldenhorns in den Berner Alpen: steile Felswände, Schneefelder und grüne Hänge in Minecraft"
           fetchPriority="high"
         />
         <div className={styles.heroShade} />
@@ -68,7 +68,7 @@ export default function Home() {
           </div>
           <p className={styles.heroCaption}>
             <Info aria-hidden="true" />
-            Bild: {DISCLAIMERS.build}
+            Bild: Doldenhorn (Schweiz) – Gelände generiert mit Alps BTE Terrain, ohne Bauwerke.
           </p>
         </div>
       </section>

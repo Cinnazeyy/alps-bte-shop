@@ -59,6 +59,12 @@ export default function UeberUns() {
                   </dd>
                 </div>
                 <div>
+                  <dt>Gegründet</dt>
+                  <dd>
+                    {VEREIN.founded} (Projekt seit {VEREIN.projectSince})
+                  </dd>
+                </div>
+                <div>
                   <dt>Zweck</dt>
                   <dd>{VEREIN.purpose}</dd>
                 </div>
@@ -107,10 +113,10 @@ export default function UeberUns() {
                   </dd>
                 </div>
                 <div>
-                  <dt>Mitarbeiter:innen</dt>
+                  <dt>Team</dt>
                   <dd>
-                    8 Personen, alle ehrenamtlich im Vorstand tätig (keine Angestellten). Aufgaben: Projektleitung, Technik,
-                    Geodaten, Community, Design &amp; Web.
+                    8 Personen im Team: 5 Vorstandsmitglieder und 3 Personen in anderen Vereinsorganen; keine Angestellten.
+                    Aufgaben: Projektleitung, Technik, Geodaten, Community, Design &amp; Web.
                   </dd>
                 </div>
               </dl>

@@ -18,6 +18,7 @@ const Barrierefreiheit = lazy(() => import('@/pages/Barrierefreiheit'));
 const Kontakt = lazy(() => import('@/pages/Kontakt'));
 const Impressum = lazy(() => import('@/pages/Impressum'));
 const Checkout = lazy(() => import('@/pages/Checkout'));
+const Widerruf = lazy(() => import('@/pages/Widerruf'));
 const Faq = lazy(() => import('@/pages/Faq'));
 const Cookies = lazy(() => import('@/pages/Cookies'));
 const NotFound = lazy(() => import('@/pages/NotFound'));
@@ -45,6 +46,7 @@ const router = createBrowserRouter(
         { path: 'kontakt', element: s(<Kontakt />) },
         { path: 'impressum', element: s(<Impressum />) },
         { path: 'checkout', element: s(<Checkout />) },
+        { path: 'widerruf', element: s(<Widerruf />) },
         { path: 'faq', element: s(<Faq />) },
         { path: 'cookies', element: s(<Cookies />) },
         { path: '*', element: s(<NotFound />) },

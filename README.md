@@ -15,7 +15,7 @@ API-Keys erzeugt. Das Design basiert auf der bestehenden Vereins-Website (`websi
 | 1 – Barrierefreiheit (WCAG 2.2 AA) | ganze Site; Erklärung unter `/barrierefreiheit` |
 | 2 – Urheberrecht/Medien | Bilder (Screenshots), Grafiken (Logo, Markendarstellungen, Hexagon-SVG), Schrift (Inter, OFL), Icons (Lucide, ISC), Texte; Credits unter `/quellen` |
 | 3 – Marke | `/ueber-uns#marken` (Wort-, Bild-, Farbmarke), `#nizza` (Klassen 9/35/41/42), Markenrecherche |
-| 4 – Lizenz | `/lizenz` (Rechte-Matrix, verbleibende Rechte, Haftung, Widerruf) |
+| 4 – Lizenz | `/lizenz` (Rechte-Matrix, verbleibende Rechte, Haftung, Widerruf) und `/widerruf` (Online-Widerrufsfunktion) |
 | 5 – Datenschutz | `/datenschutz`, Cookie-Banner, `/cookies` |
 | 6 – Gewerbe | `/kontakt`, `/impressum` (§ 5 ECG, §§ 24/25 MedienG) |
 
@@ -23,8 +23,9 @@ API-Keys erzeugt. Das Design basiert auf der bestehenden Vereins-Website (`websi
 
 Das GitHub-Repo ist öffentlich (GitHub Pages Free). Damit werden auch alle Dateien im Repo öffentlich:
 
-- **Adresse:** `src/data/site.ts` und `index.html` enthalten die c/o-Adresse aus dem Vereinsregister.
-  Vor dem Push entscheiden: Geschäftsadresse einsetzen oder die Veröffentlichung ausdrücklich freigeben.
+- **Adresse:** `src/data/site.ts` und `index.html` enthalten die Anschrift aus dem Vereinsregister.
+  Der Verein ist an einer Privatadresse ansässig; der c/o-Name wird auf der Website bewusst nicht veröffentlicht.
+  Vor dem Push prüfen, ob die Anschrift in dieser Form öffentlich sein soll.
 - **Builder:innen-Rechte:** Die Screenshots in `public/img/` zeigen Community-Builds. Nur pushen,
   wenn die Rechte für die öffentliche Darstellung geklärt sind.
 - **Keine Secrets:** keine echten API-Keys, Zahlungsdaten oder Zugangsdaten im Repo.
@@ -111,5 +112,6 @@ npx wrangler pages deploy dist --project-name alps-bte-shop --branch main
 
 ## Hinweise
 
-Studienarbeit, keine Rechtsberatung. Vor einem echten Verkauf sind insbesondere Gewerbe-/Steuerstatus, Markenanmeldung,
+Studienarbeit, keine Rechtsberatung. Der Mock geht von der **Kleinunternehmerregelung** des Vereins aus
+(keine UID, keine USt.); vor einem echten Verkauf sind insbesondere Gewerbe-/Steuerstatus, Markenanmeldung,
 Rechte der Builder:innen an den Screenshots und die Datenschutz-Prozesse zu prüfen.

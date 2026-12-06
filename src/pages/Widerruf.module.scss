@@ -1,0 +1,82 @@
+// Widerruf
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: $sp-6;
+  // keep the (empty) live region from adding an extra gap
+  > [role='status']:empty {
+    display: none;
+  }
+}
+
+.note {
+  display: grid;
+  gap: $sp-3;
+  padding: $sp-4 $sp-5;
+  border-left: 4px solid $red;
+  border-radius: $radius;
+  background: $gray-50;
+  font-size: $fs-sm;
+  color: $gray-700;
+  a {
+    color: $black;
+    font-weight: 700;
+    text-decoration-color: $red;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+    &:hover {
+      color: $red-dark;
+    }
+  }
+}
+.noteTitle {
+  font-size: $fs-md;
+  font-weight: 800;
+}
+
+.formTitle,
+.successTitle {
+  font-size: $fs-h3;
+  font-weight: 800;
+}
+
+.form {
+  display: grid;
+  gap: $sp-5;
+}
+
+.optional {
+  color: $gray-600;
+  font-weight: 400;
+}
+
+.checkError {
+  margin-top: $sp-2;
+  padding-left: calc(24px + #{$sp-3});
+}
+
+.actions {
+  display: grid;
+  gap: $sp-2;
+  justify-items: start;
+}
+
+.success {
+  display: grid;
+  gap: $sp-3;
+}
+
+.legalNote {
+  font-size: $fs-sm;
+  color: $gray-600;
+  a {
+    color: $black;
+    font-weight: 700;
+    text-decoration-color: $red;
+    text-underline-offset: 3px;
+    &:hover {
+      color: $red-dark;
+    }
+  }
+}

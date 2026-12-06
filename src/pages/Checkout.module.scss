@@ -54,6 +54,14 @@
   }
 }
 
+.addressRow {
+  display: grid;
+  gap: $sp-3;
+  @include up(sm) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  }
+}
+
 .box {
   border: 1px solid $gray-300;
   border-radius: $radius-lg;
@@ -104,6 +112,26 @@
   color: $gray-700;
 }
 
+.address {
+  margin-top: $sp-3;
+  padding-top: $sp-3;
+  border-top: 1px solid $gray-200;
+  font-size: $fs-sm;
+  color: $gray-700;
+  address {
+    font-style: normal;
+    line-height: 1.5;
+  }
+}
+.addressTitle {
+  font-size: $fs-xs;
+  font-weight: 700;
+  color: $gray-600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: $sp-1;
+}
+
 // ---- Confirmation ----
 .confirm {
   margin-top: $sp-5;
@@ -133,13 +161,4 @@
   border-radius: $radius;
   padding: $sp-1 $sp-2;
   word-break: break-all;
-}
-.tax {
-  padding-top: 0 !important;
-  border-bottom: 0 !important;
-  dd {
-    margin-left: auto;
-    font-weight: 400;
-    color: $gray-600;
-  }
 }

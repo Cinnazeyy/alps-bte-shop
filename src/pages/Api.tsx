@@ -4,6 +4,7 @@ import { PageHero } from '@/components/PageHero';
 import { SectionHeading } from '@/components/SectionHeading';
 import { DemoNotice } from '@/components/DemoNotice';
 import { PRODUCT } from '@/data/site';
+import { asset } from '@/lib/asset';
 import styles from './Api.module.scss';
 
 const BASE_URL = 'https://api.alps-bte.example';
@@ -49,6 +50,17 @@ export default function Api() {
               ruft die Kacheln ab und wandelt sie in Blöcke um; Rohdaten-Downloads sind nicht vorgesehen. Basis-URL
               (fiktiv): <code>{BASE_URL}</code>, alle Anfragen sind <code>GET</code> über HTTPS im XYZ-Kachelschema.
             </p>
+            <figure className={styles.figure}>
+              <img
+                src={asset('/img/terrain/vaduz2.webp')}
+                width={1280}
+                height={682}
+                loading="lazy"
+                decoding="async"
+                alt="Aus API-Daten generierte Gebäudehülle und Straßen in Vaduz, umgeben von Wald, in Minecraft"
+              />
+              <figcaption>Vaduz (Liechtenstein): Gebäudehüllen und Straßen aus der API, in der Welt generiert. Screenshot © Alps BTE</figcaption>
+            </figure>
             <div className="table-wrap" tabIndex={0} role="region" aria-label="Endpunkte der Terrain API">
               <table className="table">
                 <caption>Endpunkte der Terrain API (Demo)</caption>

@@ -54,6 +54,7 @@ export default function Impressum() {
                   <br />
                   {a.country}
                 </address>
+                <small>Anschrift laut Vereinsregister (Privatadresse).</small>
               </dd>
               <dt>Vertretungsbefugt</dt>
               <dd>
@@ -63,6 +64,10 @@ export default function Impressum() {
               </dd>
               <dt>E-Mail</dt>
               <dd>{mail}</dd>
+              <dt>Telefon</dt>
+              <dd>
+                <a href={`tel:${VEREIN.phoneHref}`}>{VEREIN.phone}</a>
+              </dd>
               <dt>Kontaktformular</dt>
               <dd>
                 <Link to="/kontakt">Zur Kontaktseite</Link>
@@ -87,10 +92,14 @@ export default function Impressum() {
           <section aria-labelledby="gewerbe-h">
             <h2 id="gewerbe-h">Gewerbe, Umsatzsteuer und Aufsicht</h2>
             <dl>
-              <dt>Gewerbeberechtigung</dt>
-              <dd>keine angegeben (Demo; vor echtem Betrieb zu prüfen). Gewerbebehörde wäre der Magistrat der Stadt Wien</dd>
+              <dt>Gewerbe</dt>
+              <dd>{VEREIN.trade}</dd>
+              <dt>Gewerbebehörde</dt>
+              <dd>{VEREIN.tradeAuthority}</dd>
               <dt>UID-Nummer</dt>
-              <dd>keine angegeben; Preise in EUR inkl. 20 % USt.; Steuerstatus vor echtem Betrieb zu prüfen</dd>
+              <dd>{VEREIN.uid}</dd>
+              <dt>Umsatzsteuer</dt>
+              <dd>{VEREIN.vat}</dd>
               <dt>Aufsichtsbehörde</dt>
               <dd>Landespolizeidirektion Wien als Vereinsbehörde</dd>
               <dt>Kammerzugehörigkeit</dt>

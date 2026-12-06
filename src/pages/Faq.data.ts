@@ -51,11 +51,11 @@ export const FAQ: FaqCategory[] = [
       },
       {
         q: 'Wie widerrufe ich einen Kauf?',
-        a: `Als Verbraucher:in hast du grundsätzlich 14 Tage Widerrufsrecht. Bei digitalen Inhalten erlischt es, wenn du im Checkout ausdrücklich der Lieferung vor Fristablauf zustimmst und bestätigst, dass du dadurch dein Widerrufsrecht verlierst (§ 18 Abs 1 Z 11 FAGG). Den Widerruf erklärst du per E-Mail an ${EMAILS.office} oder per Post, zum Beispiel mit dem Muster-Widerrufsformular unter „Lizenz & AGB“.`,
+        a: `Als Verbraucher:in hast du grundsätzlich 14 Tage Widerrufsrecht. Bei digitalen Inhalten erlischt es, wenn du im Checkout ausdrücklich der Lieferung vor Fristablauf zustimmst und bestätigst, dass du dadurch dein Widerrufsrecht verlierst (§ 18 Abs 1 Z 11 FAGG). Den Widerruf kannst du auch über unsere Online-Widerrufsfunktion unter /widerruf erklären; per E-Mail an ${EMAILS.office} oder per Post bleibt weiterhin möglich, zum Beispiel mit dem Muster-Widerrufsformular unter „Lizenz & AGB“.`,
       },
       {
         q: 'Wie lange funktioniert mein API-Key?',
-        a: 'Unbefristet, solange wir das Angebot betreiben, im Rahmen des Fair-Use-Kontingents. Eine Einstellung kündigen wir mindestens 3 Monate vorher an; bei Verstößen gegen die Lizenz kann der Key gesperrt werden.',
+        a: 'Solange wir das Angebot betreiben, funktioniert dein API-Key im Rahmen des Fair-Use-Kontingents. Eine Einstellung kündigen wir mindestens 3 Monate vorher an; bei Verstößen gegen die Lizenz kann der Key gesperrt werden.',
       },
       {
         q: 'Unter welchen Lizenzen stehen die Geodaten?',

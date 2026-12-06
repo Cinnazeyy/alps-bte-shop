@@ -242,7 +242,14 @@ export default function Kontakt() {
               <br />
               {VEREIN.address.country}
             </address>
+            <small>Anschrift laut Vereinsregister.</small>
             <dl className={styles.mails}>
+              <div>
+                <dt>Telefon</dt>
+                <dd>
+                  <a href={`tel:${VEREIN.phoneHref}`}>{VEREIN.phone}</a>
+                </dd>
+              </div>
               <div>
                 <dt>Allgemein &amp; Support</dt>
                 <dd>

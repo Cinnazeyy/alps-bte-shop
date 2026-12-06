@@ -5,7 +5,6 @@ import { asset } from '@/lib/asset';
 import { PageHero } from '@/components/PageHero';
 import { SectionHeading } from '@/components/SectionHeading';
 import { Button } from '@/components/Button';
-import { ExampleImage } from '@/components/ExampleImage';
 import { DemoNotice } from '@/components/DemoNotice';
 import { DISCLAIMERS, PRODUCT, eur } from '@/data/site';
 import styles from './Produkt.module.scss';
@@ -15,7 +14,7 @@ const INCLUDED = [
   'Paper-Server, vorbereitet (lädt Paper von der offiziellen Quelle)',
   'TerraPlusMinus-Plugin (MIT-Lizenz) und Configs',
   'Leere Welt: keine Builds, nur die Landschaft',
-  `Persönlicher API-Key (unbefristet für die Dauer des Angebots, mit ${PRODUCT.fairUse})`,
+  `Persönlicher API-Key mit Fair-Use-Kontingent, solange das Angebot besteht (${PRODUCT.fairUse})`,
   'Dokumentation, 12 Monate Updates und E-Mail-Support',
   'NOTICE-Datei mit allen Lizenzen und Attributionen',
 ];
@@ -38,8 +37,10 @@ const REQUIREMENTS: [string, string, string][] = [
 ];
 
 const IMAGES = [
-  { src: asset('/img/gallery/wien/7.webp'), w: 960, h: 540, caption: 'Schloss Schönbrunn', alt: 'Minecraft-Nachbau von Schloss Schönbrunn mit Vorplatz und Blumenbeeten' },
-  { src: asset('/img/gallery/luzern/3.webp'), w: 929, h: 528, caption: 'Kapellbrücke Luzern', alt: 'Minecraft-Nachbau der Kapellbrücke mit Wasserturm in Luzern' },
+  { src: asset('/img/terrain/kranzberg.webp'), w: 1280, h: 720, caption: 'Kranzberg (Schweiz)', alt: 'Generiertes Hochgebirgsgelände am Kranzberg mit Gipfeln im Gegenlicht' },
+  { src: asset('/img/terrain/vaduz1.webp'), w: 1280, h: 682, caption: 'Vaduz (Liechtenstein)', alt: 'Generierte Gebäudehüllen und Straßen von Vaduz in Minecraft, dahinter ein bewaldeter Berg' },
+  { src: asset('/img/terrain/wald3.webp'), w: 1280, h: 673, caption: 'Bewaldeter Hang', alt: 'Generierter bewaldeter Berghang mit Wegen in Minecraft' },
+  { src: asset('/img/terrain/wald1.webp'), w: 1280, h: 683, caption: 'Waldlichtung mit Bachlauf', alt: 'Luftansicht auf generiertes Gelände mit Wald, Wiese, Weg und Bachlauf in Minecraft' },
 ];
 
 export default function Produkt() {
@@ -118,14 +119,19 @@ export default function Produkt() {
         <div className="container">
           <SectionHeading
             id="examples-title"
-            title="So sieht es"
-            highlight="aus"
-            lead="Beispiele aus dem Alps-BTE-Community-Server. Die Bauwerke sind nicht im Produkt enthalten."
+            title="So sieht deine"
+            highlight="Welt aus"
+            lead="Screenshots von Gelände, das mit Alps BTE Terrain aus Geodaten generiert wurde – ohne handgebaute Bauwerke."
           />
           <ul className={styles.gallery}>
             {IMAGES.map((img) => (
               <li key={img.src}>
-                <ExampleImage src={img.src} alt={img.alt} caption={img.caption} width={img.w} height={img.h} />
+                <figure className={styles.figure}>
+                  <img src={img.src} alt={img.alt} width={img.w} height={img.h} loading="lazy" decoding="async" />
+                  <figcaption>
+                    <strong>{img.caption}</strong> · Screenshot der generierten Welt, © Alps BTE
+                  </figcaption>
+                </figure>
               </li>
             ))}
           </ul>
@@ -149,8 +155,9 @@ export default function Produkt() {
               </h3>
               <p className={styles.price}>
                 <span className={styles.amount}>{eur(PRODUCT.priceEUR)}</span>{' '}
-                <span className={styles.unit}>einmalig, inkl. 20 % USt.</span>
+                <span className={styles.unit}>einmalig</span>
               </p>
+              <p className={styles.license}>{PRODUCT.vatNote}</p>
               <p className={styles.license}>
                 <strong>Lizenz:</strong> {PRODUCT.license}
               </p>
@@ -161,11 +168,11 @@ export default function Produkt() {
             <div className={styles.note}>
               <h3>Gut zu wissen</h3>
               <ul>
-                <li>{PRODUCT.vatNote}</li>
                 <li>API-Key-Kontingent: {PRODUCT.fairUse}.</li>
                 <li>
                   Das 14-tägige Widerrufsrecht erlischt, wenn du im Checkout ausdrücklich dem sofortigen Beginn zustimmst
-                  (§ 18 Abs 1 Z 11 FAGG). Details: <Link to="/lizenz#widerruf">Widerrufsbelehrung</Link>.
+                  (§ 18 Abs 1 Z 11 FAGG). Details: <Link to="/lizenz#widerruf">Widerrufsbelehrung</Link>. Du kannst den
+                  Widerruf auch über unsere <Link to="/widerruf">Online-Widerrufsfunktion</Link> erklären.
                 </li>
                 <li>Minecraft: Java Edition ist nicht enthalten und muss separat erworben werden.</li>
               </ul>

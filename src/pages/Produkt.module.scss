@@ -147,3 +147,19 @@
     }
   }
 }
+.figure {
+  margin: 0;
+  img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: $radius-lg;
+    background: $gray-100;
+  }
+  figcaption {
+    margin-top: $sp-2;
+    font-size: $fs-xs;
+    color: $gray-600;
+  }
+}
