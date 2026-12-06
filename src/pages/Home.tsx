@@ -52,10 +52,11 @@ export default function Home() {
         <div className={styles.heroShade} />
         <div className={`container ${styles.heroInner}`}>
           <h1 id="home-title">
-            Unsere Länder. In Minecraft. <span className="hl">Block für Block.</span>
+            Unsere Länder. <span className="hl">Block für Block.</span>
           </h1>
           <p className={styles.heroLead}>
-            Österreich, die Schweiz und Liechtenstein im Maßstab 1:1 aus offenen Geodaten generiert in Minecraft
+            Österreich, die Schweiz und Liechtenstein – im Maßstab 1:1 aus offenen Geodaten, auf deinem eigenen
+            Minecraft-Server.
           </p>
           <div className={styles.heroCtas}>
             <Button to="/produkt" size="lg" iconRight={<ArrowRight aria-hidden="true" />}>
