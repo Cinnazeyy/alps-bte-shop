@@ -4,7 +4,7 @@ import { SectionHeading } from '@/components/SectionHeading';
 import { ExternalLink } from '@/components/ExternalLink';
 import { usePageTitle } from '@/hooks/usePageTitle';
 import { asset } from '@/lib/asset';
-import { DISCLAIMERS, LEGAL_DATE, PRODUCT, VEREIN } from '@/data/site';
+import { DISCLAIMERS, LEGAL_DATE, LINKS, PRODUCT, VEREIN } from '@/data/site';
 import styles from './UeberUns.module.scss';
 
 const NIZZA = [
@@ -35,7 +35,20 @@ export default function UeberUns() {
       {/* ----------------------------------------------- Verein + Aufgabe 0 */}
       <section id="verein" className={`section ${styles.anchor}`} aria-labelledby="verein-h">
         <div className="container">
-          <SectionHeading eyebrow="Verein" title="Wer" highlight="wir sind." id="verein-h" />
+          <SectionHeading
+            eyebrow="Verein"
+            title="Wer"
+            highlight="wir sind."
+            id="verein-h"
+            lead={
+              <>
+                Alps BTE ist keine fiktive Organisation: Wir sind ein realer, ehrenamtlich geführter Verein mit Sitz
+                in Wien und bauen seit 2020 Österreich, die Schweiz und Liechtenstein in Minecraft nach. Einblicke in
+                die echte Arbeit gibt es auf <ExternalLink href={LINKS.youtube}>YouTube</ExternalLink> und{' '}
+                <ExternalLink href={LINKS.instagram}>Instagram</ExternalLink>. :)
+              </>
+            }
+          />
           <div className={styles.split}>
             <div>
               <h3 className={styles.smallH}>Anbieter</h3>

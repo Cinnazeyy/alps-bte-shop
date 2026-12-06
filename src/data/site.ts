@@ -41,6 +41,8 @@ export const LINKS = {
   discord: 'https://discord.gg/vgkspay',
   bte: 'https://buildtheearth.net/teams/alps',
   website: 'https://alps-bte.com',
+  youtube: 'https://www.youtube.com/c/AlpsBTE',
+  instagram: 'https://www.instagram.com/bte_alps',
   odr: 'https://ec.europa.eu/consumers/odr',
 } as const;
 
