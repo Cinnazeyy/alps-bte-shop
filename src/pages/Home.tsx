@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, Database, Download, Info, Map as MapIcon } from 'lucide-react';
+import { ArrowRight, Code2, Database, Download, Info } from 'lucide-react';
 import { usePageTitle } from '@/hooks/usePageTitle';
 import { asset } from '@/lib/asset';
 import { Button } from '@/components/Button';
@@ -10,22 +10,22 @@ import styles from './Home.module.scss';
 
 const CARDS = [
   {
-    icon: Download,
-    title: 'Lokaler Server',
-    text: 'Installer für einen lokalen Paper-Server mit TerraPlusMinus, Configs und einer leeren Welt.',
+    icon: Code2,
+    title: 'Eigener Generator',
+    text: 'Unser Plug-in haben wir selbst entwickelt. Es erzeugt Terrain, Gebäudehüllen, Straßen und Gewässer direkt aus den Geodaten. TerraPlusMinus von Build the Earth Germany ist nur die Fork-Grundlage.',
     link: { to: '/produkt', label: 'Zum Produkt' },
   },
   {
     icon: Database,
-    title: 'Terrain API',
-    text: 'Liefert Terrain, Gebäudehüllen, Straßen und Seegründe für Österreich, die Schweiz und Liechtenstein.',
+    title: 'Optimierte Geodaten',
+    text: 'Die Terrain API liefert die von uns speziell für das Projekt optimierten und vorverarbeiteten Geodaten als Kacheln.',
     link: { to: '/api', label: 'Zur API-Dokumentation' },
   },
   {
-    icon: MapIcon,
-    title: 'Open Data',
-    text: 'Grundlage sind amtliche und offene Geodaten (swisstopo, basemap.at, Stadt Wien, OpenStreetMap).',
-    link: { to: '/quellen', label: 'Zu den Datenquellen' },
+    icon: Download,
+    title: 'Lokaler Server',
+    text: 'Installer, vorbereiteter Paper-Server und leere Welt. Die Generierung läuft auf deinem eigenen Server.',
+    link: { to: '/checkout', label: 'Jetzt kaufen' },
   },
 ];
 
@@ -75,7 +75,12 @@ export default function Home() {
 
       <section className="section" aria-labelledby="was-title">
         <div className="container">
-          <SectionHeading id="was-title" title="Was ist" highlight="Alps BTE Terrain?" />
+          <SectionHeading
+            id="was-title"
+            title="Was ist"
+            highlight="Alps BTE Terrain?"
+            lead="Alps BTE Terrain verwandelt amtliche Geodaten in eine spielbare 1:1-Welt auf deinem eigenen Minecraft-Server. Im Mittelpunkt stehen unser eigener Generator und eine API, die die Geodaten speziell für das Projekt aufbereitet."
+          />
           <ul className={styles.cards}>
             {CARDS.map(({ icon: Icon, title, text, link }) => (
               <li key={title} className={styles.card}>
@@ -88,7 +93,9 @@ export default function Home() {
           </ul>
           <p className={styles.note}>
             <strong>Die Welt ist leer: keine Builds enthalten.</strong> Gelände, Gebäudehüllen, Straßen und Gewässer
-            entstehen aus Geodaten. {DISCLAIMERS.minecraft}
+            entstehen aus Geodaten. Grundlage sind amtliche und offene Quellen wie swisstopo, basemap.at, Stadt Wien und
+            OpenStreetMap, die wir für das Projekt aufbereiten. <Link to="/quellen">Zu den Datenquellen</Link>.{' '}
+            {DISCLAIMERS.minecraft}
           </p>
 
           <h3 className={styles.examplesTitle}>Beispiele aus der Community</h3>

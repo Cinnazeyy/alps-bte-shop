@@ -31,8 +31,12 @@ export const FAQ: FaqCategory[] = [
         a: `Nein. ${PRODUCT.name} ist ein Einmalkauf zu ${PRODUCT.priceLabel}. Es gibt kein Abo, keine Kündigung und keine Gratis-Version. Enthalten sind Installer, Server, API-Key, 12 Monate Updates und E-Mail-Support.`,
       },
       {
-        q: 'Ist das ein offizielles Minecraft- oder BuildTheEarth-Produkt?',
-        a: `Nein. ${DISCLAIMERS.minecraft} ${DISCLAIMERS.bte} Anbieter ist der österreichische Verein Alps BTE (siehe „Impressum“).`,
+        q: 'Ist das ein offizielles Minecraft-Produkt?',
+        a: `Nein. ${DISCLAIMERS.minecraft}`,
+      },
+      {
+        q: 'Ist das ein offizielles BuildTheEarth-Produkt?',
+        a: 'Ja. Alps BTE ist das offizielle BuildTheEarth-Team für Österreich, die Schweiz und Liechtenstein. BuildTheEarth ist aber keine eigene Rechtsform oder Organisation, sondern ein Verbund von Build-Teams. Anbieter und Vertragspartner ist der Verein Alps BTE (siehe „Impressum“).',
       },
     ],
   },

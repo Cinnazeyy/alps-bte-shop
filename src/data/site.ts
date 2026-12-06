@@ -75,7 +75,7 @@ export const LEGAL_DATE = '6. Dezember 2026';
 export const DISCLAIMERS = {
   minecraft:
     'Kein offizielles Minecraft-Produkt. Nicht von Mojang oder Microsoft genehmigt oder mit ihnen verbunden.',
-  bte: 'Alps BTE ist ein regionales Team des BuildTheEarth-Projekts. Kein offizieller BuildTheEarth-Shop.',
+  bte: 'Alps BTE ist das offizielle BuildTheEarth-Team für Österreich, die Schweiz und Liechtenstein. BuildTheEarth ist ein Community-Projekt ohne eigene Rechtsform; Anbieter und Vertragspartner ist der Verein Alps BTE.',
   build: 'Beispiel aus dem Alps-BTE-Community-Server. Nicht im Produkt enthalten.',
   geodata:
     'Datenquellen: © swisstopo · © basemap.at (CC BY 4.0) · © Stadt Wien (data.wien.gv.at, CC BY 4.0) · © OpenStreetMap contributors (ODbL)',

@@ -140,12 +140,12 @@ export default function UeberUns() {
             <li className={styles.mark}>
               <div className={`${styles.specimen} ${styles.specimenLight}`}>
                 <span className={styles.wordmark} aria-hidden="true">
-                  ALPS <span>BTE</span>
+                  Alps <span>BTE</span>
                 </span>
-                <span className="visually-hidden">Schriftzug „ALPS BTE“ in fetter Schrift, „BTE“ in Alps Red</span>
+                <span className="visually-hidden">Schriftzug „Alps BTE“ in fetter Schrift, „BTE“ in Alps Red</span>
               </div>
               <span className={styles.markType}>1 · Wortmarke</span>
-              <h3>„ALPS BTE“</h3>
+              <h3>„Alps BTE“</h3>
               <p>
                 „Alps“ steht für den Alpenraum, „BTE“ für BuildTheEarth. Zusammen bilden sie den Namen unseres regionalen
                 Teams. Wir verwenden ihn für den Verein und die Produktfamilie („Alps BTE Terrain“), im Header und auf
