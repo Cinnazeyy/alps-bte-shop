@@ -3,6 +3,7 @@ import { PageHero } from '@/components/PageHero';
 import { SectionHeading } from '@/components/SectionHeading';
 import { ExternalLink } from '@/components/ExternalLink';
 import { usePageTitle } from '@/hooks/usePageTitle';
+import { asset } from '@/lib/asset';
 import { DISCLAIMERS, LEGAL_DATE, PRODUCT, VEREIN } from '@/data/site';
 import styles from './UeberUns.module.scss';
 
@@ -150,7 +151,7 @@ export default function UeberUns() {
             <li className={styles.mark}>
               <div className={`${styles.specimen} ${styles.specimenDark}`}>
                 <img
-                  src="/img/logo/logo.webp"
+                  src={asset('/img/logo/logo.webp')}
                   width={222}
                   height={256}
                   alt="Bildmarke von Alps BTE: ein Würfel in sechseckiger Silhouette, dessen drei Flächen die Flaggen von Österreich, der Schweiz und Liechtenstein zeigen"

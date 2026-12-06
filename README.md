@@ -28,7 +28,50 @@ npm run build     # → dist/
 npm run preview   # http://localhost:4173
 ```
 
-## Deployment (Cloudflare Pages)
+## Deployment (GitHub Pages, User-Profil)
+
+Ziel-Repo: **`Cinnazeyy/alps-bte-shop`** (öffentliches Projekt-Repo, kein User-Page-Repo).
+Die Seite läuft dann unter **https://cinnazeyy.github.io/alps-bte-shop/**.
+
+### Einmalig auf GitHub
+
+1. Auf GitHub ein **leeres öffentliches Repo** `alps-bte-shop` anlegen
+   (ohne README, ohne .gitignore, ohne Lizenz).
+2. Lokal verbinden und pushen:
+
+```bash
+git remote add origin git@github.com:Cinnazeyy/alps-bte-shop.git
+git branch -M main
+git push -u origin main
+```
+
+3. Im Repo: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+4. Der Workflow `.github/workflows/deploy-pages.yml` baut und deployt automatisch.
+5. Nach dem ersten Lauf: `https://cinnazeyy.github.io/alps-bte-shop/` prüfen,
+   danach Deep-Links wie `/lizenz`, `/checkout`, `/faq`.
+
+### Wie das Routing funktioniert
+
+- Der Workflow setzt `VITE_BASE=/alps-bte-shop/` automatisch.
+- `BrowserRouter` nutzt `import.meta.env.BASE_URL` als `basename`.
+- `npm run build` erzeugt nach dem Build automatisch `dist/404.html` (Kopie von `index.html`).
+  GitHub Pages liefert diese bei Deep-Links aus; die SPA startet und rendert die passende Route.
+- `public/.nojekyll` verhindert Jekyll-Verarbeitung.
+- `public/sitemap.xml` und `public/robots.txt` sind auf die GitHub-Pages-URL gesetzt.
+
+### Lokal für GitHub Pages bauen
+
+```bash
+npm run build:pages     # VITE_BASE=/alps-bte-shop/ + 404.html
+```
+
+### Wenn der Repo-Name anders ist
+
+- Workflow: passt sich automatisch an den Repo-Namen an.
+- Lokal: `VITE_BASE=/<repo>/ npm run build`.
+- `public/sitemap.xml` und `public/robots.txt`: URL anpassen.
+
+## Alternative: Cloudflare Pages
 
 ```bash
 npm run build

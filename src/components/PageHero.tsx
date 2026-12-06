@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { asset } from '@/lib/asset';
 import { HexPattern } from './HexPattern';
 import styles from './PageHero.module.scss';
 
@@ -14,7 +15,7 @@ interface Props {
 export function PageHero({ title, highlight, lead, image, children }: Props) {
   return (
     <section className={styles.hero}>
-      {image && <img className={styles.bg} src={image} alt="" />}
+      {image && <img className={styles.bg} src={asset(image)} alt="" />}
       <HexPattern className={styles.hex} cols={6} rows={4} r={54} fade="left" />
       <div className={`container ${styles.inner}`}>
         <h1>

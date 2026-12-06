@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
-Sitemap: /sitemap.xml
+
+Sitemap: https://cinnazeyy.github.io/alps-bte-shop/sitemap.xml

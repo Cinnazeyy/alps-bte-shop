@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, Database, Download, Info, Map as MapIcon } from 'lucide-react';
 import { usePageTitle } from '@/hooks/usePageTitle';
+import { asset } from '@/lib/asset';
 import { Button } from '@/components/Button';
 import { SectionHeading } from '@/components/SectionHeading';
 import { ExampleImage } from '@/components/ExampleImage';
@@ -29,9 +30,9 @@ const CARDS = [
 ];
 
 const IMAGES = [
-  { src: '/img/gallery/wien/0.webp', w: 960, h: 508, caption: 'Wiener Rathaus', alt: 'Minecraft-Nachbau des Wiener Rathauses mit seinen gotischen Türmen' },
-  { src: '/img/gallery/luzern/3.webp', w: 929, h: 528, caption: 'Kapellbrücke Luzern', alt: 'Minecraft-Nachbau der Kapellbrücke mit Wasserturm in Luzern' },
-  { src: '/img/gallery/oesterreich/1.webp', w: 960, h: 508, caption: 'Hallstatt', alt: 'Minecraft-Nachbau von Hallstatt am Seeufer' },
+  { src: asset('/img/gallery/wien/0.webp'), w: 960, h: 508, caption: 'Wiener Rathaus', alt: 'Minecraft-Nachbau des Wiener Rathauses mit seinen gotischen Türmen' },
+  { src: asset('/img/gallery/luzern/3.webp'), w: 929, h: 528, caption: 'Kapellbrücke Luzern', alt: 'Minecraft-Nachbau der Kapellbrücke mit Wasserturm in Luzern' },
+  { src: asset('/img/gallery/oesterreich/1.webp'), w: 960, h: 508, caption: 'Hallstatt', alt: 'Minecraft-Nachbau von Hallstatt am Seeufer' },
 ];
 
 export default function Home() {
@@ -42,7 +43,7 @@ export default function Home() {
       <section className={styles.hero} aria-labelledby="home-title">
         <img
           className={styles.heroImg}
-          src="/img/home/hero.webp"
+          src={asset('/img/home/hero.webp')}
           width={1920}
           height={1080}
           alt="Beispiel Minecraft-Nachbau von Lausanne Altstadt aus dem Alps BTE Community Server"

@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, Check, X } from 'lucide-react';
 import { usePageTitle } from '@/hooks/usePageTitle';
+import { asset } from '@/lib/asset';
 import { PageHero } from '@/components/PageHero';
 import { SectionHeading } from '@/components/SectionHeading';
 import { Button } from '@/components/Button';
@@ -37,8 +38,8 @@ const REQUIREMENTS: [string, string, string][] = [
 ];
 
 const IMAGES = [
-  { src: '/img/gallery/wien/7.webp', w: 960, h: 540, caption: 'Schloss Schönbrunn', alt: 'Minecraft-Nachbau von Schloss Schönbrunn mit Vorplatz und Blumenbeeten' },
-  { src: '/img/gallery/luzern/3.webp', w: 929, h: 528, caption: 'Kapellbrücke Luzern', alt: 'Minecraft-Nachbau der Kapellbrücke mit Wasserturm in Luzern' },
+  { src: asset('/img/gallery/wien/7.webp'), w: 960, h: 540, caption: 'Schloss Schönbrunn', alt: 'Minecraft-Nachbau von Schloss Schönbrunn mit Vorplatz und Blumenbeeten' },
+  { src: asset('/img/gallery/luzern/3.webp'), w: 929, h: 528, caption: 'Kapellbrücke Luzern', alt: 'Minecraft-Nachbau der Kapellbrücke mit Wasserturm in Luzern' },
 ];
 
 export default function Produkt() {

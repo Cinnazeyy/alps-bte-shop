@@ -6,6 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
+    "postbuild": "node scripts/postbuild.mjs",
+    "build:pages": "VITE_BASE=/alps-bte-shop/ npm run build",
     "preview": "vite preview",
     "typecheck": "tsc -b"
   },
