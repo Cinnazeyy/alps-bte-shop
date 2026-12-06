@@ -19,14 +19,27 @@ API-Keys erzeugt. Das Design basiert auf der bestehenden Vereins-Website (`websi
 | 5 – Datenschutz | `/datenschutz`, Cookie-Banner, `/cookies` |
 | 6 – Gewerbe | `/kontakt`, `/impressum` (§ 5 ECG, §§ 24/25 MedienG) |
 
+## Vor dem Public-Push
+
+Das GitHub-Repo ist öffentlich (GitHub Pages Free). Damit werden auch alle Dateien im Repo öffentlich:
+
+- **Adresse:** `src/data/site.ts` und `index.html` enthalten die c/o-Adresse aus dem Vereinsregister.
+  Vor dem Push entscheiden: Geschäftsadresse einsetzen oder die Veröffentlichung ausdrücklich freigeben.
+- **Builder:innen-Rechte:** Die Screenshots in `public/img/` zeigen Community-Builds. Nur pushen,
+  wenn die Rechte für die öffentliche Darstellung geklärt sind.
+- **Keine Secrets:** keine echten API-Keys, Zahlungsdaten oder Zugangsdaten im Repo.
+- **Impressum:** Telefonnummer/UID/USt.-Status vor echtem Betrieb klären.
+
 ## Entwicklung
 
 ```bash
 npm install
 npm run dev       # http://localhost:5173
-npm run build     # → dist/
+npm run build     # → dist/ (lokale Vorschau, Base /)
 npm run preview   # http://localhost:4173
 ```
+
+Nach `npm run build:pages` (Base `/alps-bte-shop/`) für die lokale Vorschau wieder `npm run build` ausführen.
 
 ## Deployment (GitHub Pages, User-Profil)
 
