@@ -24,7 +24,6 @@ const EXCLUDED = [
   'Hosting (der Server läuft bei dir)',
   'Community-Builds (die Welt ist leer)',
   'Rohdaten (nur API-Zugang im Rahmen der Lizenz)',
-  'Bäume (in Version 1 deaktiviert)',
 ];
 
 const REQUIREMENTS: [string, string, string][] = [

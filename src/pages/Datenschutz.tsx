@@ -190,8 +190,9 @@ export default function Datenschutz() {
           <p>
             Betrifft die Server-Software, nicht die Website: <strong>bStats</strong> sendet anonyme Plugin-Statistiken
             (zufällige Server-ID, Spielerzahl, Versionen, technisch die Server-IP); <strong>PluginUpdater</strong> prüft
-            auf neue Versionen (IP, Plugin-Version). Im Produkt ist bStats <strong>standardmäßig deaktiviert</strong>,
-            Update-Checks sind abschaltbar. Für deinen Server bist du selbst verantwortlich; der Verein erhält keine Daten.
+            auf neue Versionen (IP, Plugin-Version). Im Produkt kann bStats in der Server-Konfiguration{' '}
+            <strong>deaktiviert werden</strong>; Update-Checks sind abschaltbar. Für deinen Server bist du selbst
+            verantwortlich; der Verein erhält keine Daten.
           </p>
         </Sec>
 

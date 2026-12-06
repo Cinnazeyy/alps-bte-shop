@@ -76,7 +76,7 @@ export const OSS: { name: string; license: string; holder: string; note: string;
   { name: 'Terra--', license: 'MIT', holder: '© SmylerMC', note: 'Projektion und Generierung', href: 'https://github.com/SmylerMC/terraminusminus' },
   { name: 'Paper', license: 'GPLv3', holder: '© PaperMC', note: 'Server; nicht mitgeliefert, Installer lädt von papermc.io', href: 'https://github.com/PaperMC/Paper' },
   { name: 'FastAsyncWorldEdit', license: 'GPLv3', holder: '© IntellectualSites', note: 'nicht mitgeliefert, offizielle Quelle', href: 'https://github.com/IntellectualSites/FastAsyncWorldEdit' },
-  { name: 'bStats', license: 'MIT', holder: '© bStats', note: 'Plugin-Statistik, standardmäßig deaktiviert', href: 'https://github.com/Bastian/bStats-Metrics' },
+  { name: 'bStats', license: 'MIT', holder: '© bStats', note: 'Plugin-Statistik; in der Server-Konfiguration deaktivierbar', href: 'https://github.com/Bastian/bStats-Metrics' },
   { name: 'PluginUpdater', license: 'GPLv3', holder: 'OakLoaf', note: 'Update-Check; zur Laufzeit geladen, nicht mitgeliefert', href: 'https://github.com/OakLoaf/PluginUpdater' },
   { name: 'React, React Router, Vite', license: 'MIT', holder: '© Meta, Remix Software, VoidZero und Mitwirkende', note: 'Website', href: 'https://github.com/facebook/react' },
   { name: 'lucide-react', license: 'ISC', holder: '© Lucide Contributors', note: 'Website-Icons', href: 'https://github.com/lucide-icons/lucide' },
