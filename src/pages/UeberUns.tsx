@@ -42,9 +42,10 @@ export default function UeberUns() {
             id="verein-h"
             lead={
               <>
-                Alps BTE ist keine fiktive Organisation: Wir sind ein realer, ehrenamtlich geführter Verein mit Sitz
-                in Wien und bauen seit 2020 Österreich, die Schweiz und Liechtenstein in Minecraft nach. Einblicke in
-                die echte Arbeit gibt es auf <ExternalLink href={LINKS.youtube}>YouTube</ExternalLink> und{' '}
+                Alps BTE ist btw keine fiktive Organisation. Ich bin tatsächlich Obmann dieses realen, ehrenamtlich geführter Verein mit Sitz
+                in Wien. Wir bauen schon seit 2020 Österreich, die Schweiz und Liechtenstein in Minecraft nach, und hatten schon mal die idee sowas ähnliches auch zu verkaufen,
+                daher hab ich das als Praxisbeispiel genommen. Unser Corporate design gab es schon vorher, und diese ganze website ist sehr stark an unserer (immer noch Work In Progress) neuen website angelehnt.
+                Falls es Sie interessiert, gibt es Einblicke in das echte Projekt auf <ExternalLink href={LINKS.youtube}>YouTube</ExternalLink> und{' '}
                 <ExternalLink href={LINKS.instagram}>Instagram</ExternalLink>. :)
               </>
             }
