@@ -40,6 +40,13 @@ Die Seite läuft dann unter **https://cinnazeyy.github.io/alps-bte-shop/**.
 2. Lokal verbinden und pushen:
 
 ```bash
+bash scripts/push-to-github.sh
+```
+
+Das Skript setzt das Remote, prüft, ob das Repo existiert, und pusht `main`.
+Alternativ manuell:
+
+```bash
 git remote add origin git@github.com:Cinnazeyy/alps-bte-shop.git
 git branch -M main
 git push -u origin main
