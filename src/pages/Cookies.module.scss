@@ -1,0 +1,138 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: $sp-6;
+  h2 {
+    font-size: $fs-h3;
+    margin-bottom: $sp-4;
+  }
+}
+
+.status {
+  padding: $sp-5;
+  border: 2px solid $black;
+  border-left: 6px solid $red;
+  border-radius: $radius;
+  background: $gray-50;
+  h2 {
+    font-size: $fs-h4 !important;
+    margin-bottom: $sp-2 !important;
+  }
+  p + p {
+    margin-top: $sp-2;
+  }
+}
+
+.msg {
+  font-weight: 700;
+}
+
+.cats {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: $sp-3;
+}
+
+.cat {
+  padding: $sp-4 $sp-5;
+  border: 1px solid $gray-300;
+  border-radius: $radius-lg;
+  background: $white;
+  p {
+    margin-top: $sp-2;
+    font-size: $fs-sm;
+    color: $gray-600;
+    max-width: 62ch;
+  }
+}
+
+.catHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $sp-4;
+  label {
+    font-weight: 800;
+    font-size: $fs-md;
+    cursor: pointer;
+  }
+
+  // Checkbox styled as a switch (role="switch"); state also visible by position + colour.
+  input {
+    appearance: none;
+    flex: none;
+    position: relative;
+    width: 48px;
+    height: 28px;
+    margin: 0;
+    border: 2px solid $gray-600;
+    border-radius: 999px;
+    background: $white;
+    cursor: pointer;
+    transition: background 0.15s $ease;
+    &::after {
+      content: '';
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: $gray-600;
+      transition: transform 0.15s $ease;
+    }
+    &:checked {
+      background: $black;
+      border-color: $black;
+      &::after {
+        transform: translateX(20px);
+        background: $white;
+      }
+    }
+    &:disabled {
+      cursor: not-allowed;
+      background: $gray-500;
+      border-color: $gray-500;
+    }
+    &:focus-visible {
+      @include focus-ring;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+      &::after {
+        transition: none;
+      }
+    }
+  }
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $sp-2;
+  margin-top: $sp-5;
+}
+
+.tableSection {
+  p {
+    margin-top: $sp-4;
+    max-width: 76ch;
+  }
+  a {
+    color: $black;
+    font-weight: 700;
+    text-decoration-color: $red;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+    &:hover {
+      color: $red-dark;
+    }
+  }
+  code {
+    font-size: 0.95em;
+    white-space: nowrap;
+  }
+}
