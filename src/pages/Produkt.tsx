@@ -5,9 +5,7 @@ import { PageHero } from '@/components/PageHero';
 import { SectionHeading } from '@/components/SectionHeading';
 import { Button } from '@/components/Button';
 import { ExampleImage } from '@/components/ExampleImage';
-import { ExternalLink } from '@/components/ExternalLink';
-import { YouTubeConsent } from '@/components/YouTubeConsent';
-import { DISCLAIMERS, LINKS, PRODUCT } from '@/data/site';
+import { DISCLAIMERS, PRODUCT } from '@/data/site';
 import styles from './Produkt.module.scss';
 
 const INCLUDED = [
@@ -111,21 +109,9 @@ export default function Produkt() {
         </div>
       </section>
 
-      <section className="section" aria-labelledby="video-title">
+      <section className="section" aria-labelledby="examples-title">
         <div className="container">
-          <SectionHeading id="video-title" title="Video &" highlight="Beispiele" />
-          <div className={styles.video}>
-            <YouTubeConsent src={LINKS.youtubeEmbed} title="Alps BTE – Tutorial-Video auf YouTube" />
-            <details className={styles.details}>
-              <summary>Videobeschreibung</summary>
-              <p>
-                Tutorial-Video vom YouTube-Kanal von Alps BTE mit Aufnahmen aus Minecraft Java Edition. Die gezeigten
-                Bauwerke sind Community-Builds und nicht Teil von Terrain World. Untertitel kannst du im Player über
-                „Untertitel (CC)“ einblenden, sofern YouTube welche bereitstellt.{' '}
-                <ExternalLink href={LINKS.youtubeWatch}>Video auf YouTube ansehen</ExternalLink>
-              </p>
-            </details>
-          </div>
+          <SectionHeading id="examples-title" title="So sieht es" highlight="aus" lead="Beispiele aus dem Alps-BTE-Community-Server – die Bauwerke sind nicht im Produkt enthalten." />
           <ul className={styles.gallery}>
             {IMAGES.map((img) => (
               <li key={img.src}>
@@ -146,7 +132,7 @@ export default function Produkt() {
         <div className={`container ${styles.cta}`}>
           <div>
             <h2 id="cta-title">
-              {PRODUCT.name} für <span className="hl">15 € / 15 CHF</span> einmalig
+              {PRODUCT.name} für <span className="hl">15 €</span> einmalig
             </h2>
             <p>Einmalkauf ohne Abo – inkl. API-Key, 12 Monate Updates und E-Mail-Support.</p>
           </div>

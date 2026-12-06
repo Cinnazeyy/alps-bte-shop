@@ -33,21 +33,6 @@
   color: $red-dark;
 }
 
-.video {
-  max-width: 800px;
-}
-.details {
-  margin-top: $sp-3;
-  summary {
-    cursor: pointer;
-    font-weight: 700;
-    min-height: 24px;
-  }
-  p {
-    margin-top: $sp-2;
-    color: $gray-600;
-  }
-}
 .gallery {
   list-style: none;
   margin: $sp-6 0 0;

@@ -25,7 +25,7 @@ export default function Preise() {
               {PRODUCT.name}
             </h2>
             <p className={styles.price}>
-              <span className={styles.amount}>15 € / 15 CHF</span> <span className={styles.unit}>einmalig</span>
+              <span className={styles.amount}>15 €</span> <span className={styles.unit}>einmalig</span>
             </p>
             <ul className={styles.features}>
               {PRODUCT.includes.map((f) => (

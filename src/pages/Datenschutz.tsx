@@ -19,7 +19,6 @@ const TOC: TocItem[] = [
   { id: 'api', label: 'API' },
   { id: 'newsletter', label: 'Newsletter' },
   { id: 'cookies', label: 'Cookies und Analyse' },
-  { id: 'youtube', label: 'YouTube' },
   { id: 'discord', label: 'Discord-Link' },
   { id: 'bstats', label: 'bStats und PluginUpdater' },
   { id: 'empfaenger', label: 'Empfänger und Drittländer' },
@@ -66,8 +65,7 @@ function ConsentStatus() {
   if (!consent) return <p className={styles.status}>Noch keine Auswahl gespeichert – optionale Dienste sind aus.</p>;
   return (
     <p className={styles.status}>
-      Deine Auswahl: Analyse <strong>{consent.analytics ? 'erlaubt' : 'abgelehnt'}</strong>, externe Medien{' '}
-      <strong>{consent.media ? 'erlaubt' : 'abgelehnt'}</strong>.
+      Deine Auswahl: Analyse <strong>{consent.analytics ? 'erlaubt' : 'abgelehnt'}</strong>.
     </p>
   );
 }
@@ -181,32 +179,14 @@ export default function Datenschutz() {
           <ConsentStatus />
         </Sec>
 
-        <Sec id="youtube" n={8} title="YouTube-Videos">
-          <p>
-            Das Produktvideo wird über <code>youtube-nocookie.com</code> erst nach Klick auf „Video laden“ oder nach
-            Erlaubnis „Externe Medien“ geladen (Zwei-Klick-Lösung); vorher besteht keine Verbindung zu YouTube.
-          </p>
-          <Facts
-            zweck="Wiedergabe des Videos."
-            daten="IP-Adresse, Geräte- und Browserdaten, Nutzungsdaten des Players."
-            grundlage="Art. 6 Abs 1 lit a DSGVO, § 165 Abs 3 TKG 2021 (Einwilligung)."
-            dauer={
-              <>
-                nach Google (Google Ireland Ltd. als eigener Verantwortlicher,{' '}
-                <ExternalLink href="https://policies.google.com/privacy?hl=de">Datenschutzerklärung</ExternalLink>).
-              </>
-            }
-          />
-        </Sec>
-
-        <Sec id="discord" n={9} title="Discord-Link">
+        <Sec id="discord" n={8} title="Discord-Link">
           <p>
             Discord verlinken wir nur als einfachen Link, ohne Widget oder Pixel. Erst beim Klick gelten die Bestimmungen
             von Discord Inc. (USA).
           </p>
         </Sec>
 
-        <Sec id="bstats" n={10} title="bStats und PluginUpdater">
+        <Sec id="bstats" n={9} title="bStats und PluginUpdater">
           <p>
             Betrifft die Server-Software, nicht die Website: <strong>bStats</strong> sendet anonyme Plugin-Statistiken
             (zufällige Server-ID, Spielerzahl, Versionen, technisch die Server-IP); <strong>PluginUpdater</strong> prüft
@@ -215,23 +195,22 @@ export default function Datenschutz() {
           </p>
         </Sec>
 
-        <Sec id="empfaenger" n={11} title="Empfänger und Drittlandübermittlung">
+        <Sec id="empfaenger" n={10} title="Empfänger und Drittlandübermittlung">
           <p>Wir verkaufen keine Daten. Empfänger (Auftragsverarbeiter mit Vertrag nach Art. 28 DSGVO, wo zutreffend):</p>
           <ul>
             <li>Cloudflare, Inc. (USA) – Hosting;</li>
             <li>E-Mail-Provider (EU) – Anfragen;</li>
-            <li>Google Ireland Ltd. – YouTube, nur mit Einwilligung;</li>
             <li>geplant: Stripe Payments Europe (IE), PayPal Europe (LU), Bank (AT), Newsletter-Dienst (EU);</li>
             <li>Steuerberatung und Finanzbehörden bei gesetzlicher Pflicht.</li>
           </ul>
           <p>
-            Übermittlungen in die USA (Cloudflare, Google, Stripe) stützen sich auf den Angemessenheitsbeschluss zum{' '}
+            Übermittlungen in die USA (Cloudflare, Stripe) stützen sich auf den Angemessenheitsbeschluss zum{' '}
             <strong>EU-US Data Privacy Framework</strong> (Art. 45 DSGVO), sonst auf Standardvertragsklauseln (Art. 46
             DSGVO). Daten werden gelöscht, sobald der Zweck wegfällt und keine Aufbewahrungspflicht besteht.
           </p>
         </Sec>
 
-        <Sec id="rechte" n={12} title="Deine Rechte">
+        <Sec id="rechte" n={11} title="Deine Rechte">
           <p>
             Du hast das Recht auf Auskunft (Art. 15), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung (Art. 18),
             Datenübertragbarkeit (Art. 20) und Widerspruch (Art. 21 DSGVO) sowie auf jederzeitigen Widerruf einer
@@ -245,7 +224,7 @@ export default function Datenschutz() {
           </p>
         </Sec>
 
-        <Sec id="sonstiges" n={13} title="Sicherheit, Minderjährige, Änderungen">
+        <Sec id="sonstiges" n={12} title="Sicherheit, Minderjährige, Änderungen">
           <ul>
             <li>
               <strong>Sicherheit (Art. 32 DSGVO):</strong> HTTPS, statische Seite ohne Datenbank, im Echtbetrieb gehashte

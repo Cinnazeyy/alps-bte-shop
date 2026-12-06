@@ -9,7 +9,6 @@ export const LICENSE_URLS = {
   gpl3: 'https://www.gnu.org/licenses/gpl-3.0.html',
   isc: 'https://opensource.org/license/isc-license-txt',
   minecraft: 'https://www.minecraft.net/de-de/usage-guidelines',
-  youtube: 'https://www.youtube.com/t/terms',
 } as const;
 export type LicenseKey = keyof typeof LICENSE_URLS;
 
@@ -22,7 +21,6 @@ export const LICENSE_LIST: { key: LicenseKey; label: string }[] = [
   { key: 'isc', label: 'ISC License' },
   { key: 'ofl', label: 'SIL Open Font License 1.1' },
   { key: 'minecraft', label: 'Minecraft Usage Guidelines' },
-  { key: 'youtube', label: 'YouTube-Nutzungsbedingungen' },
 ];
 
 export const GEO_SOURCES: { source: string; use: string; license: string; key: LicenseKey; attribution: string }[] = [
@@ -67,11 +65,10 @@ export const MEDIA: { medium: string; type: string; rights: string; key?: Licens
   { medium: 'Kapellbrücke Luzern (/img/gallery/luzern/3.webp)', type: 'Bild (Screenshot)', rights: BUILD, key: 'minecraft' },
   { medium: 'Hallstatt (/img/gallery/oesterreich/1.webp)', type: 'Bild (Screenshot)', rights: BUILD, key: 'minecraft' },
   { medium: 'Schloss Schönbrunn (/img/gallery/wien/7.webp)', type: 'Bild (Screenshot)', rights: BUILD, key: 'minecraft' },
-  { medium: 'Video „Alps BTE“ (youtube-nocookie.com, eingebettet)', type: 'Video', rights: '© Alps BTE; Einbettung nach YouTube-Nutzungsbedingungen', key: 'youtube' },
   { medium: 'Schrift Inter (selbst gehostet)', type: 'Schrift', rights: '© Rasmus Andersson, SIL OFL 1.1', key: 'ofl' },
   { medium: 'Icons (lucide-react)', type: 'Grafik (SVG)', rights: '© Lucide Contributors, ISC', key: 'isc' },
   { medium: 'Texte aller Seiten', type: 'Text', rights: '© Alps BTE, eigene Texte' },
-  { medium: 'Audio', type: 'Audio', rights: 'keine Audiodateien verwendet' },
+  { medium: 'Video und Audio', type: '–', rights: 'keine Video- oder Audiodateien verwendet' },
 ];
 
 export const OSS: { name: string; license: string; holder: string; note: string; href: string }[] = [

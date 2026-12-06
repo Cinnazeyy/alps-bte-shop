@@ -4,7 +4,7 @@ import { PageHero } from '@/components/PageHero';
 import { LegalLayout, type TocItem } from '@/components/LegalLayout';
 import { ExternalLink } from '@/components/ExternalLink';
 import { usePageTitle } from '@/hooks/usePageTitle';
-import { EMAILS, LEGAL_DATE, LINKS, VEREIN } from '@/data/site';
+import { EMAILS, LEGAL_DATE, VEREIN } from '@/data/site';
 
 const TOC: TocItem[] = [
   { id: 'geltungsbereich', label: 'Geltungsbereich' },
@@ -61,10 +61,6 @@ export default function Barrierefreiheit() {
         <Sec id="nicht-barrierefrei" n={3} title="Nicht barrierefreie Inhalte">
           <ul>
             <li>
-              <strong>YouTube-Player:</strong> Bedienelemente und Untertitel liegen außerhalb unseres Einflusses.
-              Alternative: das Video direkt auf <ExternalLink href={LINKS.youtubeWatch}>YouTube</ExternalLink>.
-            </li>
-            <li>
               <strong>Screenshots:</strong> Alternativtexte beschreiben die Bauwerke, können aber nicht alle Details
               wiedergeben. Die Bilder sind für die Nutzung des Shops nicht notwendig.
             </li>
@@ -87,7 +83,7 @@ export default function Barrierefreiheit() {
             <li>Alternativtexte für inhaltliche Bilder; dekorative Grafiken sind ausgeblendet.</li>
             <li>Formulare mit sichtbaren Labels, <code>autocomplete</code>, verknüpften Fehlertexten und Fehlerzusammenfassung; Statusmeldungen über Live-Regionen.</li>
             <li>Tabellen mit Beschriftung und Kopfzellen.</li>
-            <li>Kein Autoplay; Video erst nach Klick; „Bewegung reduzieren“ wird beachtet.</li>
+            <li>Keine automatisch abspielenden Medien; „Bewegung reduzieren“ wird beachtet.</li>
             <li>Cookie-Banner ohne Blockade; „Alle ablehnen“ gleichwertig zu „Alle akzeptieren“.</li>
             <li><code>lang="de"</code>, eindeutige Seitentitel, responsiv ab 320 px, Zoom bis 400 %, Klickflächen ≥ 24 × 24 px.</li>
           </ul>

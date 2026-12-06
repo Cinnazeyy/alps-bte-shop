@@ -3,12 +3,11 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState, t
 /** Consent categories. "essential" is always on and therefore not stored. */
 export interface Consent {
   analytics: boolean;
-  media: boolean;
   /** ISO timestamp of the decision. */
   date: string;
 }
 
-export const CONSENT_KEY = 'alpsbte_consent_v1';
+export const CONSENT_KEY = 'alpsbte_consent_v2';
 
 interface Ctx {
   consent: Consent | null;
@@ -69,8 +68,8 @@ export function ConsentProvider({ children }: { children: ReactNode }) {
       consent,
       bannerOpen,
       save,
-      acceptAll: () => save({ analytics: true, media: true }),
-      rejectAll: () => save({ analytics: false, media: false }),
+      acceptAll: () => save({ analytics: true }),
+      rejectAll: () => save({ analytics: false }),
       openSettings: () => setBannerOpen(true),
       closeBanner: () => setBannerOpen(false),
       reset,

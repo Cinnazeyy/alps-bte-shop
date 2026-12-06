@@ -33,24 +33,18 @@ export const LINKS = {
   discord: 'https://discord.gg/vgkspay',
   bte: 'https://buildtheearth.net/teams/alps',
   website: 'https://alps-bte.com',
-  youtubeEmbed: 'https://www.youtube-nocookie.com/embed/MdFMsJ9pNls',
-  youtubeWatch: 'https://www.youtube.com/watch?v=MdFMsJ9pNls',
   odr: 'https://ec.europa.eu/consumers/odr',
 } as const;
 
 /**
  * Business model: exactly ONE offer – a one-time purchase (Einmalkauf), no subscriptions, no free tier.
- * EUR price incl. 20 % Austrian USt. (EU customers; OSS threshold of 10.000 € not exceeded → Austrian rate).
- * CHF price for customers in Switzerland/Liechtenstein: final price, no Swiss MWST charged
- * (worldwide turnover below the CHF 100.000 registration threshold – zu prüfen).
+ * Price in EUR incl. 20 % Austrian USt. (OSS threshold of 10.000 € for EU B2C sales not exceeded → Austrian rate).
  */
 export const PRODUCT = {
   name: 'Alps BTE Terrain',
   priceEUR: 15,
-  priceCHF: 15,
-  priceLabel: '15 € bzw. 15 CHF',
-  vatNote:
-    'Einmalzahlung. 15 € inkl. 20 % USt. für Kund:innen in der EU; 15 CHF Endpreis für Kund:innen in der Schweiz und in Liechtenstein (keine Schweizer MWST ausgewiesen). Keine Versandkosten, kein Abo.',
+  priceLabel: '15 €',
+  vatNote: 'Einmalzahlung, 15 € inkl. 20 % USt. (davon 2,50 € USt.). Keine Versandkosten, kein Abo.',
   includes: [
     'Installer für Windows, macOS und Linux (lädt Paper/FAWE von den offiziellen Quellen)',
     'Vorkonfigurierter Server mit TerraPlusMinus-Plugin und leerer Welt',

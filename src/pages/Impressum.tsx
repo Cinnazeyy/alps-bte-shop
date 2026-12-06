@@ -88,7 +88,7 @@ export default function Impressum() {
               <dt>Gewerbeberechtigung</dt>
               <dd>keine angegeben (Demo; vor echtem Betrieb zu prüfen) – Gewerbebehörde wäre der Magistrat der Stadt Wien</dd>
               <dt>UID-Nummer</dt>
-              <dd>keine angegeben; Preise in EUR inkl. 20 % USt., in CHF ohne ausgewiesene Schweizer MWST; Steuerstatus vor echtem Betrieb zu prüfen</dd>
+              <dd>keine angegeben; Preise in EUR inkl. 20 % USt.; Steuerstatus vor echtem Betrieb zu prüfen</dd>
               <dt>Aufsichtsbehörde</dt>
               <dd>Landespolizeidirektion Wien als Vereinsbehörde</dd>
               <dt>Kammerzugehörigkeit</dt>

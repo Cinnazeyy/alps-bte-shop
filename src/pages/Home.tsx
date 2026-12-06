@@ -62,7 +62,7 @@ export default function Home() {
               Produkt ansehen
             </Button>
             <Button to="/preise" size="lg" variant="outline-light">
-              15 € / 15 CHF einmalig
+              15 € einmalig
             </Button>
           </div>
           <p className={styles.heroCaption}>

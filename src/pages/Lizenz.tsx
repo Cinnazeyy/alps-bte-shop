@@ -68,8 +68,7 @@ export default function Lizenz() {
           </p>
           <p>
             Der Vertrag kommt zustande, wenn du im <Link to="/checkout">Checkout</Link> auf „Jetzt kaufen“ klickst und
-            wir per E-Mail bestätigen. Preise sind Endpreise (in EUR inkl. 20 % USt.; in CHF ohne ausgewiesene
-            Schweizer MWST). „Verbraucher:in“ und „Unternehmer:in“ im Sinne des
+            wir per E-Mail bestätigen. Preise sind Endpreise in EUR inkl. 20 % USt. „Verbraucher:in“ und „Unternehmer:in“ im Sinne des
             § 1 KSchG; abweichende AGB von Unternehmer:innen gelten nur mit schriftlicher Zustimmung.
           </p>
         </Section>

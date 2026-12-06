@@ -8,14 +8,9 @@ import { usePageTitle } from '@/hooks/usePageTitle';
 import styles from './Checkout.module.scss';
 
 const COUNTRIES = ['Österreich', 'Deutschland', 'Anderes EU-Land', 'Schweiz', 'Liechtenstein'];
-const isChf = (country: string) => country === 'Schweiz' || country === 'Liechtenstein';
-
-/** Price shown for the selected country: CH/LI pay a CHF final price, EU customers EUR incl. 20 % USt. */
-function priceFor(country: string) {
-  if (isChf(country)) return { total: `${PRODUCT.priceCHF} CHF`, tax: 'Endpreis (keine MWST ausgewiesen)' };
-  const vat = Math.round((PRODUCT.priceEUR - PRODUCT.priceEUR / 1.2) * 100) / 100;
-  return { total: eur(PRODUCT.priceEUR), tax: `inkl. ${eur(vat)} USt. (20 %)` };
-}
+/** Single price for everyone: 15 € incl. 20 % USt. */
+const VAT = Math.round((PRODUCT.priceEUR - PRODUCT.priceEUR / 1.2) * 100) / 100;
+const PRICE = { total: eur(PRODUCT.priceEUR), tax: `inkl. ${eur(VAT)} USt. (20 %)` };
 
 /** Fake API key – random, generated locally, never sent anywhere. */
 function demoKey() {
@@ -158,7 +153,7 @@ export default function Checkout() {
     document.getElementById(id)?.focus();
   };
 
-  const price = priceFor(form.country);
+  const price = PRICE;
   const emailDesc = ['co-email-hint', err('co-email') && 'co-email-error'].filter(Boolean).join(' ');
 
   return (
@@ -295,8 +290,8 @@ export default function Checkout() {
                     <option key={c}>{c}</option>
                   ))}
                 </select>
-                <span id="co-country-hint" className="field-hint" aria-live="polite">
-                  Preis für dein Land: {price.total}, {price.tax}.
+                <span id="co-country-hint" className="field-hint">
+                  Für die Rechnungsangabe. Preis: {price.total}, {price.tax}.
                 </span>
               </div>
 
