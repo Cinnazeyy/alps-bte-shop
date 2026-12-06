@@ -79,7 +79,7 @@ export default function Home() {
             id="was-title"
             title="Was ist"
             highlight="Alps BTE Terrain?"
-            lead="Alps BTE Terrain verwandelt amtliche Geodaten in eine spielbare 1:1-Welt auf deinem eigenen Minecraft-Server. Im Mittelpunkt stehen unser eigener Generator und eine API, die die Geodaten speziell für das Projekt aufbereitet."
+            lead="Alps BTE Terrain ist die Landschaft, die du von unserem Servernetzwerk kennst. Damit generierst du sie selbst auf deinem eigenen Minecraft-Server. Im Mittelpunkt stehen unser eigener Generator und eine API, die die Geodaten speziell für das Projekt aufbereitet."
           />
           <ul className={styles.cards}>
             {CARDS.map(({ icon: Icon, title, text, link }) => (
