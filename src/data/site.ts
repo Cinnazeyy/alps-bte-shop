@@ -25,7 +25,7 @@ export const VEREIN = {
     'Förderung von Kunst und Kultur durch den digitalen Nachbau von Städten und Landschaften in Österreich, der Schweiz und Liechtenstein; die Tätigkeit des Vereins ist nicht auf Gewinn gerichtet.',
   founded: '24.02.2026',
   projectSince: '2020',
-  trade: 'Dienstleistungen in der automatischen Datenverarbeitung und Informationstechnik (freies Gewerbe)',
+  trade: 'Dienstleistungen in der automatischen Datenverarbeitung und Informationstechnik (freies Gewerbe; in Anmeldung)',
   tradeAuthority: 'Magistrat der Stadt Wien',
   vat: 'Kleinunternehmerregelung gemäß § 6 Abs 1 Z 27 UStG; Umsatzsteuer wird nicht ausgewiesen.',
   uid: 'keine UID (Kleinunternehmerregelung)',

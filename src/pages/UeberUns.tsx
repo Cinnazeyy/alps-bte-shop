@@ -266,10 +266,10 @@ export default function UeberUns() {
       {/* -------------------------------------------------------- Recherche */}
       <section id="recherche" className={`section section--gray ${styles.anchor}`} aria-labelledby="recherche-h">
         <div className="container">
-          <SectionHeading eyebrow="Markenrecherche" title="Geprüft, so weit" highlight="wir können." id="recherche-h" />
+          <SectionHeading eyebrow="Markenrecherche" title="Geprüft, so weit" highlight="ich kann." id="recherche-h" />
           <div className="prose">
             <p>
-              Wir haben „Alps BTE“, „BuildTheEarth“ und „Alps BTE Terrain“ für die Klassen 9, 35, 41 und 42 recherchiert in:{' '}
+              Ich habe „Alps BTE“, „BuildTheEarth“ und „Alps BTE Terrain“ für die Klassen 9, 35, 41 und 42 recherchiert in:{' '}
               {DATABASES.map((d, i) => (
                 <span key={d.name}>
                   <ExternalLink href={d.href}>{d.name}</ExternalLink>
@@ -278,9 +278,9 @@ export default function UeberUns() {
               ))}
             </p>
             <p>
-              Stand {LEGAL_DATE} haben wir keine identische Markeneintragung für „Alps BTE“ in diesen Klassen gefunden.
-              „BuildTheEarth“ ist ein Community-Projekt, keine eigene Rechtsform. Eine Markenanmeldung besteht nicht; wir führen
-              keine „®“-Kennzeichnung. Vor einer echten kommerziellen Nutzung aktualisieren wir die Recherche und lassen sie
+              Stand {LEGAL_DATE} habe ich keine identische Markeneintragung für „Alps BTE“ in diesen Klassen gefunden.
+              „BuildTheEarth“ ist ein Community-Projekt, keine eigene Rechtsform. Eine Markenanmeldung besteht nicht; ich führe
+              keine „®“-Kennzeichnung. Vor einer echten kommerziellen Nutzung aktualisiere ich die Recherche und lasse sie
               rechtlich prüfen.
             </p>
             <p>
