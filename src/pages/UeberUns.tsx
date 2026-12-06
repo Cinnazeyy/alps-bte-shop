@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { PageHero } from '@/components/PageHero';
 import { SectionHeading } from '@/components/SectionHeading';
 import { ExternalLink } from '@/components/ExternalLink';
+import { HexPattern } from '@/components/HexPattern';
 import { usePageTitle } from '@/hooks/usePageTitle';
 import { asset } from '@/lib/asset';
 import { DISCLAIMERS, LEGAL_DATE, LINKS, PRODUCT, VEREIN } from '@/data/site';
@@ -201,6 +202,24 @@ export default function UeberUns() {
               </p>
             </li>
           </ul>
+
+          <div className={styles.patternNote}>
+            <HexPattern className={styles.patternVisual} cols={7} rows={4} r={32} gap={0.18} tone="light" />
+            <div>
+              <h3>Ergänzendes Markenelement: das Hexagon-Muster</h3>
+              <p>
+                Das Hexagon ist die geometrische Klammer um den Flaggenwürfel: dünne, gleichmäßig ausgerichtete
+                Sechseck-Linien, die auf Bannern, Hero-Flächen und Abschnittsübergängen als ruhiges Raster erscheinen.
+                Es verbindet die drei Länder zu einer Region und greift die Block-/Voxel-Geometrie des Projekts auf.
+              </p>
+              <p>
+                Auf dunklen oder fotografischen Flächen erscheint es weiß, auf hellen Flächen in zurückhaltendem Grau.
+                Es ist kein dichtes Hintergrundmuster hinter Fließtext; in einzelnen Kompositionen kann eine Zelle das
+                Logo aufnehmen. Das Muster ist kein eigenständiges registerfähiges Zeichen, sondern ein
+                wiedererkennbares Gestaltungselement der Marke.
+              </p>
+            </div>
+          </div>
 
           <p className={styles.status}>
             <strong>Status:</strong> Keine der drei Marken ist eingetragen; wir verwenden daher kein „®“. Weil Staatsflaggen und

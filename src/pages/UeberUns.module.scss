@@ -131,6 +131,36 @@
     font-size: $fs-sm;
   }
 }
+.patternNote {
+  margin-top: $sp-6;
+  padding: $sp-5;
+  display: grid;
+  gap: $sp-5;
+  border-radius: $radius-lg;
+  background: $black;
+  color: $white;
+  @include up(md) {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr);
+    align-items: center;
+  }
+  h3 {
+    font-size: $fs-h4;
+    margin-bottom: $sp-2;
+  }
+  p {
+    color: $gray-300;
+    font-size: $fs-sm;
+  }
+  p + p {
+    margin-top: $sp-3;
+  }
+}
+.patternVisual {
+  width: 100%;
+  max-width: 360px;
+  opacity: 0.9;
+}
+
 .status {
   margin-top: $sp-6;
   padding: $sp-4;
