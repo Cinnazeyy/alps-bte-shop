@@ -61,7 +61,7 @@ export const MEDIA: { medium: string; type: string; rights: string; key?: Licens
   { medium: 'Logo „Cube im Hexagon“ (/img/logo/logo.webp)', type: 'Grafik', rights: '© Alps BTE, alle Rechte vorbehalten' },
   { medium: 'Favicon (/favicon.ico)', type: 'Grafik', rights: '© Alps BTE' },
   { medium: 'Hexagon-Muster, Hervorhebungsbalken, Markengrafiken', type: 'Grafik (SVG/CSS)', rights: '© Alps BTE, eigene Gestaltung' },
-  { medium: 'Startseite: Doldenhorn (/img/terrain/doldenhorn.webp)', type: 'Bild (Screenshot)', rights: TERRAIN, key: 'minecraft' },
+  { medium: 'Startseite und Seitenbanner: Doldenhorn (/img/terrain/doldenhorn.webp)', type: 'Bild (Screenshot)', rights: TERRAIN, key: 'minecraft' },
   { medium: 'Produktseite: Kranzberg, Vaduz, Waldhang, Waldlichtung (/img/terrain/kranzberg.webp, vaduz1.webp, wald3.webp, wald1.webp)', type: 'Bild (Screenshot)', rights: TERRAIN, key: 'minecraft' },
   { medium: 'API-Seite: Vaduz (/img/terrain/vaduz2.webp)', type: 'Bild (Screenshot)', rights: TERRAIN, key: 'minecraft' },
   { medium: 'Wiener Rathaus (/img/gallery/wien/0.webp)', type: 'Bild (Screenshot)', rights: BUILD, key: 'minecraft' },
@@ -74,7 +74,7 @@ export const MEDIA: { medium: string; type: string; rights: string; key?: Licens
 ];
 
 export const OSS: { name: string; license: string; holder: string; note: string; href: string }[] = [
-  { name: 'TerraPlusMinus', license: 'MIT', holder: '© Build the Earth Germany', note: 'Weltgenerierung; von Alps BTE angepasst', href: 'https://github.com/BTE-Germany/TerraPlusMinus' },
+  { name: 'TerraPlusMinus', license: 'MIT', holder: '© Build the Earth Germany; Fork und Erweiterungen © Alps BTE', note: 'Weltgenerierung; stark erweiterter Alps-BTE-Fork', href: 'https://github.com/AlpsBTE/TerraPlusMinus' },
   { name: 'Terra--', license: 'MIT', holder: '© SmylerMC', note: 'Projektion und Generierung', href: 'https://github.com/SmylerMC/terraminusminus' },
   { name: 'Paper', license: 'GPLv3', holder: '© PaperMC', note: 'Server; nicht mitgeliefert, Installer lädt von papermc.io', href: 'https://github.com/PaperMC/Paper' },
   { name: 'FastAsyncWorldEdit', license: 'GPLv3', holder: '© IntellectualSites', note: 'nicht mitgeliefert, offizielle Quelle', href: 'https://github.com/IntellectualSites/FastAsyncWorldEdit' },

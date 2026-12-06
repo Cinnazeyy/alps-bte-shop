@@ -19,7 +19,12 @@
 .heroShade {
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.65) 55%, rgba(0, 0, 0, 0.35) 100%);
+  // Contrast guard (WCAG 1.4.3): on narrow screens text spans the full width,
+  // so the scrim must be uniform; from md on the text stays in the left ~60 %.
+  background: rgba(0, 0, 0, 0.68);
+  @include up(md) {
+    background: linear-gradient(90deg, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.68) 60%, rgba(0, 0, 0, 0.35) 100%);
+  }
 }
 .heroInner {
   position: relative;

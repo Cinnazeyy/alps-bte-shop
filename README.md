@@ -57,13 +57,13 @@ Die Seite läuft dann unter **https://cinnazeyy.github.io/alps-bte-shop/**.
 bash scripts/push-to-github.sh
 ```
 
-Das Skript setzt das Remote, prüft, ob das Repo existiert, und pusht `main`.
+Das Skript setzt das Remote, prüft, ob das Repo existiert, und pusht `master`.
 Alternativ manuell:
 
 ```bash
 git remote add origin git@github.com:Cinnazeyy/alps-bte-shop.git
-git branch -M main
-git push -u origin main
+git branch -M master
+git push -u origin master
 ```
 
 3. Im Repo: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
@@ -97,7 +97,7 @@ npm run build:pages     # VITE_BASE=/alps-bte-shop/ + 404.html
 ```bash
 npm run build
 npx wrangler login                     # einmalig
-npx wrangler pages deploy dist --project-name alps-bte-shop --branch main
+npx wrangler pages deploy dist --project-name alps-bte-shop --branch master
 ```
 
 `public/_redirects` leitet alle Pfade auf `index.html` um (SPA-Routing, Deep-Links funktionieren).

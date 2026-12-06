@@ -26,7 +26,7 @@ EOF
   exit 1
 fi
 
-git push -u origin main
+git push -u origin master
 
 cat <<EOF
 

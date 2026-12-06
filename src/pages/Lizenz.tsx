@@ -118,7 +118,8 @@ export default function Lizenz() {
 
         <Section id="open-source" n={4} title="Open Source und Geodaten">
           <p>
-            Das Produkt nutzt <strong>TerraPlusMinus</strong> (© Build the Earth Germany, MIT; von uns angepasst) und{' '}
+            Das Produkt nutzt unseren stark erweiterten Fork von <strong>TerraPlusMinus</strong> (MIT; Basis: © Build the
+            Earth Germany) und{' '}
             <strong>Terra--</strong> (© SmylerMC, MIT). <strong>Paper</strong> und <strong>FastAsyncWorldEdit</strong>{' '}
             (GPLv3) liefern wir nicht mit; der Installer lädt sie von den offiziellen Quellen. Für diese Komponenten
             gelten ausschließlich ihre Lizenzen; diese Bedingungen schränken sie nicht ein.
