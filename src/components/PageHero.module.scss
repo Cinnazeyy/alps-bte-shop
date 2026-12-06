@@ -3,7 +3,7 @@
   overflow: hidden;
   background: $black;
   color: $white;
-  padding: calc(#{$header-h} + #{$sp-7}) 0 $sp-7;
+  padding: $sp-7 0;
   @include up(md) {
     padding-bottom: $sp-8;
   }

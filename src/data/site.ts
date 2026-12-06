@@ -38,16 +38,6 @@ export const LINKS = {
   odr: 'https://ec.europa.eu/consumers/odr',
 } as const;
 
-export const SOCIALS = [
-  { id: 'discord', label: 'Discord', href: 'https://discord.gg/vgkspay' },
-  { id: 'youtube', label: 'YouTube', href: 'https://www.youtube.com/c/AlpsBTE' },
-  { id: 'instagram', label: 'Instagram', href: 'https://www.instagram.com/bte_alps' },
-  { id: 'tiktok', label: 'TikTok', href: 'https://www.tiktok.com/@alps_bte' },
-  { id: 'x', label: 'X / Twitter', href: 'https://twitter.com/AlpsBTE' },
-  { id: 'reddit', label: 'Reddit', href: 'https://www.reddit.com/user/Alps_BTE' },
-] as const;
-export type SocialId = (typeof SOCIALS)[number]['id'] | 'planetminecraft';
-
 /** Pricing (demo values from the briefing, 10_OPEN_QUESTIONS.md). All prices incl. 20 % USt. */
 export const PLANS = [
   { id: 'demo', name: 'Demo', price: 0, interval: 'einmalig', priceLabel: '0 €' },

@@ -3,14 +3,7 @@
   overflow: hidden;
   background: $black;
   color: $white;
-  padding-top: $sp-8;
-}
-.hex {
-  position: absolute;
-  right: -40px;
-  top: -30px;
-  width: min(560px, 70vw);
-  opacity: 0.18;
+  padding-top: $sp-7;
 }
 .grid {
   position: relative;
@@ -31,29 +24,6 @@
     max-width: 36ch;
     color: $gray-400;
     font-size: $fs-sm;
-  }
-}
-.socials {
-  display: flex;
-  flex-wrap: wrap;
-  gap: $sp-2;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  a {
-    display: grid;
-    place-items: center;
-    width: 40px;
-    height: 40px;
-    border: 1px solid $gray-700;
-    border-radius: $radius;
-    color: $gray-300;
-    transition: all 0.2s $ease;
-    &:hover {
-      color: $white;
-      border-color: $red;
-      background: $red;
-    }
   }
 }
 .col {
@@ -81,7 +51,7 @@
 }
 .bottom {
   position: relative;
-  margin-top: $sp-7;
+  margin-top: $sp-6;
   padding-block: $sp-5 $sp-6;
   border-top: 1px solid $gray-800;
   display: flex;
@@ -89,11 +59,6 @@
   justify-content: space-between;
   gap: $sp-5;
   color: $gray-300;
-}
-.lang {
-  align-self: flex-start;
-  // line the trigger's text up with the container edge
-  margin-left: -0.6rem;
 }
 .legal {
   font-size: $fs-xs;
