@@ -1,20 +1,10 @@
-// Licence page: Rechte-Matrix tweaks + visually distinct Widerrufsbelehrung.
+// Licence page: Rechte-Matrix + Widerrufsbelehrung box.
 
-.matrix {
-  td {
-    white-space: nowrap;
-  }
-  tbody th {
-    min-width: 14rem;
-  }
-  .no {
-    color: $gray-600;
-  }
+.matrix td {
+  white-space: nowrap;
 }
 
 .notes {
-  list-style: none;
-  padding-left: 0 !important;
   font-size: $fs-sm;
   color: $gray-700;
 }
@@ -22,71 +12,19 @@
 .belehrung {
   margin-top: $sp-5 !important;
   padding: $sp-5;
-  border: 2px solid $black;
-  border-left: 6px solid $red;
-  border-radius: $radius;
+  border-left: 4px solid $red;
   background: $gray-50;
   > * + * {
     margin-top: $sp-3;
   }
-  h3 {
+  h3:first-child {
     margin-top: 0;
-  }
-  h4 {
-    font-size: $fs-md;
-    font-weight: 800;
-    color: $black;
-    margin-top: $sp-5;
   }
 }
 
 .formular {
-  margin-top: $sp-5 !important;
-  padding: $sp-4 $sp-5;
-  border: 2px dashed $gray-500;
-  border-radius: $radius;
+  padding: $sp-4;
+  border: 1px dashed $gray-500;
   background: $white;
-  > * + * {
-    margin-top: $sp-3;
-  }
-  h4 {
-    margin-top: 0 !important;
-  }
-}
-
-.formHint {
-  font-size: $fs-sm;
-  color: $gray-600;
-}
-
-.formLines {
-  list-style: none;
-  padding-left: 0 !important;
-  li {
-    padding: $sp-2 0 $sp-3;
-    border-bottom: 1px solid $gray-300;
-    &::before {
-      content: '– ';
-    }
-  }
-  li + li {
-    margin-top: 0 !important;
-  }
-}
-
-.ways {
-  list-style: none;
-  padding-left: 0 !important;
-  li {
-    display: flex;
-    gap: $sp-3;
-    align-items: flex-start;
-  }
-  svg {
-    flex: none;
-    width: 20px;
-    height: 20px;
-    margin-top: 2px;
-    color: $red-dark;
-  }
+  line-height: 1.9;
 }

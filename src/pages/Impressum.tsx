@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom';
-import { Info } from 'lucide-react';
 import { PageHero } from '@/components/PageHero';
 import { DemoNotice } from '@/components/DemoNotice';
 import { ExternalLink } from '@/components/ExternalLink';
@@ -15,9 +14,7 @@ const RIS = {
 export default function Impressum() {
   usePageTitle('Impressum');
   const a = VEREIN.address;
-  const mail = (
-    <a href={`mailto:${EMAILS.office}`}>{EMAILS.office}</a>
-  );
+  const mail = <a href={`mailto:${EMAILS.office}`}>{EMAILS.office}</a>;
 
   return (
     <>
@@ -87,32 +84,19 @@ export default function Impressum() {
 
           <section aria-labelledby="gewerbe-h">
             <h2 id="gewerbe-h">Gewerbe, Umsatzsteuer und Aufsicht</h2>
-            <div className={styles.callout} role="note" aria-label="Hinweis zur Demo-Website">
-              <Info aria-hidden="true" />
-              <p>
-                <strong>Für diese Demo-Website:</strong> Keine Gewerbeberechtigung und keine UID angegeben – vor
-                echtem Betrieb zu prüfen (Gewerbebehörde: Magistrat der Stadt Wien).
-              </p>
-            </div>
             <dl>
               <dt>Gewerbeberechtigung</dt>
-              <dd>keine angegeben (vor echtem Betrieb zu prüfen)</dd>
-              <dt>Gewerbebehörde</dt>
-              <dd>Magistrat der Stadt Wien (im Fall einer Gewerbeanmeldung)</dd>
+              <dd>keine angegeben (Demo; vor echtem Betrieb zu prüfen) – Gewerbebehörde wäre der Magistrat der Stadt Wien</dd>
               <dt>UID-Nummer</dt>
-              <dd>
-                keine angegeben. Die Preise im Demo-Shop sind inkl. 20 % USt. ausgewiesen; der umsatzsteuerliche
-                Status des Vereins wird vor echtem Betrieb geprüft.
-              </dd>
+              <dd>keine angegeben; Preise im Demo-Shop inkl. 20 % USt., Steuerstatus vor echtem Betrieb zu prüfen</dd>
               <dt>Aufsichtsbehörde</dt>
               <dd>Landespolizeidirektion Wien als Vereinsbehörde</dd>
               <dt>Kammerzugehörigkeit</dt>
               <dd>keine</dd>
-              <dt>Anwendbare Rechtsvorschriften</dt>
+              <dt>Rechtsvorschriften</dt>
               <dd>
-                <ExternalLink href={RIS.verg}>Vereinsgesetz 2002 (VerG)</ExternalLink>,{' '}
-                <ExternalLink href={RIS.gewo}>Gewerbeordnung 1994 (GewO)</ExternalLink> – abrufbar im
-                Rechtsinformationssystem des Bundes (RIS)
+                <ExternalLink href={RIS.verg}>Vereinsgesetz 2002</ExternalLink>,{' '}
+                <ExternalLink href={RIS.gewo}>Gewerbeordnung 1994</ExternalLink> (RIS)
               </dd>
             </dl>
           </section>
@@ -128,8 +112,6 @@ export default function Impressum() {
               <dd>
                 {VEREIN.representativeRole}: {VEREIN.representative}
               </dd>
-              <dt>Vereinszweck</dt>
-              <dd>siehe oben</dd>
               <dt>Beteiligungen</dt>
               <dd>keine</dd>
               <dt>Grundlegende Richtung</dt>
@@ -143,50 +125,29 @@ export default function Impressum() {
           <section aria-labelledby="streit-h">
             <h2 id="streit-h">Verbraucherstreitbeilegung</h2>
             <p>
-              Die Online-Streitbeilegungsplattform der EU wurde mit 20. Juli 2025 eingestellt. Verbraucher:innen können
-              sich freiwillig an eine staatlich anerkannte Schlichtungsstelle wenden, etwa die{' '}
-              <ExternalLink href="https://www.ombudsstelle.at">Internet Ombudsstelle</ExternalLink>. Wir sind zur
-              Teilnahme nicht verpflichtet. Am schnellsten erreichst du uns direkt unter {mail}. Mehr dazu in den{' '}
-              <Link to="/lizenz#streitbeilegung">Lizenz- und Nutzungsbedingungen</Link>.
+              Die EU-Online-Streitbeilegungsplattform wurde am 20. Juli 2025 eingestellt. Verbraucher:innen können sich
+              an eine Schlichtungsstelle wie die{' '}
+              <ExternalLink href="https://www.ombudsstelle.at">Internet Ombudsstelle</ExternalLink> wenden; wir sind zur
+              Teilnahme nicht verpflichtet (siehe <Link to="/lizenz#streitbeilegung">Lizenz</Link>).
             </p>
           </section>
 
           <section aria-labelledby="haftung-h">
-            <h2 id="haftung-h">Haftung für Inhalte und Links</h2>
+            <h2 id="haftung-h">Haftung und Urheberrecht</h2>
             <p>
-              Die Inhalte dieser Website wurden mit größter Sorgfalt erstellt. Für die Richtigkeit, Vollständigkeit und
-              Aktualität übernehmen wir dennoch keine Gewähr. Diese Website enthält Links zu externen Websites, auf deren
-              Inhalte wir keinen Einfluss haben; für diese Inhalte ist der jeweilige Anbieter verantwortlich. Zum
-              Zeitpunkt der Verlinkung waren keine Rechtsverstöße erkennbar. Werden uns Rechtsverletzungen bekannt,
-              entfernen wir die betreffenden Links umgehend (§ 17 ECG).
-            </p>
-          </section>
-
-          <section aria-labelledby="urheber-h">
-            <h2 id="urheber-h">Urheberrecht</h2>
-            <p>
-              Texte, Grafiken, Logo und Gestaltung dieser Website sind urheberrechtlich geschützt. Eine Vervielfältigung,
-              Bearbeitung oder Verbreitung außerhalb der gesetzlichen Grenzen bedarf unserer Zustimmung. Ausgenommen sind
-              Open-Source- und Open-Data-Inhalte, die unter ihren jeweiligen Lizenzen stehen. Quellen, Lizenzen und
-              Bildnachweise findest du auf der Seite <Link to="/quellen">Datenquellen &amp; Medien</Link>.
+              Für Richtigkeit und Aktualität der Inhalte übernehmen wir keine Gewähr. Für verlinkte externe Seiten ist der
+              jeweilige Anbieter verantwortlich; rechtswidrige Links entfernen wir nach Kenntnis umgehend (§ 17 ECG).
+              Texte, Grafiken, Logo und Gestaltung sind urheberrechtlich geschützt; ausgenommen sind Open-Source- und
+              Open-Data-Inhalte unter ihren Lizenzen. Nachweise: <Link to="/quellen">Datenquellen &amp; Medien</Link>.
             </p>
           </section>
 
           <section aria-labelledby="disclaimer-h">
-            <h2 id="disclaimer-h">Minecraft und BuildTheEarth</h2>
-            <p>{DISCLAIMERS.minecraft} Minecraft ist eine Marke von Mojang Synergies AB.</p>
-            <p>{DISCLAIMERS.bte}</p>
-            <p>{DISCLAIMERS.build}</p>
-          </section>
-
-          <section aria-labelledby="demo-h">
-            <h2 id="demo-h">Hinweis: Lehrveranstaltung und Demo</h2>
-            <DemoNotice />
+            <h2 id="disclaimer-h">Hinweise</h2>
             <p>
-              Diese Website ist ein Praxisbeispiel für die Lehrveranstaltung „Daten- und Informatikrecht“ an der TU Wien.
-              Sie stellt einen möglichen Webshop des Vereins dar; Bestellungen, Zahlungen, Konten und API-Keys sind
-              simuliert.
+              {DISCLAIMERS.minecraft} Minecraft ist eine Marke von Mojang Synergies AB. {DISCLAIMERS.bte}
             </p>
+            <DemoNotice />
           </section>
 
           <p className={styles.stand}>Stand: {LEGAL_DATE}</p>

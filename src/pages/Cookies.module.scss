@@ -9,10 +9,8 @@
 }
 
 .status {
-  padding: $sp-5;
-  border: 2px solid $black;
-  border-left: 6px solid $red;
-  border-radius: $radius;
+  padding: $sp-4 $sp-5;
+  border-left: 4px solid $red;
   background: $gray-50;
   h2 {
     font-size: $fs-h4 !important;
@@ -37,10 +35,8 @@
 }
 
 .cat {
-  padding: $sp-4 $sp-5;
-  border: 1px solid $gray-300;
-  border-radius: $radius-lg;
-  background: $white;
+  padding: $sp-4 0;
+  border-bottom: 1px solid $gray-300;
   p {
     margin-top: $sp-2;
     font-size: $fs-sm;
@@ -130,9 +126,5 @@
     &:hover {
       color: $red-dark;
     }
-  }
-  code {
-    font-size: 0.95em;
-    white-space: nowrap;
   }
 }

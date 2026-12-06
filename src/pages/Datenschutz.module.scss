@@ -1,6 +1,5 @@
 // Datenschutzerklärung – small additions on top of the global .prose styles.
 
-/** "(im Demo-Shop simuliert – keine Datenerhebung)" label inside an H2. */
 .tag {
   display: block;
   margin-top: $sp-1;
@@ -9,29 +8,8 @@
   color: $gray-600;
 }
 
-/** Zweck / Daten / Rechtsgrundlage / Empfänger / Dauer per processing. */
 .facts {
-  padding: $sp-4;
-  border: 1px solid $gray-200;
-  border-left: 4px solid $gray-900;
-  border-radius: $radius;
-  background: $gray-50;
   font-size: $fs-sm;
-  dd:last-of-type {
-    margin-bottom: 0;
-  }
-}
-:global(.prose) .facts {
-  @include up(md) {
-    grid-template-columns: 160px minmax(0, 1fr);
-  }
-}
-
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: $sp-3;
 }
 
 .status {
@@ -40,7 +18,5 @@
 }
 
 .contact {
-  padding: $sp-4;
-  border-radius: $radius;
-  background: $gray-50;
+  font-style: normal;
 }

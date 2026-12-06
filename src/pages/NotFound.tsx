@@ -18,7 +18,6 @@ export default function NotFound() {
       title="Diese Seite wurde"
       highlight="nicht gefunden."
       lead="Vielleicht ist sie in einer anderen Dimension. Oder der Link ist veraltet."
-      image="/img/gallery/schweiz/2.webp"
     >
       <nav aria-label="Weiter zu">
         <ul className={styles.links}>

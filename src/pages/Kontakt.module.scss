@@ -12,7 +12,6 @@
 .h2 {
   font-size: $fs-h3;
   font-weight: 800;
-  margin-bottom: $sp-5;
 }
 
 .formCol {
@@ -20,34 +19,10 @@
   flex-direction: column;
   gap: $sp-5;
   min-width: 0;
-  > .h2 {
-    margin-bottom: 0;
+  // keep the (empty) live region from adding an extra gap
+  > [role='status']:empty {
+    margin-bottom: calc(-1 * #{$sp-5});
   }
-}
-
-// The live region must stay in the DOM (and visible to AT) so updates are
-// announced; while empty it should not add an extra gap.
-.live:empty {
-  margin-bottom: calc(-1 * #{$sp-5});
-}
-.success {
-  display: flex;
-  gap: $sp-4;
-  align-items: flex-start;
-  svg {
-    flex: none;
-    width: 28px;
-    height: 28px;
-    color: $red-dark;
-  }
-  p + p {
-    margin-top: $sp-1;
-    color: $gray-700;
-  }
-}
-.successTitle {
-  font-weight: 700;
-  font-size: $fs-md;
 }
 
 .form {
@@ -58,74 +33,28 @@
   font-size: $fs-sm;
   color: $gray-600;
 }
-.row {
-  display: grid;
-  gap: $sp-5;
-  @include up(md) {
-    grid-template-columns: 1fr 1fr;
-    align-items: start;
-  }
-}
 .checkHint {
   margin-top: $sp-2;
   padding-left: calc(22px + #{$sp-3});
-}
-:global(.check) a {
-  color: $black;
-  font-weight: 700;
-  text-decoration-color: $red;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 3px;
-}
-
-// Honeypot: removed from view and from the accessibility tree.
-.hp {
-  position: absolute !important;
-  left: -10000px;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
+  a {
+    color: $black;
+    font-weight: 700;
+    text-decoration-color: $red;
+    text-underline-offset: 3px;
+  }
 }
 
-// ---- aside ------------------------------------------------------------------------
 .aside {
+  display: grid;
+  gap: $sp-4;
   border: 1px solid $gray-200;
   border-top: 4px solid $black;
   border-radius: $radius;
   padding: $sp-5;
-  @include up(lg) {
-    position: sticky;
-    top: $header-h + 24px;
-  }
-}
-.block {
-  padding-block: $sp-4;
-  border-top: 1px solid $gray-200;
-  &:first-of-type {
-    border-top: 0;
-    padding-top: 0;
-  }
-  h3 {
-    display: flex;
-    align-items: center;
-    gap: $sp-2;
-    font-size: $fs-md;
-    margin-bottom: $sp-2;
-    svg {
-      width: 18px;
-      height: 18px;
-      color: $red-dark;
-      flex: none;
-    }
-  }
-  p,
+  font-size: $fs-sm;
+  color: $gray-700;
   address {
-    font-size: $fs-sm;
-    color: $gray-700;
     font-style: normal;
-  }
-  p + p {
-    margin-top: $sp-1;
   }
   a {
     color: $black;
@@ -139,80 +68,18 @@
     }
   }
 }
-.small {
-  font-size: $fs-xs !important;
-  color: $gray-600 !important;
-  margin-top: $sp-2;
-}
 .mails {
   margin: 0;
   display: grid;
   gap: $sp-3;
-  font-size: $fs-sm;
   dt {
-    display: flex;
-    align-items: center;
-    gap: $sp-1;
     font-weight: 700;
     color: $gray-600;
     font-size: $fs-xs;
     text-transform: uppercase;
     letter-spacing: 0.08em;
-    svg {
-      width: 14px;
-      height: 14px;
-    }
   }
   dd {
     margin: 0;
   }
-}
-.links {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: $sp-1;
-  font-size: $fs-sm;
-  a {
-    display: inline-flex;
-    min-height: 28px;
-    align-items: center;
-  }
-}
-
-// ---- privacy note ----------------------------------------------------------------------
-.privacy {
-  margin: 0 0 $sp-5;
-  border: 1px solid $gray-200;
-  border-radius: $radius;
-  background: $white;
-  > div {
-    display: grid;
-    gap: $sp-1;
-    padding: $sp-3 $sp-4;
-    border-top: 1px solid $gray-200;
-    &:first-child {
-      border-top: 0;
-    }
-    @include up(sm) {
-      grid-template-columns: 170px minmax(0, 1fr);
-      gap: $sp-4;
-    }
-  }
-  dt {
-    font-weight: 700;
-    font-size: $fs-sm;
-  }
-  dd {
-    margin: 0;
-    font-size: $fs-sm;
-    color: $gray-700;
-  }
-}
-.privacy + .small a {
-  color: $black;
-  font-weight: 700;
-  text-decoration-color: $red;
-  text-underline-offset: 3px;
 }
