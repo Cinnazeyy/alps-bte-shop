@@ -1,0 +1,595 @@
+// ---- hero -----------------------------------------------------------------
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  background: $black;
+  color: $white;
+  padding: calc(#{$header-h} + #{$sp-6}) 0 clamp(#{$sp-8}, 18svh, 12rem);
+}
+.heroImg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: heroZoom 18s ease-out both;
+}
+.heroShade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.82) 0%, rgba(0, 0, 0, 0.55) 45%, rgba(0, 0, 0, 0.15) 80%),
+    linear-gradient(0deg, rgba(0, 0, 0, 0.7) 0%, transparent 50%);
+}
+.heroHex {
+  position: absolute;
+  right: -2%;
+  top: 14%;
+  width: min(520px, 46vw);
+  opacity: 0.9;
+  @include down(md) {
+    display: none;
+  }
+}
+.heroInner {
+  position: relative;
+  h1 {
+    max-width: 14ch;
+  }
+}
+.heroEyebrow {
+  @include eyebrow;
+  display: block;
+  margin-bottom: $sp-4;
+  color: $gray-200;
+}
+.heroLead {
+  margin-top: $sp-6;
+  max-width: 54ch;
+  text-wrap: balance;
+  font-size: $fs-md;
+  color: $gray-200;
+  @include up(md) {
+    font-size: $fs-lg;
+  }
+}
+.heroCtas {
+  margin-top: $sp-6;
+  display: flex;
+  flex-wrap: wrap;
+  gap: $sp-3;
+}
+.badges {
+  list-style: none;
+  margin: $sp-6 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: $sp-2 $sp-5;
+  font-size: $fs-sm;
+  font-weight: 700;
+  color: $gray-100;
+  li {
+    display: inline-flex;
+    align-items: center;
+    gap: $sp-2;
+  }
+  svg {
+    width: 16px;
+    height: 16px;
+    color: $white;
+    background: $red;
+    border-radius: 2px;
+    padding: 2px;
+  }
+}
+.heroCaption {
+  position: absolute;
+  right: $gutter;
+  bottom: $sp-4;
+  left: $gutter;
+  display: flex;
+  align-items: flex-start;
+  gap: $sp-2;
+  font-size: $fs-xs;
+  color: $gray-100;
+  padding: $sp-1 $sp-2;
+  background: rgba(0, 0, 0, 0.65);
+  border-radius: $radius;
+  @include up(md) {
+    left: auto;
+    max-width: 44ch;
+    text-align: right;
+  }
+  svg {
+    flex: none;
+    width: 14px;
+    height: 14px;
+    margin-top: 2px;
+  }
+}
+.scrollCue {
+  position: absolute;
+  left: 50%;
+  bottom: $sp-7;
+  translate: -50% 0;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  color: $white;
+  opacity: 0.8;
+  animation: bob 2.4s ease-in-out infinite;
+  svg {
+    width: 28px;
+    height: 28px;
+  }
+  @include down(md) {
+    display: none;
+  }
+}
+@keyframes heroZoom {
+  from {
+    transform: scale(1.08);
+  }
+}
+@keyframes bob {
+  50% {
+    transform: translateY(6px);
+  }
+}
+
+// ---- shared -----------------------------------------------------------------
+.icon {
+  width: 32px;
+  height: 32px;
+  color: $red;
+}
+.rowHead {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: $sp-4;
+  margin-bottom: $sp-6;
+  > header {
+    margin-bottom: 0;
+  }
+}
+.more {
+  display: inline-flex;
+  align-items: center;
+  gap: $sp-2;
+  margin-top: auto;
+  padding-top: $sp-5;
+  font-weight: 700;
+  text-decoration: none;
+  svg {
+    width: 18px;
+    height: 18px;
+    transition: transform 0.2s $ease;
+  }
+  text-decoration-color: $red;
+  &:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+    svg {
+      transform: translateX(4px);
+    }
+  }
+}
+
+// ---- pillars ----------------------------------------------------------------
+.pillars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: $sp-5;
+  @include up(md) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+.pillar {
+  display: flex;
+  flex-direction: column;
+  padding: $sp-5;
+  border: 1px solid $gray-200;
+  border-top: 3px solid $black;
+  border-radius: $radius;
+  h3 {
+    margin: $sp-4 0 $sp-3;
+  }
+  p {
+    color: $gray-600;
+  }
+}
+.emptyNote {
+  margin-top: $sp-6;
+  display: flex;
+  gap: $sp-4;
+  align-items: flex-start;
+  padding: $sp-5;
+  background: $black;
+  color: $gray-200;
+  border-left: 6px solid $red;
+  border-radius: $radius;
+  svg {
+    flex: none;
+    width: 28px;
+    height: 28px;
+    color: $white;
+  }
+  strong {
+    display: block;
+    color: $white;
+    font-size: $fs-lg;
+    margin-bottom: $sp-2;
+  }
+}
+
+// ---- steps ------------------------------------------------------------------
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: $sp-5;
+  counter-reset: none;
+  @include up(md) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+.step {
+  position: relative;
+  padding: $sp-5;
+  background: $white;
+  border-radius: $radius-lg;
+  h3 {
+    margin: $sp-4 0 $sp-3;
+  }
+  p {
+    color: $gray-600;
+  }
+}
+.stepNum {
+  position: absolute;
+  top: $sp-4;
+  right: $sp-5;
+  font-size: $fs-h3;
+  font-weight: 800;
+  color: $gray-300;
+  letter-spacing: -0.03em;
+}
+
+// ---- features ---------------------------------------------------------------
+.features {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: $sp-6 $sp-5;
+  @include up(sm) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  @include up(lg) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  li {
+    padding-top: $sp-4;
+    border-top: 1px solid $gray-200;
+  }
+  h3 {
+    font-size: $fs-h4;
+    margin: $sp-3 0 $sp-2;
+  }
+  p {
+    color: $gray-600;
+  }
+}
+.treeNote {
+  margin-top: $sp-6;
+  display: flex;
+  gap: $sp-3;
+  align-items: flex-start;
+  color: $gray-700;
+  max-width: 70ch;
+  svg {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    margin-top: 2px;
+    color: $red-dark;
+  }
+}
+
+// ---- gallery ----------------------------------------------------------------
+.gallery {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: $sp-5;
+  @include up(sm) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  @include up(lg) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  figure {
+    margin: 0;
+  }
+  figcaption {
+    margin-top: $sp-2;
+    font-size: $fs-xs;
+    color: $gray-600;
+    strong {
+      color: $black;
+    }
+  }
+}
+.thumb {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: $gray-100;
+  border-radius: $radius-lg;
+  overflow: hidden;
+  cursor: zoom-in;
+  img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    transition: transform 0.6s $ease;
+  }
+  &:hover img {
+    transform: scale(1.04);
+  }
+}
+.tag {
+  position: absolute;
+  left: $sp-3;
+  top: $sp-3;
+  padding: 2px $sp-2;
+  background: rgba(0, 0, 0, 0.78);
+  color: $white;
+  border-radius: $radius;
+  @include eyebrow;
+  font-size: 0.6875rem;
+}
+.expand {
+  position: absolute;
+  right: $sp-3;
+  bottom: $sp-3;
+  width: 32px;
+  height: 32px;
+  padding: 7px;
+  background: rgba(0, 0, 0, 0.7);
+  color: $white;
+  border-radius: $radius;
+}
+.galleryNote {
+  margin-top: $sp-5;
+  font-size: $fs-sm;
+  color: $gray-600;
+}
+
+// ---- sources ----------------------------------------------------------------
+.sources {
+  display: grid;
+  gap: $sp-6;
+  @include up(lg) {
+    grid-template-columns: 1fr 1.1fr;
+    gap: $sp-7;
+    align-items: start;
+  }
+}
+.sourceList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 3px solid $black;
+  li {
+    display: grid;
+    gap: $sp-1 $sp-4;
+    padding: $sp-4 0;
+    border-bottom: 1px solid $gray-200;
+    color: $gray-600;
+    @include up(sm) {
+      grid-template-columns: 1fr auto;
+      > span:nth-child(2) {
+        grid-column: 1;
+      }
+    }
+  }
+}
+.sourceName {
+  font-weight: 800;
+  color: $black;
+}
+.license {
+  @include eyebrow;
+  color: $gray-700;
+  align-self: start;
+  @include up(sm) {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    padding: 2px $sp-2;
+    border: 1px solid $gray-300;
+    border-radius: $radius;
+  }
+}
+.attribution {
+  margin-top: $sp-4;
+  font-size: $fs-sm;
+  color: $gray-600;
+}
+
+// ---- pricing teaser ---------------------------------------------------------
+.plans {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: $sp-5;
+  @include up(md) {
+    grid-template-columns: repeat(3, 1fr);
+    align-items: stretch;
+  }
+}
+.plan {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: $sp-5;
+  background: $white;
+  border: 1px solid $gray-200;
+  border-radius: $radius-lg;
+  h3 {
+    font-size: $fs-h4;
+  }
+}
+.planHl {
+  border: 2px solid $black;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+}
+.planBadge {
+  position: absolute;
+  top: -12px;
+  right: $sp-5;
+  padding: 2px $sp-3;
+  background: $red;
+  color: $white;
+  border-radius: $radius;
+  @include eyebrow;
+}
+.price {
+  margin-top: $sp-3;
+  display: flex;
+  align-items: baseline;
+  gap: $sp-2;
+}
+.amount {
+  font-size: $fs-h2;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+.interval {
+  color: $gray-600;
+  font-size: $fs-sm;
+}
+.tagline {
+  margin-top: $sp-3;
+  font-weight: 700;
+}
+.planPoints {
+  list-style: none;
+  margin: $sp-4 0 $sp-5;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: $sp-2;
+  color: $gray-700;
+  font-size: $fs-sm;
+  li {
+    display: flex;
+    gap: $sp-2;
+    align-items: flex-start;
+  }
+  svg {
+    flex: none;
+    width: 16px;
+    height: 16px;
+    margin-top: 3px;
+    color: $red-dark;
+  }
+}
+.planCta {
+  margin-top: auto;
+  width: 100%;
+}
+.priceNote {
+  margin-top: $sp-5;
+  font-size: $fs-sm;
+  color: $gray-600;
+  a {
+    color: $black;
+    font-weight: 700;
+    text-decoration-color: $red;
+    text-underline-offset: 3px;
+  }
+}
+
+// ---- faq --------------------------------------------------------------------
+.faq {
+  display: grid;
+  gap: $sp-6;
+  @include up(lg) {
+    grid-template-columns: 1fr 1.6fr;
+    gap: $sp-7;
+    align-items: start;
+  }
+}
+
+// ---- final CTA --------------------------------------------------------------
+.final {
+  position: relative;
+  overflow: hidden;
+  background: $black;
+  color: $white;
+  padding-block: $sp-8;
+}
+.finalImg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.3;
+}
+.finalHex {
+  position: absolute;
+  left: -40px;
+  bottom: -40px;
+  width: min(520px, 70vw);
+  opacity: 0.35;
+}
+.finalInner {
+  position: relative;
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  :global(.hl) {
+    @include heading-bar(right);
+    padding-right: 0;
+  }
+  :global(.lead) {
+    margin-top: $sp-5;
+    color: $gray-200;
+  }
+}
+.finalCtas {
+  margin-top: $sp-6;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: $sp-3;
+}
+.finalCaption {
+  margin-top: $sp-6;
+  font-size: $fs-xs;
+  color: $gray-300;
+}

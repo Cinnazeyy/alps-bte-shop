@@ -1,0 +1,318 @@
+// ---- hero extras ------------------------------------------------------------
+.heroCtas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $sp-3;
+}
+.heroCaption {
+  margin-top: $sp-5;
+  font-size: $fs-xs;
+  color: $gray-300;
+}
+
+.small {
+  margin-top: $sp-4;
+  font-size: $fs-sm;
+  color: $gray-600;
+  a {
+    color: $black;
+    font-weight: 700;
+    text-decoration-color: $red;
+    text-underline-offset: 3px;
+  }
+}
+
+// ---- included / excluded ----------------------------------------------------
+.columns {
+  display: grid;
+  gap: $sp-5;
+  @include up(md) {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.col {
+  padding: $sp-5;
+  border: 1px solid $gray-200;
+  border-top: 4px solid $black;
+  border-radius: $radius;
+  h3 {
+    display: flex;
+    align-items: center;
+    gap: $sp-2;
+    font-size: $fs-h4;
+    margin-bottom: $sp-4;
+    svg {
+      width: 24px;
+      height: 24px;
+    }
+  }
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: $sp-3;
+  }
+  li {
+    display: flex;
+    gap: $sp-3;
+    align-items: flex-start;
+    color: $gray-700;
+    > svg {
+      flex: none;
+      width: 18px;
+      height: 18px;
+      margin-top: 4px;
+    }
+  }
+  strong {
+    color: $black;
+  }
+}
+.colNo {
+  background: $gray-50;
+  border-top-color: $red;
+}
+.yes {
+  color: $black;
+}
+.no {
+  color: $red-dark;
+}
+
+// ---- features ---------------------------------------------------------------
+.features {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: $sp-5;
+  @include up(sm) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  @include up(lg) {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  li {
+    padding: $sp-5;
+    background: $white;
+    border-radius: $radius-lg;
+  }
+  svg {
+    width: 28px;
+    height: 28px;
+    color: $red;
+  }
+  h3 {
+    font-size: $fs-h4;
+    margin: $sp-3 0 $sp-2;
+  }
+  p {
+    color: $gray-600;
+    font-size: $fs-sm;
+  }
+}
+
+// ---- steps ------------------------------------------------------------------
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: $sp-5;
+  @include up(sm) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  @include up(lg) {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  li {
+    position: relative;
+    padding-top: $sp-5;
+    border-top: 3px solid $black;
+  }
+  h3 {
+    font-size: $fs-h4;
+    margin: $sp-3 0 $sp-2;
+  }
+  p {
+    color: $gray-600;
+  }
+}
+.stepNum {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  background: $red;
+  color: $white;
+  font-weight: 800;
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+}
+.notice {
+  margin-top: $sp-6;
+  display: flex;
+  gap: $sp-3;
+  align-items: flex-start;
+  padding: $sp-4 $sp-5;
+  border: 1px solid $gray-300;
+  border-left: 4px solid $red;
+  border-radius: $radius;
+  background: $gray-50;
+  color: $gray-800;
+  max-width: 80ch;
+  svg {
+    flex: none;
+    width: 22px;
+    height: 22px;
+    margin-top: 2px;
+    color: $red-dark;
+  }
+}
+
+// ---- video / gallery --------------------------------------------------------
+.video {
+  max-width: 960px;
+}
+.transcript {
+  margin-top: $sp-4;
+  border: 1px solid $gray-200;
+  border-radius: $radius;
+  summary {
+    cursor: pointer;
+    padding: $sp-3 $sp-4;
+    font-weight: 700;
+    min-height: 44px;
+    &:hover {
+      text-decoration: underline;
+      text-decoration-color: $red;
+      text-underline-offset: 4px;
+    }
+  }
+  > div {
+    padding: 0 $sp-4 $sp-4;
+    color: $gray-700;
+    display: flex;
+    flex-direction: column;
+    gap: $sp-3;
+    max-width: 75ch;
+  }
+  a {
+    color: $black;
+    font-weight: 700;
+    text-decoration-color: $red;
+    text-underline-offset: 3px;
+  }
+}
+.gallery {
+  list-style: none;
+  margin: $sp-7 0 0;
+  padding: 0;
+  display: grid;
+  gap: $sp-5;
+  @include up(sm) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+// ---- split layouts (sources, faq) -------------------------------------------
+.split {
+  display: grid;
+  gap: $sp-6;
+  @include up(lg) {
+    grid-template-columns: 1fr 1.4fr;
+    gap: $sp-7;
+    align-items: start;
+  }
+}
+.sources {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 3px solid $black;
+  li {
+    display: grid;
+    gap: $sp-1 $sp-4;
+    padding: $sp-4 0;
+    border-bottom: 1px solid $gray-200;
+    color: $gray-600;
+    @include up(sm) {
+      grid-template-columns: 1fr auto;
+    }
+  }
+  strong {
+    color: $black;
+  }
+}
+.license {
+  @include eyebrow;
+  color: $gray-700;
+  @include up(sm) {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: start;
+    padding: 2px $sp-2;
+    border: 1px solid $gray-300;
+    border-radius: $radius;
+  }
+}
+
+// ---- CTA band ---------------------------------------------------------------
+.cta {
+  background: $black;
+  color: $white;
+  padding-block: $sp-7;
+}
+.ctaInner {
+  display: grid;
+  gap: $sp-5;
+  align-items: center;
+  @include up(lg) {
+    grid-template-columns: 1.4fr auto;
+  }
+  h2 {
+    font-size: $fs-h3;
+  }
+  p {
+    margin-top: $sp-3;
+    color: $gray-300;
+    max-width: 60ch;
+  }
+}
+.ctaBtns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $sp-3;
+}
+
+// ---- disclaimer -------------------------------------------------------------
+.disclaimer {
+  padding: $sp-5;
+  background: $white;
+  border: 2px solid $black;
+  border-radius: $radius;
+  h2 {
+    font-size: $fs-h4;
+    margin-bottom: $sp-4;
+  }
+  ul {
+    margin: 0;
+    padding-left: 1.2em;
+    display: flex;
+    flex-direction: column;
+    gap: $sp-2;
+    color: $gray-800;
+  }
+  p {
+    margin-top: $sp-4;
+    font-size: $fs-sm;
+    color: $gray-600;
+  }
+  a {
+    color: $black;
+    font-weight: 700;
+    text-decoration-color: $red;
+    text-underline-offset: 3px;
+  }
+}
