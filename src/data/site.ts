@@ -78,7 +78,6 @@ export const DISCLAIMERS = {
 export const NAV = [
   { label: 'Produkt', path: '/produkt' },
   { label: 'API', path: '/api' },
-  { label: 'Preise', path: '/preise' },
   { label: 'Über uns', path: '/ueber-uns' },
   { label: 'Lizenz', path: '/lizenz' },
   { label: 'Datenquellen', path: '/quellen' },

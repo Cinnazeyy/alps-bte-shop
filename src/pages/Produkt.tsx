@@ -5,7 +5,8 @@ import { PageHero } from '@/components/PageHero';
 import { SectionHeading } from '@/components/SectionHeading';
 import { Button } from '@/components/Button';
 import { ExampleImage } from '@/components/ExampleImage';
-import { DISCLAIMERS, PRODUCT } from '@/data/site';
+import { DemoNotice } from '@/components/DemoNotice';
+import { DISCLAIMERS, PRODUCT, eur } from '@/data/site';
 import styles from './Produkt.module.scss';
 
 const INCLUDED = [
@@ -42,15 +43,19 @@ const IMAGES = [
 ];
 
 export default function Produkt() {
-  usePageTitle('Terrain World');
+  usePageTitle('Produkt & Kauf');
 
   return (
     <>
       <PageHero
-        title="Terrain"
-        highlight="World."
-        lead="Ein Installer, eine leere Welt und ein API-Key: Österreich, die Schweiz und Liechtenstein als 1:1-Terrain auf deinem eigenen Minecraft-Server."
-      />
+        title="Alps BTE"
+        highlight="Terrain."
+        lead="Ein Installer, eine leere Welt und ein API-Key: Österreich, die Schweiz und Liechtenstein als 1:1-Terrain auf deinem eigenen Minecraft-Server. Einmalig 15 €."
+      >
+        <Button to="/checkout" size="lg" iconRight={<ArrowRight aria-hidden="true" />}>
+          Jetzt kaufen – 15 €
+        </Button>
+      </PageHero>
 
       <section className="section" aria-labelledby="umfang-title">
         <div className="container">
@@ -87,7 +92,7 @@ export default function Produkt() {
           <SectionHeading id="anforderungen-title" eyebrow="Systemanforderungen" title="Was dein Rechner" highlight="braucht." />
           <div className="table-wrap" tabIndex={0} role="region" aria-label="Systemanforderungen">
             <table className="table">
-              <caption>Systemanforderungen für Alps BTE Terrain World</caption>
+              <caption>Systemanforderungen für Alps BTE Terrain</caption>
               <thead>
                 <tr>
                   <th scope="col">Anforderung</th>
@@ -121,24 +126,46 @@ export default function Produkt() {
           </ul>
           <p className={styles.disclaimer}>
             <strong>Hinweis:</strong> Für den Betrieb brauchst du eine eigene, separat bei Mojang/Microsoft gekaufte
-            Minecraft Java Edition. Terrain World enthält keine Minecraft-Gamefiles und keine Builds; der Installer
+            Minecraft Java Edition. Alps BTE Terrain enthält keine Minecraft-Gamefiles und keine Builds; der Installer
             akzeptiert die Minecraft-EULA nicht für dich. {DISCLAIMERS.minecraft} Nutzungsrechte und Haftung regeln die{' '}
             <Link to="/lizenz">Lizenzbedingungen</Link>.
           </p>
         </div>
       </section>
 
-      <section className="section section--gray" aria-labelledby="cta-title">
-        <div className={`container ${styles.cta}`}>
-          <div>
-            <h2 id="cta-title">
-              {PRODUCT.name} für <span className="hl">15 €</span> einmalig
-            </h2>
-            <p>Einmalkauf ohne Abo – inkl. API-Key, 12 Monate Updates und E-Mail-Support.</p>
+      <section className="section section--gray" aria-labelledby="kaufen-title" id="kaufen">
+        <div className="container">
+          <SectionHeading id="kaufen-title" title="Preis" highlight="und Kauf" />
+          <DemoNotice>Im Rahmen der LVA kommt kein Vertrag zustande und es wird nichts bezahlt.</DemoNotice>
+          <div className={styles.buy}>
+            <article className={styles.card} aria-labelledby="produkt-name">
+              <h3 id="produkt-name" className={styles.cardTitle}>
+                {PRODUCT.name}
+              </h3>
+              <p className={styles.price}>
+                <span className={styles.amount}>{eur(PRODUCT.priceEUR)}</span>{' '}
+                <span className={styles.unit}>einmalig, inkl. 20 % USt.</span>
+              </p>
+              <p className={styles.license}>
+                <strong>Lizenz:</strong> {PRODUCT.license}
+              </p>
+              <Button to="/checkout" size="lg" className={styles.buyBtn}>
+                Jetzt kaufen
+              </Button>
+            </article>
+            <div className={styles.note}>
+              <h3>Gut zu wissen</h3>
+              <ul>
+                <li>{PRODUCT.vatNote}</li>
+                <li>API-Key-Kontingent: {PRODUCT.fairUse}.</li>
+                <li>
+                  Das 14-tägige Widerrufsrecht erlischt, wenn du im Checkout ausdrücklich dem sofortigen Beginn zustimmst
+                  (§ 18 Abs 1 Z 11 FAGG). Details: <Link to="/lizenz#widerruf">Widerrufsbelehrung</Link>.
+                </li>
+                <li>Minecraft: Java Edition ist nicht enthalten und muss separat erworben werden.</li>
+              </ul>
+            </div>
           </div>
-          <Button to="/preise" size="lg" iconRight={<ArrowRight aria-hidden="true" />}>
-            Zu den Preisen
-          </Button>
         </div>
       </section>
     </>

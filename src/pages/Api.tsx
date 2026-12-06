@@ -87,7 +87,7 @@ export default function Api() {
             </pre>
             <p>
               <strong>Kontingent:</strong> {PRODUCT.fairUse} je API-Key; der Zugang ist im Einmalkauf enthalten – siehe{' '}
-              <Link to="/preise">Preise</Link>.
+              <Link to="/produkt#kaufen">Produkt & Preis</Link>.
             </p>
             <p>
               <strong>Fehlercodes:</strong> <code>401</code> Key fehlt/ungültig · <code>403</code> Key gesperrt oder Region

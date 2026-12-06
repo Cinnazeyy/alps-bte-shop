@@ -35,7 +35,7 @@ export function Header() {
         </nav>
 
         <div className={styles.actions}>
-          <Button to="/preise" className={styles.play}>
+          <Button to="/checkout" className={styles.play}>
             Jetzt kaufen
           </Button>
           <button

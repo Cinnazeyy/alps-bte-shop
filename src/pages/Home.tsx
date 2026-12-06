@@ -10,7 +10,7 @@ import styles from './Home.module.scss';
 const CARDS = [
   {
     icon: Download,
-    title: 'Terrain World',
+    title: 'Lokaler Server',
     text: 'Installer für einen lokalen Paper-Server mit TerraPlusMinus, Configs und einer leeren Welt.',
     link: { to: '/produkt', label: 'Zum Produkt' },
   },
@@ -61,8 +61,8 @@ export default function Home() {
             <Button to="/produkt" size="lg" iconRight={<ArrowRight aria-hidden="true" />}>
               Produkt ansehen
             </Button>
-            <Button to="/preise" size="lg" variant="outline-light">
-              15 € einmalig
+            <Button to="/checkout" size="lg" variant="outline-light">
+              Jetzt kaufen – 15 €
             </Button>
           </div>
           <p className={styles.heroCaption}>

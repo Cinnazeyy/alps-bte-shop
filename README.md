@@ -11,7 +11,7 @@ API-Keys erzeugt. Das Design basiert auf der bestehenden Vereins-Website (`websi
 
 | Aufgabe | Umsetzung |
 |---|---|
-| 0 – Produkt/Unternehmen/Geschäftsmodell | `/ueber-uns`, `/produkt`, `/api`, `/preise` |
+| 0 – Produkt/Unternehmen/Geschäftsmodell | `/ueber-uns`, `/produkt` (inkl. Preis), `/api` |
 | 1 – Barrierefreiheit (WCAG 2.2 AA) | ganze Site; Erklärung unter `/barrierefreiheit` |
 | 2 – Urheberrecht/Medien | Bilder (Screenshots), Grafiken (Logo, Markendarstellungen, Hexagon-SVG), Schrift (Inter, OFL), Icons (Lucide, ISC), Texte; Credits unter `/quellen` |
 | 3 – Marke | `/ueber-uns#marken` (Wort-, Bild-, Farbmarke), `#nizza` (Klassen 9/35/41/42), Markenrecherche |

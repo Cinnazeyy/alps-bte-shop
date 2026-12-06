@@ -19,9 +19,9 @@ export function Footer() {
 
         <nav className={styles.col} aria-labelledby="f-shop">
           <h2 id="f-shop">Shop</h2>
-          <Link to="/produkt">Terrain World</Link>
-          <Link to="/api">Terrain API</Link>
-          <Link to="/preise">Preise</Link>
+          <Link to="/produkt">Produkt & Preis</Link>
+          <Link to="/checkout">Checkout</Link>
+          <Link to="/api">API-Dokumentation</Link>
           <Link to="/faq">FAQ</Link>
         </nav>
         <nav className={styles.col} aria-labelledby="f-legal">

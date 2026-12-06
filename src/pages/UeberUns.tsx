@@ -7,7 +7,7 @@ import { DISCLAIMERS, LEGAL_DATE, PRODUCT, VEREIN } from '@/data/site';
 import styles from './UeberUns.module.scss';
 
 const NIZZA = [
-  { cls: '9', title: 'Software (herunterladbar)', use: 'Terrain World: Installer, Server-Konfiguration, Dokumentation.' },
+  { cls: '9', title: 'Software (herunterladbar)', use: 'Alps BTE Terrain: Installer, Server-Konfiguration, Dokumentation.' },
   { cls: '35', title: 'Online-Handel', use: 'Webshop für den Verkauf der Softwarelizenz.' },
   { cls: '41', title: 'Unterhaltung, Bildung', use: 'Virtuelle Spielwelten, Community-Events, Tutorials.' },
   { cls: '42', title: 'SaaS, Datendienste', use: 'Terrain API: Geodaten per Programmierschnittstelle.' },
@@ -87,7 +87,7 @@ export default function UeberUns() {
                 <div>
                   <dt>Funktionen</dt>
                   <dd>
-                    Terrain World (Installer, Paper-Server mit TerraPlusMinus) und Terrain API (Gelände, Gebäudehüllen, Straßen,
+                    Installer mit vorbereitetem Paper-Server und TerraPlusMinus sowie API-Zugang (Gelände, Gebäudehüllen, Straßen,
                     Gewässer, Seegründe); Teleport per Koordinaten, Updates, Support.
                   </dd>
                 </div>
@@ -102,7 +102,7 @@ export default function UeberUns() {
                   <dt>Geschäftsmodell</dt>
                   <dd>
                     Einmalkauf: {PRODUCT.priceLabel}, keine Abos, kein Freemium. Details unter{' '}
-                    <Link to="/preise">Preise</Link>.
+                    <Link to="/produkt#kaufen">Produkt & Preis</Link>.
                   </dd>
                 </div>
                 <div>

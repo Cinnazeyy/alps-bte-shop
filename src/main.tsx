@@ -10,7 +10,6 @@ import './styles/global.scss';
 
 const Produkt = lazy(() => import('@/pages/Produkt'));
 const Api = lazy(() => import('@/pages/Api'));
-const Preise = lazy(() => import('@/pages/Preise'));
 const UeberUns = lazy(() => import('@/pages/UeberUns'));
 const Lizenz = lazy(() => import('@/pages/Lizenz'));
 const Quellen = lazy(() => import('@/pages/Quellen'));
@@ -33,7 +32,6 @@ const router = createBrowserRouter([
       { index: true, element: <Home /> },
       { path: 'produkt', element: s(<Produkt />) },
       { path: 'api', element: s(<Api />) },
-      { path: 'preise', element: s(<Preise />) },
       { path: 'ueber-uns', element: s(<UeberUns />) },
       { path: 'lizenz', element: s(<Lizenz />) },
       { path: 'quellen', element: s(<Quellen />) },
