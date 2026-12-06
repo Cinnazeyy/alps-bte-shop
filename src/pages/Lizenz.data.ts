@@ -1,20 +1,16 @@
-// Rechte-Matrix for the licence page. Values follow PLANS in @/data/site.
+// Rights overview for the single licence (Einmalkauf) on the licence page.
 
-export const MATRIX_PLANS = ['Demo', 'World Pack', 'Explorer', 'Builder', 'Studio'] as const;
+type Row = { use: string; scope: string };
 
-type Row = { right: string; values: [string, string, string, string, string] };
-
-export const PLAN_MATRIX: Row[] = [
-  { right: 'Preis', values: ['0 €', '39 € einmalig', '9,90 €/Monat', '24,90 €/Monat', '79 €/Monat'] },
-  { right: 'Gebiet', values: ['Wien 10 × 10 km', 'AT, CH, LI', 'AT, CH, LI', 'AT, CH, LI', 'AT, CH, LI'] },
-  { right: 'Private Nutzung, Welt bebauen, Mitspieler:innen', values: ['Ja', 'Ja', 'Ja', 'Ja', 'Ja'] },
-  { right: 'Kommerzielle Nutzung', values: ['Nein', 'Nein', 'Nein', 'Ja, klein¹', 'Ja²'] },
-  { right: 'Anzahl Server', values: ['1', '1', '1', '3', '10'] },
-  {
-    right: 'API-Quote pro Monat',
-    values: ['1.000 Requests', '100.000 / 5 GB (12 Monate)', '100.000 / 5 GB', '500.000 / 25 GB', '2 Mio. / 100 GB'],
-  },
-  { right: 'Screenshots/Videos veröffentlichen³', values: ['Ja', 'Ja', 'Ja', 'Ja, auch monetarisiert', 'Ja, auch monetarisiert'] },
-  { right: 'Weitergabe von Welt, Installer oder API-Key', values: ['Nein', 'Nein', 'Nein', 'Nein', 'Nur mit B2B-Vertrag'] },
-  { right: 'Updates', values: ['–', '12 Monate', 'laufend', 'laufend', 'laufend'] },
+export const RIGHTS: Row[] = [
+  { use: 'Private, nicht-kommerzielle Nutzung', scope: 'Ja – zeitlich unbefristet' },
+  { use: 'Betrieb auf einem eigenen oder gemieteten Server', scope: 'Ja – ein (1) Server' },
+  { use: 'Mit Freund:innen auf diesem Server spielen und bauen', scope: 'Ja' },
+  { use: 'Screenshots und Videos deiner Welt veröffentlichen', scope: 'Ja – mit Quellenangabe der Geodaten¹' },
+  { use: 'Konfiguration des Servers anpassen', scope: 'Ja' },
+  { use: 'Kommerzielle Nutzung', scope: 'Nein – nur nach gesonderter Vereinbarung' },
+  { use: 'Weiterverkauf, Weitergabe oder Unterlizenzierung', scope: 'Nein' },
+  { use: 'API-Key teilen oder veröffentlichen', scope: 'Nein' },
+  { use: 'Daten oder Welt als Dataset weiterverbreiten', scope: 'Nein' },
+  { use: 'Copyright-, Lizenz- oder Quellenhinweise entfernen', scope: 'Nein' },
 ];

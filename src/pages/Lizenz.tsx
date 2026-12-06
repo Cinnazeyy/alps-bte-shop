@@ -5,8 +5,8 @@ import { LegalLayout } from '@/components/LegalLayout';
 import { DemoNotice } from '@/components/DemoNotice';
 import { ExternalLink } from '@/components/ExternalLink';
 import { usePageTitle } from '@/hooks/usePageTitle';
-import { EMAILS, VEREIN } from '@/data/site';
-import { MATRIX_PLANS, PLAN_MATRIX } from './Lizenz.data';
+import { EMAILS, PRODUCT, VEREIN } from '@/data/site';
+import { RIGHTS } from './Lizenz.data';
 import styles from './Lizenz.module.scss';
 
 const TOC = [
@@ -16,7 +16,7 @@ const TOC = [
   { id: 'open-source', label: 'Open Source und Geodaten' },
   { id: 'pflichten', label: 'Pflichten und Verbote' },
   { id: 'haftung', label: 'Haftung und Gewährleistung' },
-  { id: 'laufzeit', label: 'Laufzeit und Kündigung' },
+  { id: 'dauer', label: 'Dauer von Lizenz und API-Zugang' },
   { id: 'widerruf', label: 'Widerrufsrecht' },
   { id: 'recht', label: 'Recht und Gerichtsstand' },
   { id: 'streitbeilegung', label: 'Streitbeilegung' },
@@ -60,14 +60,16 @@ export default function Lizenz() {
             (siehe <Link to="/impressum">Impressum</Link>).
           </p>
           <p>
-            Gegenstand ist <strong>Alps BTE Terrain</strong>: das <strong>World Pack</strong> (Installer, leere Welt,
-            Server-Konfiguration und 12 Monate API-Zugang im Umfang „Explorer“), <strong>API-Abos</strong> (Explorer,
-            Builder, Studio) und eine kostenlose <strong>Demo</strong>. Du erwirbst keine Minecraft-Lizenz, keine
-            Rohdaten und keine Bauwerke vom Community-Server; Minecraft: Java Edition und einen Server brauchst du selbst.
+            Gegenstand ist <strong>{PRODUCT.name}</strong> als <strong>Einmalkauf</strong> zum Preis von{' '}
+            {PRODUCT.priceLabel}: Installer, vorkonfigurierter Server mit TerraPlusMinus und leerer Welt, ein
+            persönlicher API-Key ({PRODUCT.fairUse}), Updates für 12 Monate und E-Mail-Support.
+            Es gibt kein Abo. Du erwirbst keine Minecraft-Lizenz, keine Rohdaten und keine Bauwerke vom
+            Community-Server; Minecraft: Java Edition und einen Server brauchst du selbst.
           </p>
           <p>
             Der Vertrag kommt zustande, wenn du im <Link to="/checkout">Checkout</Link> auf „Jetzt kaufen“ klickst und
-            wir per E-Mail bestätigen. Preise sind Endpreise inkl. USt. „Verbraucher:in“ und „Unternehmer:in“ im Sinne des
+            wir per E-Mail bestätigen. Preise sind Endpreise (in EUR inkl. 20 % USt.; in CHF ohne ausgewiesene
+            Schweizer MWST). „Verbraucher:in“ und „Unternehmer:in“ im Sinne des
             § 1 KSchG; abweichende AGB von Unternehmer:innen gelten nur mit schriftlicher Zustimmung.
           </p>
         </Section>
@@ -75,40 +77,31 @@ export default function Lizenz() {
         <Section id="rechte" n={2} title="Erworbene Rechte">
           <p>
             Du erhältst ein <strong>einfaches, nicht ausschließliches, nicht übertragbares und nicht
-            unterlizenzierbares</strong> Recht, das Produkt weltweit im Umfang deines Plans auf eigenen oder gemieteten
-            Servern zu nutzen – für die Vertragsdauer, beim World Pack dauerhaft für die gekaufte Version. Die Welt darfst
-            du frei bebauen; was du darin baust, gehört dir.
+            unterlizenzierbares</strong> Recht, das Produkt zeitlich unbefristet für <strong>private, nicht-kommerzielle
+            Zwecke auf einem (1) eigenen oder gemieteten Server</strong> zu nutzen. Die Welt darfst du frei bebauen; was
+            du darin baust, gehört dir. Kommerzielle Nutzung ist nur nach Anfrage und gesonderter Vereinbarung erlaubt.
           </p>
-          <div className="table-wrap" tabIndex={0} role="region" aria-labelledby="matrix-caption">
-            <table className={`table ${styles.matrix}`}>
-              <caption id="matrix-caption">Rechte-Matrix je Plan</caption>
+          <div className="table-wrap" tabIndex={0} role="region" aria-labelledby="rights-caption">
+            <table className="table">
+              <caption id="rights-caption">Rechte im Überblick</caption>
               <thead>
                 <tr>
-                  <th scope="col">Recht</th>
-                  {MATRIX_PLANS.map((p) => (
-                    <th scope="col" key={p}>
-                      {p}
-                    </th>
-                  ))}
+                  <th scope="col">Nutzung</th>
+                  <th scope="col">Erlaubt?</th>
                 </tr>
               </thead>
               <tbody>
-                {PLAN_MATRIX.map((row) => (
-                  <tr key={row.right}>
-                    <th scope="row">{row.right}</th>
-                    {row.values.map((v, i) => (
-                      <td key={MATRIX_PLANS[i]}>{v}</td>
-                    ))}
+                {RIGHTS.map((row) => (
+                  <tr key={row.use}>
+                    <th scope="row">{row.use}</th>
+                    <td>{row.scope}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
           <p className={styles.notes}>
-            ¹ Builder: z. B. monetarisierte Videos/Streams, Spenden- oder Mitgliedsmodelle am eigenen Server – keine
-            Auftragsarbeiten für Dritte. ² Studio: zusätzlich Auftrags-, Bildungs- und Agenturprojekte auf deinen
-            Servern; Weitergabe an Dritte (White-Label) nur mit B2B-Vertrag. ³ Mit Quellenangabe der Geodaten (z. B.
-            „Geodaten: © swisstopo, © basemap.at, © Stadt Wien, © OpenStreetMap contributors“) und nach den Regeln von
+            ¹ Mit Quellenangabe der Geodaten (z. B. „Geodaten: © swisstopo, © basemap.at, © Stadt Wien, © OpenStreetMap contributors“) und nach den Regeln von
             Mojang.
           </p>
         </Section>
@@ -146,9 +139,9 @@ export default function Lizenz() {
             <li>Installer oder Welt als eigenes Produkt weiterverbreiten;</li>
             <li>Copyright-, Lizenz- oder Quellenhinweise entfernen;</li>
             <li>unsere Marke für eigene Produkte nutzen oder eine Verbindung zu uns vortäuschen;</li>
-            <li>Quoten oder Sicherheitsmaßnahmen umgehen, die API scrapen oder rechtswidrig nutzen.</li>
+            <li>das Fair-Use-Kontingent oder Sicherheitsmaßnahmen umgehen, die API scrapen oder rechtswidrig nutzen.</li>
           </ul>
-          <p>Bei schweren Verstößen können wir den Key sperren und aus wichtigem Grund kündigen.</p>
+          <p>Bei schweren Verstößen können wir den API-Key sperren.</p>
         </Section>
 
         <Section id="haftung" n={6} title="Haftung und Gewährleistung">
@@ -167,12 +160,11 @@ export default function Lizenz() {
             </li>
             <li>
               <strong>Unternehmer:innen:</strong> Haftung für leichte Fahrlässigkeit ist ausgeschlossen (außer
-              Personenschäden); sonst begrenzt auf das in den letzten 12 Monaten gezahlte Entgelt.
+              Personenschäden); sonst begrenzt auf den Kaufpreis.
             </li>
             <li>
               Keine Gewähr für Richtigkeit und Aktualität der Geodaten Dritter, für Änderungen an Minecraft durch
-              Mojang/Microsoft, für Drittsoftware (Paper, FAWE) und – außer im SLA des Studio-Plans – für
-              unterbrechungsfreie API-Verfügbarkeit.
+              Mojang/Microsoft, für Drittsoftware (Paper, FAWE) und für unterbrechungsfreie API-Verfügbarkeit.
             </li>
             <li>Für Backups deiner Welt bist du selbst verantwortlich.</li>
           </ul>
@@ -184,18 +176,19 @@ export default function Lizenz() {
           </p>
         </Section>
 
-        <Section id="laufzeit" n={7} title="Laufzeit und Kündigung">
+        <Section id="dauer" n={7} title="Dauer der Lizenz und des API-Zugangs">
           <ul>
             <li>
-              <strong>API-Abos</strong> verlängern sich monatlich und sind jederzeit zum Ende des Abrechnungszeitraums per
-              E-Mail an {MAIL} kündbar.
+              Die <strong>Lizenz</strong> ist zeitlich unbefristet; die gekaufte Version darfst du dauerhaft nutzen.
             </li>
             <li>
-              Beim <strong>World Pack</strong> endet der API-Zugang nach 12 Monaten automatisch.
+              Der <strong>API-Zugang</strong> ist unbefristet und besteht für die Dauer des Angebots im Rahmen von{' '}
+              {PRODUCT.fairUse}. Stellen wir das Angebot ein, kündigen wir das mindestens{' '}
+              <strong>3 Monate</strong> vorher per E-Mail an.
             </li>
             <li>
-              Nach Vertragsende wird der API-Key deaktiviert; bereits generierte Weltteile bleiben nutzbar. Die Kündigung
-              aus wichtigem Grund bleibt unberührt. Zur Speicherdauer deiner Daten siehe{' '}
+              Bei Verstößen gegen diese Bedingungen oder die Fair-Use-Regeln können wir den API-Key sperren. Bereits
+              generierte Weltteile bleiben nutzbar. Zur Speicherdauer deiner Daten siehe{' '}
               <Link to="/datenschutz#bestellung">Datenschutz</Link>.
             </li>
           </ul>
@@ -203,11 +196,11 @@ export default function Lizenz() {
 
         <Section id="widerruf" n={8} title="Widerrufsrecht für Verbraucher:innen">
           <p>
-            Verbraucher:innen haben bei Online-Verträgen ein Rücktrittsrecht nach § 11 FAGG. Es{' '}
-            <strong>erlischt</strong> beim Download (World Pack), wenn du im Checkout per eigener, nicht vorausgewählter
-            Checkbox ausdrücklich dem sofortigen Beginn zugestimmt, den Verlust des Widerrufsrechts bestätigt und eine
-            Vertragsbestätigung erhalten hast (§ 18 Abs 1 Z 11 FAGG). Beim API-Zugang zahlst du bei Widerruf nach
-            vorzeitigem Beginn einen anteiligen Betrag (§ 16 FAGG).
+            Verbraucher:innen haben bei Online-Verträgen ein Rücktrittsrecht nach § 11 FAGG. Da {PRODUCT.name} ein
+            digitaler Inhalt ist, <strong>erlischt</strong> es mit Beginn der Bereitstellung (Download bzw. Anzeige des
+            API-Keys), wenn du im Checkout per eigener, nicht vorausgewählter Checkbox ausdrücklich zugestimmt hast, dass
+            wir vor Ablauf der Widerrufsfrist beginnen, deine Kenntnis vom Verlust des Widerrufsrechts bestätigt hast
+            und eine Vertragsbestätigung erhalten hast (§ 18 Abs 1 Z 11 FAGG). Der API-Zugang ist Teil dieses Kaufs.
           </p>
 
           <div className={styles.belehrung}>
@@ -221,10 +214,10 @@ export default function Lizenz() {
             </p>
             <p>
               <strong>Folgen des Widerrufs:</strong> Wir zahlen alle Zahlungen unverzüglich, spätestens binnen vierzehn
-              Tagen ab Eingang des Widerrufs, mit demselben Zahlungsmittel und ohne Entgelte zurück. Haben Sie verlangt,
-              dass die Dienstleistung während der Widerrufsfrist beginnt, zahlen Sie einen angemessenen Betrag für den
-              bis zum Widerruf erbrachten Anteil. Bei digitalen Inhalten erlischt das Widerrufsrecht unter den oben
-              genannten Voraussetzungen.
+              Tagen ab Eingang des Widerrufs, mit demselben Zahlungsmittel und ohne Entgelte zurück. Das Widerrufsrecht
+              erlischt vorzeitig, wenn wir mit Ihrer ausdrücklichen Zustimmung und Ihrer Bestätigung der Kenntnis vom
+              Verlust des Widerrufsrechts vor Ablauf der Widerrufsfrist mit der Bereitstellung der digitalen Inhalte
+              begonnen haben.
             </p>
             <h3>Muster-Widerrufsformular</h3>
             <p className={styles.formular}>
@@ -267,8 +260,8 @@ export default function Lizenz() {
 
         <Section id="aenderungen" n={11} title="Änderungen und Schlussbestimmungen">
           <p>
-            Änderungen gelten für künftige Bestellungen. Bei laufenden Abos informieren wir 30 Tage vorher per E-Mail;
-            nachteilige Änderungen gelten nur mit deiner Zustimmung. Ist eine Bestimmung unwirksam, bleibt der Rest
+            Änderungen gelten nur für künftige Bestellungen; für bereits gekaufte Lizenzen gelten nachteilige Änderungen
+            nur mit deiner Zustimmung. Ist eine Bestimmung unwirksam, bleibt der Rest
             wirksam.
           </p>
         </Section>

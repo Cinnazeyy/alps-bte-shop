@@ -1,27 +1,11 @@
-.head {
-  margin-top: $sp-6;
-}
-
-.grid {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: $sp-4;
-  grid-template-columns: minmax(0, 1fr);
-  @include up(sm) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  @include up(lg) {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
 .card {
+  margin: $sp-6 auto 0;
+  max-width: 34rem;
   display: flex;
   flex-direction: column;
   padding: $sp-5;
   border: 2px solid $gray-200;
+  border-top: 4px solid $red;
   border-radius: $radius-lg;
   background: $white;
 }
@@ -46,13 +30,9 @@
   font-weight: 700;
   color: $gray-600;
 }
-.vat {
-  font-size: $fs-xs;
-  color: $gray-600;
-}
 .features {
   list-style: none;
-  margin: $sp-4 0;
+  margin: $sp-4 0 0;
   padding: $sp-4 0 0;
   border-top: 1px solid $gray-200;
   display: grid;
@@ -71,18 +51,23 @@
     color: $red;
   }
 }
+.license {
+  margin: $sp-4 0;
+  font-size: $fs-sm;
+  color: $gray-700;
+}
 .cta {
-  margin-top: auto;
   width: 100%;
 }
 
 .note {
-  margin-top: $sp-6;
+  margin: $sp-6 auto 0;
+  max-width: 34rem;
   border-left: 4px solid $red;
   padding: $sp-2 0 $sp-2 $sp-4;
   font-size: $fs-sm;
   color: $gray-700;
-  h3 {
+  h2 {
     font-size: $fs-md;
     font-weight: 800;
     color: $black;

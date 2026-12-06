@@ -143,7 +143,7 @@ export default function Datenschutz() {
         <Sec id="api" n={5} title="API" mock>
           <p>Die Terrain API verarbeitet Koordinaten, aber keine Spieleridentitäten.</p>
           <Facts
-            zweck="Bereitstellung der API, Quoten, Missbrauchsschutz, Abrechnung."
+            zweck="Bereitstellung der API, Fair-Use-Kontingent, Missbrauchsschutz."
             daten="API-Key-ID (Key nur gehasht), IP des Servers, Zeitstempel, Endpunkt, Volumen."
             grundlage="Art. 6 Abs 1 lit b DSGVO; lit f (Missbrauchsschutz)."
             dauer="Request-Logs 30 Tage, aggregierte Verbrauchsdaten 12 Monate."
@@ -210,7 +210,7 @@ export default function Datenschutz() {
           <p>
             Betrifft die Server-Software, nicht die Website: <strong>bStats</strong> sendet anonyme Plugin-Statistiken
             (zufällige Server-ID, Spielerzahl, Versionen, technisch die Server-IP); <strong>PluginUpdater</strong> prüft
-            auf neue Versionen (IP, Plugin-Version). Im World Pack ist bStats <strong>standardmäßig deaktiviert</strong>,
+            auf neue Versionen (IP, Plugin-Version). Im Produkt ist bStats <strong>standardmäßig deaktiviert</strong>,
             Update-Checks sind abschaltbar. Für deinen Server bist du selbst verantwortlich; der Verein erhält keine Daten.
           </p>
         </Sec>

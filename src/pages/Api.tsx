@@ -3,6 +3,7 @@ import { usePageTitle } from '@/hooks/usePageTitle';
 import { PageHero } from '@/components/PageHero';
 import { SectionHeading } from '@/components/SectionHeading';
 import { DemoNotice } from '@/components/DemoNotice';
+import { PRODUCT } from '@/data/site';
 import styles from './Api.module.scss';
 
 const BASE_URL = 'https://api.alps-bte.example';
@@ -85,12 +86,12 @@ export default function Api() {
               <code>{EXAMPLE_RESPONSE}</code>
             </pre>
             <p>
-              <strong>Quoten:</strong> Requests und Datenvolumen pro Monat hängen vom Plan ab – siehe{' '}
+              <strong>Kontingent:</strong> {PRODUCT.fairUse} je API-Key; der Zugang ist im Einmalkauf enthalten – siehe{' '}
               <Link to="/preise">Preise</Link>.
             </p>
             <p>
-              <strong>Fehlercodes:</strong> <code>401</code> Key fehlt/ungültig · <code>403</code> Plan oder Region
-              nicht freigeschaltet · <code>429</code> Quote überschritten · <code>500</code> Serverfehler.
+              <strong>Fehlercodes:</strong> <code>401</code> Key fehlt/ungültig · <code>403</code> Key gesperrt oder Region
+              nicht abgedeckt · <code>429</code> Fair-Use-Kontingent überschritten · <code>500</code> Serverfehler.
             </p>
             <p>
               <strong>Attribution:</strong> Jede Antwort nennt Quelle und Lizenz; bei öffentlicher Nutzung musst du

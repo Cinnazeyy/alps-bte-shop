@@ -75,7 +75,7 @@ export default function Impressum() {
               <dd>{VEREIN.purpose}</dd>
               <dt>Unternehmensgegenstand des Shops</dt>
               <dd>
-                Vertrieb digitaler Produkte (Alps BTE Terrain World Pack) und Bereitstellung von API-Diensten für die
+                Vertrieb des digitalen Produkts Alps BTE Terrain (Einmalkauf) samt API-Zugang für die
                 Generierung von Minecraft-Welten aus offenen Geodaten; Herausgabe dieser Website zur Förderung des
                 Vereinszwecks.
               </dd>
@@ -88,7 +88,7 @@ export default function Impressum() {
               <dt>Gewerbeberechtigung</dt>
               <dd>keine angegeben (Demo; vor echtem Betrieb zu prüfen) – Gewerbebehörde wäre der Magistrat der Stadt Wien</dd>
               <dt>UID-Nummer</dt>
-              <dd>keine angegeben; Preise im Demo-Shop inkl. 20 % USt., Steuerstatus vor echtem Betrieb zu prüfen</dd>
+              <dd>keine angegeben; Preise in EUR inkl. 20 % USt., in CHF ohne ausgewiesene Schweizer MWST; Steuerstatus vor echtem Betrieb zu prüfen</dd>
               <dt>Aufsichtsbehörde</dt>
               <dd>Landespolizeidirektion Wien als Vereinsbehörde</dd>
               <dt>Kammerzugehörigkeit</dt>

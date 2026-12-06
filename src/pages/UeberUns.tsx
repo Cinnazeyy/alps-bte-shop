@@ -3,12 +3,12 @@ import { PageHero } from '@/components/PageHero';
 import { SectionHeading } from '@/components/SectionHeading';
 import { ExternalLink } from '@/components/ExternalLink';
 import { usePageTitle } from '@/hooks/usePageTitle';
-import { DISCLAIMERS, LEGAL_DATE, PLANS, VEREIN } from '@/data/site';
+import { DISCLAIMERS, LEGAL_DATE, PRODUCT, VEREIN } from '@/data/site';
 import styles from './UeberUns.module.scss';
 
 const NIZZA = [
   { cls: '9', title: 'Software (herunterladbar)', use: 'Terrain World: Installer, Server-Konfiguration, Dokumentation.' },
-  { cls: '35', title: 'Online-Handel', use: 'Webshop für Softwarelizenzen und Verwaltung der Abos.' },
+  { cls: '35', title: 'Online-Handel', use: 'Webshop für den Verkauf der Softwarelizenz.' },
   { cls: '41', title: 'Unterhaltung, Bildung', use: 'Virtuelle Spielwelten, Community-Events, Tutorials.' },
   { cls: '42', title: 'SaaS, Datendienste', use: 'Terrain API: Geodaten per Programmierschnittstelle.' },
 ];
@@ -19,9 +19,6 @@ const DATABASES = [
   { name: 'seeip (Österreichisches Patentamt)', href: 'https://seeip.patentamt.at' },
   { name: 'WIPO Madrid Monitor', href: 'https://www3.wipo.int/madrid/monitor/en/' },
 ];
-
-const subs = PLANS.filter((p) => p.interval === 'Monat');
-const worldPack = PLANS.find((p) => p.id === 'world');
 
 export default function UeberUns() {
   usePageTitle('Über uns & Marken');
@@ -104,8 +101,7 @@ export default function UeberUns() {
                 <div>
                   <dt>Geschäftsmodell</dt>
                   <dd>
-                    Freemium: kostenlose Demo, {worldPack?.name} als Einmalkauf ({worldPack?.priceLabel}), API-Abos (
-                    {subs.map((s) => `${s.name} ${s.priceLabel}`).join(', ')} pro Monat). Details unter{' '}
+                    Einmalkauf: {PRODUCT.priceLabel}, keine Abos, kein Freemium. Details unter{' '}
                     <Link to="/preise">Preise</Link>.
                   </dd>
                 </div>

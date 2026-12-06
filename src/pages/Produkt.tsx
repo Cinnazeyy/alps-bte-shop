@@ -7,7 +7,7 @@ import { Button } from '@/components/Button';
 import { ExampleImage } from '@/components/ExampleImage';
 import { ExternalLink } from '@/components/ExternalLink';
 import { YouTubeConsent } from '@/components/YouTubeConsent';
-import { DISCLAIMERS, LINKS, PLANS } from '@/data/site';
+import { DISCLAIMERS, LINKS, PRODUCT } from '@/data/site';
 import styles from './Produkt.module.scss';
 
 const INCLUDED = [
@@ -15,7 +15,7 @@ const INCLUDED = [
   'Paper-Server, vorbereitet (lädt Paper von der offiziellen Quelle)',
   'TerraPlusMinus-Plugin (MIT-Lizenz) und Configs',
   'Leere Welt – keine Builds, nur die Landschaft',
-  'API-Key mit Quote (12 Monate Explorer-API)',
+  `Persönlicher API-Key – unbefristet für die Dauer des Angebots, ${PRODUCT.fairUse}`,
   'Dokumentation, 12 Monate Updates und E-Mail-Support',
   'NOTICE-Datei mit allen Lizenzen und Attributionen',
 ];
@@ -45,7 +45,6 @@ const IMAGES = [
 
 export default function Produkt() {
   usePageTitle('Terrain World');
-  const world = PLANS.find((p) => p.id === 'world')!;
 
   return (
     <>
@@ -147,9 +146,9 @@ export default function Produkt() {
         <div className={`container ${styles.cta}`}>
           <div>
             <h2 id="cta-title">
-              {world.name} für <span className="hl">{world.priceLabel}</span>
+              {PRODUCT.name} für <span className="hl">15 € / 15 CHF</span> einmalig
             </h2>
-            <p>Einmalig, inkl. 12 Monate API-Zugang und Updates. Oder starte mit der kostenlosen Demo.</p>
+            <p>Einmalkauf ohne Abo – inkl. API-Key, 12 Monate Updates und E-Mail-Support.</p>
           </div>
           <Button to="/preise" size="lg" iconRight={<ArrowRight aria-hidden="true" />}>
             Zu den Preisen

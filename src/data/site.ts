@@ -62,7 +62,7 @@ export const PRODUCT = {
   fairUse: '5 GB bzw. 100.000 Requests pro Monat (Fair Use)',
 } as const;
 
-/** Formats a euro amount the Austrian way: 24,90 €. */
+/** Formats a euro amount the Austrian way: 12,50 €. */
 export const eur = (n: number) =>
   n.toLocaleString('de-AT', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }) + ' €';
 

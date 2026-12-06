@@ -134,3 +134,12 @@
   padding: $sp-1 $sp-2;
   word-break: break-all;
 }
+.tax {
+  padding-top: 0 !important;
+  border-bottom: 0 !important;
+  dd {
+    margin-left: auto;
+    font-weight: 400;
+    color: $gray-600;
+  }
+}

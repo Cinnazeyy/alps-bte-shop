@@ -1,14 +1,28 @@
 import { useEffect, useRef, useState, type FormEvent, type MouseEvent, type ReactNode } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { Button } from '@/components/Button';
 import { DemoNotice } from '@/components/DemoNotice';
 import { PageHero } from '@/components/PageHero';
-import { EMAILS, VEREIN } from '@/data/site';
+import { EMAILS, PRODUCT, VEREIN, eur } from '@/data/site';
 import { usePageTitle } from '@/hooks/usePageTitle';
-import { PLAN_INFO, demoKey, eur2, getPlan, vatOf, type PlanInfo } from './Preise.data';
 import styles from './Checkout.module.scss';
 
-const COUNTRIES = ['Österreich', 'Deutschland', 'Schweiz', 'Liechtenstein'];
+const COUNTRIES = ['Österreich', 'Deutschland', 'Anderes EU-Land', 'Schweiz', 'Liechtenstein'];
+const isChf = (country: string) => country === 'Schweiz' || country === 'Liechtenstein';
+
+/** Price shown for the selected country: CH/LI pay a CHF final price, EU customers EUR incl. 20 % USt. */
+function priceFor(country: string) {
+  if (isChf(country)) return { total: `${PRODUCT.priceCHF} CHF`, tax: 'Endpreis (keine MWST ausgewiesen)' };
+  const vat = Math.round((PRODUCT.priceEUR - PRODUCT.priceEUR / 1.2) * 100) / 100;
+  return { total: eur(PRODUCT.priceEUR), tax: `inkl. ${eur(vat)} USt. (20 %)` };
+}
+
+/** Fake API key – random, generated locally, never sent anywhere. */
+function demoKey() {
+  const bytes = new Uint8Array(12);
+  crypto.getRandomValues(bytes);
+  return 'demo_key_' + Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
+}
 
 const PAYMENTS = [
   { id: 'card', label: 'Kreditkarte' },
@@ -16,10 +30,8 @@ const PAYMENTS = [
   { id: 'sepa', label: 'SEPA-Überweisung' },
 ] as const;
 
-const FAGG_DIGITAL =
+const FAGG =
   'Ich stimme ausdrücklich zu, dass ihr vor Ablauf der 14-tägigen Widerrufsfrist mit der Ausführung des Vertrags beginnt, und nehme zur Kenntnis, dass ich dadurch mein Widerrufsrecht verliere.';
-const FAGG_SERVICE =
-  'Ich verlange ausdrücklich, dass ihr vor Ablauf der 14-tägigen Widerrufsfrist mit der Bereitstellung des API-Zugangs beginnt. Mir ist bekannt, dass ich bei einem Widerruf ein anteiliges Entgelt zahle und mein Widerrufsrecht bei vollständiger Vertragserfüllung verliere.';
 
 interface Form {
   email: string;
@@ -33,16 +45,16 @@ interface Form {
 }
 type FieldError = { id: string; msg: string };
 
-function validate(f: Form, plan: PlanInfo): FieldError[] {
+function validate(f: Form): FieldError[] {
   const e: FieldError[] = [];
   if (!f.email.trim()) e.push({ id: 'co-email', msg: 'Gib deine E-Mail-Adresse ein.' });
   else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.email.trim()))
     e.push({ id: 'co-email', msg: 'Gib eine gültige E-Mail-Adresse ein, z. B. name@beispiel.at.' });
   if (!f.name.trim()) e.push({ id: 'co-name', msg: 'Gib deinen Namen ein.' });
-  if (plan.price > 0 && !f.payment) e.push({ id: 'pay-card', msg: 'Wähle eine Zahlungsart.' });
+  if (!f.payment) e.push({ id: 'pay-card', msg: 'Wähle eine Zahlungsart.' });
   if (!f.agb) e.push({ id: 'co-agb', msg: 'Bitte akzeptiere die Lizenz- und Nutzungsbedingungen (AGB).' });
   if (!f.privacy) e.push({ id: 'co-privacy', msg: 'Bitte bestätige, dass du die Datenschutzerklärung gelesen hast.' });
-  if (plan.kind !== 'free' && !f.fagg)
+  if (!f.fagg)
     e.push({ id: 'co-fagg', msg: 'Bitte bestätige die Zustimmung zum sofortigen Leistungsbeginn.' });
   return e;
 }
@@ -95,9 +107,6 @@ function TabLink({ to, children }: { to: string; children: ReactNode }) {
 
 export default function Checkout() {
   usePageTitle('Checkout (Demo)');
-  const [params, setParams] = useSearchParams();
-  const [planId, setPlanId] = useState<string>(() => getPlan(params.get('plan'))?.id ?? 'world');
-  const plan = getPlan(planId) ?? PLAN_INFO[1];
   const [form, setForm] = useState<Form>({
     email: '',
     name: '',
@@ -110,12 +119,12 @@ export default function Checkout() {
   });
   const [showErrors, setShowErrors] = useState(false);
   const [errorTick, setErrorTick] = useState(0);
-  const [order, setOrder] = useState<{ no: string; key: string; plan: PlanInfo; email: string } | null>(null);
+  const [order, setOrder] = useState<{ no: string; key: string; total: string; email: string } | null>(null);
 
   const summaryRef = useRef<HTMLDivElement>(null);
   const confirmRef = useRef<HTMLHeadingElement>(null);
 
-  const errors = showErrors ? validate(form, plan) : [];
+  const errors = showErrors ? validate(form) : [];
   const err = (id: string) => errors.find((e) => e.id === id)?.msg;
 
   useEffect(() => {
@@ -127,14 +136,9 @@ export default function Checkout() {
 
   const set = <K extends keyof Form>(k: K, v: Form[K]) => setForm((f) => ({ ...f, [k]: v }));
 
-  const choosePlan = (id: string) => {
-    setPlanId(id);
-    setParams({ plan: id }, { replace: true });
-  };
-
   const onSubmit = (e: FormEvent) => {
     e.preventDefault(); // Demo: nothing is ever sent.
-    if (validate(form, plan).length) {
+    if (validate(form).length) {
       setShowErrors(true);
       setErrorTick((t) => t + 1);
       return;
@@ -144,7 +148,7 @@ export default function Checkout() {
     setOrder({
       no: `DEMO-2026-${String((n[0] % 9999) + 1).padStart(4, '0')}`,
       key: demoKey(),
-      plan,
+      total: price.total,
       email: form.email.trim(),
     });
   };
@@ -154,12 +158,12 @@ export default function Checkout() {
     document.getElementById(id)?.focus();
   };
 
-  const per = plan.kind === 'service' ? ' pro Monat' : plan.price > 0 ? ' einmalig' : '';
+  const price = priceFor(form.country);
   const emailDesc = ['co-email-hint', err('co-email') && 'co-email-error'].filter(Boolean).join(' ');
 
   return (
     <>
-      <PageHero title="Checkout" lead="Plan wählen, Daten eingeben, bestellen – alles in diesem Demo-Shop simuliert." />
+      <PageHero title="Checkout" lead={`${PRODUCT.name} – Einmalkauf. Alles in diesem Demo-Shop ist simuliert.`} />
 
       <section className="section" aria-label="Bestellung">
         <div className="container container--narrow">
@@ -181,7 +185,11 @@ export default function Checkout() {
                   </div>
                   <div>
                     <dt>Produkt</dt>
-                    <dd>{order.plan.name}</dd>
+                    <dd>{PRODUCT.name}</dd>
+                  </div>
+                  <div>
+                    <dt>Betrag</dt>
+                    <dd>{order.total} einmalig</dd>
                   </div>
                   <div>
                     <dt>API-Key (Demo)</dt>
@@ -225,19 +233,6 @@ export default function Checkout() {
                 Mit <span aria-hidden="true">*</span>
                 <span className="visually-hidden">Stern</span> markierte Felder sind Pflichtfelder.
               </p>
-
-              <div className="field">
-                <label htmlFor="co-plan">
-                  Plan<span aria-hidden="true"> *</span>
-                </label>
-                <select id="co-plan" value={planId} onChange={(e) => choosePlan(e.target.value)} required>
-                  {PLAN_INFO.map((p) => (
-                    <option key={p.id} value={p.id}>
-                      {p.name} – {p.price === 0 ? 'kostenlos' : `${eur2(p.price)} ${p.unit}`}
-                    </option>
-                  ))}
-                </select>
-              </div>
 
               <div className="field">
                 <label htmlFor="co-email">
@@ -294,15 +289,18 @@ export default function Checkout() {
                   required
                   value={form.country}
                   onChange={(e) => set('country', e.target.value)}
+                  aria-describedby="co-country-hint"
                 >
                   {COUNTRIES.map((c) => (
                     <option key={c}>{c}</option>
                   ))}
                 </select>
+                <span id="co-country-hint" className="field-hint" aria-live="polite">
+                  Preis für dein Land: {price.total}, {price.tax}.
+                </span>
               </div>
 
-              {plan.price > 0 && (
-                <fieldset
+              <fieldset
                   className={styles.fieldset}
                   aria-describedby={['pay-hint', err('pay-card') && 'pay-error'].filter(Boolean).join(' ')}
                 >
@@ -331,8 +329,7 @@ export default function Checkout() {
                       <label htmlFor={`pay-${p.id}`}>{p.label}</label>
                     </div>
                   ))}
-                </fieldset>
-              )}
+              </fieldset>
 
               <section className={styles.box} aria-labelledby="sum-title">
                 <h2 id="sum-title" className={styles.boxTitle}>
@@ -341,22 +338,19 @@ export default function Checkout() {
                 <dl className={styles.summary}>
                   <div>
                     <dt>Produkt</dt>
-                    <dd>{plan.name}</dd>
+                    <dd>{PRODUCT.name}</dd>
                   </div>
                   <div>
-                    <dt>Laufzeit</dt>
-                    <dd>{plan.term}</dd>
-                  </div>
-                  <div>
-                    <dt>darin enthaltene USt. (20 %)</dt>
-                    <dd>{eur2(vatOf(plan.price))}</dd>
+                    <dt>Art</dt>
+                    <dd>Einmalkauf, kein Abo</dd>
                   </div>
                   <div className={styles.total}>
-                    <dt>Gesamtpreis inkl. USt.</dt>
-                    <dd>
-                      {eur2(plan.price)}
-                      {per}
-                    </dd>
+                    <dt>Gesamtpreis</dt>
+                    <dd>{price.total} einmalig</dd>
+                  </div>
+                  <div className={styles.tax}>
+                    <dt className="visually-hidden">Steuer</dt>
+                    <dd>{price.tax}</dd>
                   </div>
                 </dl>
                 <p className={styles.small}>
@@ -378,15 +372,12 @@ export default function Checkout() {
                 >
                   Ich habe die <TabLink to="/datenschutz">Datenschutzerklärung</TabLink> zur Kenntnis genommen.
                 </CheckBox>
-                {plan.kind !== 'free' && (
-                  <CheckBox id="co-fagg" checked={form.fagg} onChange={(v) => set('fagg', v)} error={err('co-fagg')}>
-                    {plan.kind === 'digital' ? FAGG_DIGITAL : FAGG_SERVICE}{' '}
-                    <span className={styles.ref}>
-                      ({plan.kind === 'digital' ? '§ 18 Abs 1 Z 11 FAGG' : '§§ 16, 18 Abs 1 Z 1 FAGG'};{' '}
-                      <TabLink to="/lizenz#widerruf">Widerrufsbelehrung</TabLink>)
-                    </span>
-                  </CheckBox>
-                )}
+                <CheckBox id="co-fagg" checked={form.fagg} onChange={(v) => set('fagg', v)} error={err('co-fagg')}>
+                  {FAGG}{' '}
+                  <span className={styles.ref}>
+                    (§ 18 Abs 1 Z 11 FAGG; <TabLink to="/lizenz#widerruf">Widerrufsbelehrung</TabLink>)
+                  </span>
+                </CheckBox>
                 <CheckBox
                   id="co-newsletter"
                   optional
@@ -399,7 +390,7 @@ export default function Checkout() {
 
               <div>
                 <Button type="submit" variant="primary" size="lg">
-                  {plan.price > 0 ? 'Zahlungspflichtig bestellen' : 'Demo kostenlos anfordern'}
+                  Zahlungspflichtig bestellen
                 </Button>
                 <p className={`field-hint ${styles.after}`}>
                   Demo: Es wird keine Zahlung ausgelöst und es werden keine Daten übertragen.

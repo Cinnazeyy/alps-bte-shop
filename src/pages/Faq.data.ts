@@ -1,5 +1,5 @@
 import type { AccordionItem } from '@/components/Accordion';
-import { DISCLAIMERS, EMAILS } from '@/data/site';
+import { DISCLAIMERS, EMAILS, PRODUCT } from '@/data/site';
 
 export interface FaqCategory {
   id: 'produkt' | 'recht' | 'technik';
@@ -24,7 +24,11 @@ export const FAQ: FaqCategory[] = [
       },
       {
         q: 'Welche Regionen sind abgedeckt?',
-        a: 'Österreich, die Schweiz und Liechtenstein. Die kostenlose Demo ist auf eine kleine Region begrenzt. Welche Datenquelle wo genutzt wird, steht auf der Seite „Datenquellen“.',
+        a: 'Österreich, die Schweiz und Liechtenstein. Welche Datenquelle wo genutzt wird, steht auf der Seite „Datenquellen“.',
+      },
+      {
+        q: 'Gibt es ein Abo oder eine kostenlose Version?',
+        a: `Nein. ${PRODUCT.name} ist ein Einmalkauf zu ${PRODUCT.priceLabel} – ohne Abo, ohne Kündigung und ohne Gratis-Version. Enthalten sind Installer, Server, API-Key, 12 Monate Updates und E-Mail-Support.`,
       },
       {
         q: 'Ist das ein offizielles Minecraft- oder BuildTheEarth-Produkt?',
@@ -39,7 +43,7 @@ export const FAQ: FaqCategory[] = [
     items: [
       {
         q: 'Darf ich Terrain kommerziell nutzen?',
-        a: 'Das hängt vom Plan ab: Demo, World Pack und Explorer sind nur für private, nicht kommerzielle Nutzung. Builder erlaubt eine kleine, Studio die kommerzielle Nutzung; größere Projekte regeln wir individuell. Die genauen Grenzen stehen unter „Lizenz & AGB“.',
+        a: 'Nicht ohne Weiteres: Die Lizenz gilt für private, nicht-kommerzielle Nutzung auf einem eigenen Server. Kommerzielle Nutzung ist nur nach Anfrage und gesonderter Vereinbarung möglich. Details unter „Lizenz & AGB“.',
       },
       {
         q: 'Darf ich die Welt oder den Installer weiterverkaufen?',
@@ -50,8 +54,8 @@ export const FAQ: FaqCategory[] = [
         a: `Als Verbraucher:in hast du grundsätzlich 14 Tage Widerrufsrecht. Bei digitalen Inhalten erlischt es, wenn du im Checkout ausdrücklich der Lieferung vor Fristablauf zustimmst und bestätigst, dass du dadurch dein Widerrufsrecht verlierst (§ 18 Abs 1 Z 11 FAGG). Den Widerruf erklärst du per E-Mail an ${EMAILS.office} oder per Post, zum Beispiel mit dem Muster-Widerrufsformular unter „Lizenz & AGB“.`,
       },
       {
-        q: 'Wie kündige ich ein Abo?',
-        a: `API-Abos sind monatlich zum Ende des Abrechnungszeitraums kündbar – per E-Mail an ${EMAILS.office}. Danach wird der API-Key deaktiviert. Das World Pack ist eine Einmalzahlung und muss nicht gekündigt werden.`,
+        q: 'Wie lange funktioniert mein API-Key?',
+        a: 'Unbefristet, solange wir das Angebot betreiben, im Rahmen des Fair-Use-Kontingents. Eine Einstellung kündigen wir mindestens 3 Monate vorher an; bei Verstößen gegen die Lizenz kann der Key gesperrt werden.',
       },
       {
         q: 'Unter welchen Lizenzen stehen die Geodaten?',
@@ -59,7 +63,7 @@ export const FAQ: FaqCategory[] = [
       },
       {
         q: 'Was passiert mit meinen Daten?',
-        a: 'Dein Minecraft-Server läuft bei dir – Spielerdaten erhalten wir nicht. Wir verarbeiten nur, was für Bestellung, Rechnung, API-Abrechnung und Support nötig ist; Details in der „Datenschutzerklärung“. Im Demo-Shop werden keine Daten übermittelt.',
+        a: 'Dein Minecraft-Server läuft bei dir – Spielerdaten erhalten wir nicht. Wir verarbeiten nur, was für Bestellung, Rechnung, API-Betrieb und Support nötig ist; Details in der „Datenschutzerklärung“. Im Demo-Shop werden keine Daten übermittelt.',
       },
     ],
   },
@@ -74,7 +78,7 @@ export const FAQ: FaqCategory[] = [
       },
       {
         q: 'Wie funktioniert die API?',
-        a: 'Du authentifizierst dich mit deinem persönlichen API-Key und rufst Kacheln für Terrain, Gebäude, Straßen, Wasser und Seegründe ab. Der Key wird auf der Bestellbestätigung angezeigt und per E-Mail zugeschickt. Jeder Plan hat eine monatliche Quote; Details auf der Seite „API“.',
+        a: `Du authentifizierst dich mit deinem persönlichen API-Key und rufst Kacheln für Terrain, Gebäude, Straßen, Wasser und Seegründe ab. Der Key wird auf der Bestellbestätigung angezeigt und per E-Mail zugeschickt. Kontingent: ${PRODUCT.fairUse}; Details auf der Seite „API“.`,
       },
     ],
   },
