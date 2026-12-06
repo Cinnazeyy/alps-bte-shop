@@ -1,4 +1,4 @@
-// Design tokens + mixins. Injected into every SCSS file via vite.config.ts —
+// Design tokens + mixins. Injected into every SCSS file via vite.config.ts.
 // keep this file free of CSS output (variables, functions and mixins only).
 @use 'sass:map';
 @use 'sass:math';
@@ -99,7 +99,7 @@ $bp: (
   white-space: nowrap;
 }
 
-// DESIGN.md §5 — Heading highlight bar.
+// DESIGN.md §5: Heading highlight bar.
 // Bar height = cap height of the text (Inter cap height ≈ 0.727em), shifted
 // down by half that height. Flush on the aligned side, extended on the other.
 // Works on an inline element and survives line wraps (box-decoration-break).

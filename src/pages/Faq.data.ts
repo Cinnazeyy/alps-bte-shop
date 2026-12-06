@@ -28,7 +28,7 @@ export const FAQ: FaqCategory[] = [
       },
       {
         q: 'Gibt es ein Abo oder eine kostenlose Version?',
-        a: `Nein. ${PRODUCT.name} ist ein Einmalkauf zu ${PRODUCT.priceLabel} – ohne Abo, ohne Kündigung und ohne Gratis-Version. Enthalten sind Installer, Server, API-Key, 12 Monate Updates und E-Mail-Support.`,
+        a: `Nein. ${PRODUCT.name} ist ein Einmalkauf zu ${PRODUCT.priceLabel}. Es gibt kein Abo, keine Kündigung und keine Gratis-Version. Enthalten sind Installer, Server, API-Key, 12 Monate Updates und E-Mail-Support.`,
       },
       {
         q: 'Ist das ein offizielles Minecraft- oder BuildTheEarth-Produkt?',
@@ -63,7 +63,7 @@ export const FAQ: FaqCategory[] = [
       },
       {
         q: 'Was passiert mit meinen Daten?',
-        a: 'Dein Minecraft-Server läuft bei dir – Spielerdaten erhalten wir nicht. Wir verarbeiten nur, was für Bestellung, Rechnung, API-Betrieb und Support nötig ist; Details in der „Datenschutzerklärung“. Im Demo-Shop werden keine Daten übermittelt.',
+        a: 'Dein Minecraft-Server läuft bei dir. Spielerdaten erhalten wir nicht. Wir verarbeiten nur, was für Bestellung, Rechnung, API-Betrieb und Support nötig ist; Details in der „Datenschutzerklärung“. Im Demo-Shop werden keine Daten übermittelt.',
       },
     ],
   },

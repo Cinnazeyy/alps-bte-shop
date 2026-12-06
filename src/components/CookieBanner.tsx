@@ -43,11 +43,11 @@ export function CookieBanner() {
           <fieldset className={styles.cats}>
             <legend>Kategorien</legend>
             <label>
-              <input type="checkbox" checked disabled /> <span><strong>Essenziell</strong> – immer aktiv (Consent-Speicherung)</span>
+              <input type="checkbox" checked disabled /> <span><strong>Essenziell</strong>: immer aktiv (Consent-Speicherung)</span>
             </label>
             <label>
               <input type="checkbox" checked={analytics} onChange={(e) => setAnalytics(e.target.checked)} />{' '}
-              <span><strong>Analyse</strong> – anonyme Reichweitenmessung (Matomo, Demo)</span>
+              <span><strong>Analyse</strong>: anonyme Reichweitenmessung (Matomo, Demo)</span>
             </label>
           </fieldset>
         )}

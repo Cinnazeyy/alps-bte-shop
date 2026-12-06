@@ -13,7 +13,7 @@ export function Footer() {
         <div className={styles.brand}>
           <Logo size={46} />
           <p>
-            Alps BTE Terrain – ein Angebot des Vereins Alps BTE, ZVR {VEREIN.zvr}, Sitz {VEREIN.seat}.
+            Alps BTE Terrain ist ein Angebot des Vereins Alps BTE, ZVR {VEREIN.zvr}, Sitz {VEREIN.seat}.
           </p>
         </div>
 

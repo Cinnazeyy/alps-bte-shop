@@ -140,9 +140,10 @@ export default function UeberUns() {
               <span className={styles.markType}>1 · Wortmarke</span>
               <h3>„ALPS BTE“</h3>
               <p>
-                „Alps“ steht für den Alpenraum, „BTE“ für BuildTheEarth – der Name unseres regionalen Teams. Wir verwenden ihn für
-                den Verein und die Produktfamilie („Alps BTE Terrain“), im Header und auf Rechnungen. Geschützt wäre die
-                Buchstabenfolge unabhängig von Schrift und Farbe; „Alps“ allein ist beschreibend.
+                „Alps“ steht für den Alpenraum, „BTE“ für BuildTheEarth. Zusammen bilden sie den Namen unseres regionalen
+                Teams. Wir verwenden ihn für den Verein und die Produktfamilie („Alps BTE Terrain“), im Header und auf
+                Rechnungen. Geschützt wäre die Buchstabenfolge unabhängig von Schrift und Farbe; „Alps“ allein ist
+                beschreibend.
               </p>
             </li>
 
@@ -160,7 +161,7 @@ export default function UeberUns() {
               <p>
                 Der Würfel steht für das Bauen in Blöcken, die drei Flächen für Österreich, die Schweiz und Liechtenstein. Die
                 sechseckige Form fasst sie zu einer Region zusammen. Verwendet als Signet ohne Schriftzug: Favicon, Installer,
-                Dokumentation – eine eigene Gestaltung ohne Minecraft-Texturen.
+                Dokumentation. Die Gestaltung kommt ohne Minecraft-Texturen aus.
               </p>
             </li>
 
@@ -194,7 +195,7 @@ export default function UeberUns() {
             title="Zuordnung zu"
             highlight="Nizza-Klassen."
             id="nizza-h"
-            lead="Alle drei Marken ordnen wir denselben vier Klassen zu – dort, wo Terrain tatsächlich angeboten wird."
+            lead="Alle drei Marken ordnen wir denselben vier Klassen zu. Maßgeblich ist, wo Terrain tatsächlich angeboten wird."
           />
           <div className="table-wrap" tabIndex={0} role="region" aria-label="Nizza-Klassen der Marken">
             <table className="table">

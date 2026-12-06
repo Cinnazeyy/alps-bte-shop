@@ -12,7 +12,7 @@ const COUNTRIES = ['Österreich', 'Deutschland', 'Anderes EU-Land', 'Schweiz', '
 const VAT = Math.round((PRODUCT.priceEUR - PRODUCT.priceEUR / 1.2) * 100) / 100;
 const PRICE = { total: eur(PRODUCT.priceEUR), tax: `inkl. ${eur(VAT)} USt. (20 %)` };
 
-/** Fake API key – random, generated locally, never sent anywhere. */
+/** Fake API key, random, generated locally, never sent anywhere. */
 function demoKey() {
   const bytes = new Uint8Array(12);
   crypto.getRandomValues(bytes);
@@ -158,7 +158,7 @@ export default function Checkout() {
 
   return (
     <>
-      <PageHero title="Checkout" lead={`${PRODUCT.name} – Einmalkauf. Alles in diesem Demo-Shop ist simuliert.`} />
+      <PageHero title="Checkout" lead={`${PRODUCT.name}: Einmalkauf. Alles in diesem Demo-Shop ist simuliert.`} />
 
       <section className="section" aria-label="Bestellung">
         <div className="container container--narrow">
@@ -303,7 +303,7 @@ export default function Checkout() {
                     Zahlungsart<span aria-hidden="true"> *</span>
                   </legend>
                   <p id="pay-hint" className="field-hint">
-                    Demo – keine Zahlungsdaten. Es werden keine Karten- oder Kontodaten abgefragt oder übertragen.
+                    Dies ist eine Demo ohne Zahlungsdaten. Es werden keine Karten- oder Kontodaten abgefragt oder übertragen.
                   </p>
                   {err('pay-card') && (
                     <p id="pay-error" className="field-error">

@@ -51,7 +51,7 @@ function Sec({ id, n, title, mock, children }: { id: string; n: number; title: s
     <section id={id} aria-labelledby={`${id}-h`}>
       <h2 id={`${id}-h`}>
         {n}. {title}
-        {mock && <span className={styles.tag}>(im Demo-Shop simuliert – keine Datenerhebung)</span>}
+        {mock && <span className={styles.tag}>(im Demo-Shop simuliert, keine Datenerhebung)</span>}
       </h2>
       {children}
     </section>
@@ -62,7 +62,7 @@ const MAIL = <a href={`mailto:${EMAILS.privacy}?subject=Datenschutz`}>{EMAILS.pr
 
 function ConsentStatus() {
   const { consent } = useConsent();
-  if (!consent) return <p className={styles.status}>Noch keine Auswahl gespeichert – optionale Dienste sind aus.</p>;
+  if (!consent) return <p className={styles.status}>Noch keine Auswahl gespeichert. Optionale Dienste sind aus.</p>;
   return (
     <p className={styles.status}>
       Deine Auswahl: Analyse <strong>{consent.analytics ? 'erlaubt' : 'abgelehnt'}</strong>.
@@ -164,8 +164,8 @@ export default function Datenschutz() {
         <Sec id="cookies" n={7} title="Cookies, lokale Speicherung und Analyse">
           <p>
             Die Website setzt <strong>keine eigenen Cookies</strong>. Im <code>localStorage</code> speichern wir nur deine
-            Datenschutz-Auswahl (<code>alpsbte_consent_v1</code>) – technisch notwendig nach § 165 Abs 3 TKG 2021, bis du
-            sie änderst oder löschst.
+            Datenschutz-Auswahl (<code>alpsbte_consent_v2</code>). Diese Speicherung ist technisch notwendig nach § 165
+            Abs 3 TKG 2021 und bleibt, bis du sie änderst oder löschst.
           </p>
           <p>
             <strong>Analyse:</strong> Derzeit ist kein Analyse-Tool eingebunden. Geplant ist ein selbst gehostetes{' '}
@@ -198,8 +198,8 @@ export default function Datenschutz() {
         <Sec id="empfaenger" n={10} title="Empfänger und Drittlandübermittlung">
           <p>Wir verkaufen keine Daten. Empfänger (Auftragsverarbeiter mit Vertrag nach Art. 28 DSGVO, wo zutreffend):</p>
           <ul>
-            <li>Cloudflare, Inc. (USA) – Hosting;</li>
-            <li>E-Mail-Provider (EU) – Anfragen;</li>
+            <li>Cloudflare, Inc. (USA) für Hosting;</li>
+            <li>E-Mail-Provider (EU) für Anfragen;</li>
             <li>geplant: Stripe Payments Europe (IE), PayPal Europe (LU), Bank (AT), Newsletter-Dienst (EU);</li>
             <li>Steuerberatung und Finanzbehörden bei gesetzlicher Pflicht.</li>
           </ul>
@@ -218,7 +218,7 @@ export default function Datenschutz() {
             Monats.
           </p>
           <p>
-            Beschwerde (Art. 77 DSGVO): <strong>Österreichische Datenschutzbehörde</strong>, Barichgasse 40–42, 1030
+            Beschwerde (Art. 77 DSGVO): <strong>Österreichische Datenschutzbehörde</strong>, Barichgasse 40 bis 42, 1030
             Wien, <a href="mailto:dsb@dsb.gv.at">dsb@dsb.gv.at</a>,{' '}
             <ExternalLink href="https://www.dsb.gv.at">www.dsb.gv.at</ExternalLink>.
           </p>

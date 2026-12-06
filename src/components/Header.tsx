@@ -23,7 +23,7 @@ export function Header() {
       <div className={styles.inner}>
         <Link to="/" className={styles.brand}>
           <Logo size={38} />
-          <span className="visually-hidden"> – zur Startseite</span>
+          <span className="visually-hidden">, zur Startseite</span>
         </Link>
 
         <nav className={styles.nav} aria-label="Hauptnavigation">

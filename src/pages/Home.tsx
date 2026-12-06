@@ -45,24 +45,23 @@ export default function Home() {
           src="/img/home/hero.webp"
           width={1920}
           height={1080}
-          alt="Minecraft-Nachbau einer Alpenstadt bei tiefstehender Sonne – Beispiel aus dem Alps-BTE-Community-Server"
+          alt="Beispiel Minecraft-Nachbau von Lausanne Altstadt aus dem Alps BTE Community Server"
           fetchPriority="high"
         />
         <div className={styles.heroShade} />
         <div className={`container ${styles.heroInner}`}>
           <h1 id="home-title">
-            Die echten Alpen. <span className="hl">In deiner Welt.</span>
+            Unsere Länder. In Minecraft. <span className="hl">Block für Block.</span>
           </h1>
           <p className={styles.heroLead}>
-            Österreich, die Schweiz und Liechtenstein im Maßstab 1:1 aus offenen Geodaten – auf deinem eigenen
-            Minecraft-Server.
+            Österreich, die Schweiz und Liechtenstein im Maßstab 1:1 aus offenen Geodaten generiert in Minecraft
           </p>
           <div className={styles.heroCtas}>
             <Button to="/produkt" size="lg" iconRight={<ArrowRight aria-hidden="true" />}>
               Produkt ansehen
             </Button>
             <Button to="/checkout" size="lg" variant="outline-light">
-              Jetzt kaufen – 15 €
+              Jetzt kaufen für 15 €
             </Button>
           </div>
           <p className={styles.heroCaption}>
@@ -86,7 +85,7 @@ export default function Home() {
             ))}
           </ul>
           <p className={styles.note}>
-            <strong>Die Welt ist leer – keine Builds enthalten.</strong> Gelände, Gebäudehüllen, Straßen und Gewässer
+            <strong>Die Welt ist leer: keine Builds enthalten.</strong> Gelände, Gebäudehüllen, Straßen und Gewässer
             entstehen aus Geodaten. {DISCLAIMERS.minecraft}
           </p>
 

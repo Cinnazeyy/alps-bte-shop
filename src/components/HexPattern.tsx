@@ -15,7 +15,7 @@ interface Props {
 }
 
 /**
- * DESIGN.md §4 — honeycomb of thin, vertically oriented (pointy-top) hexagon
+ * DESIGN.md §4: honeycomb of thin, vertically oriented (pointy-top) hexagon
  * outlines. The grid pitch stays fixed by `r`; `gap` shrinks the drawn hexagons
  * inside their cells, so the pattern covers the same area with more air between cells.
  */

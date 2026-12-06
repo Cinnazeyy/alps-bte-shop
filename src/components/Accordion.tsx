@@ -30,7 +30,14 @@ export function Accordion({ items }: { items: AccordionItem[] }) {
                 <Plus aria-hidden="true" />
               </button>
             </h3>
-            <div id={`${id}-p`} role="region" aria-labelledby={`${id}-b`} className={styles.panel}>
+            <div
+              id={`${id}-p`}
+              role="region"
+              aria-labelledby={`${id}-b`}
+              aria-hidden={!isOpen}
+              inert={!isOpen}
+              className={styles.panel}
+            >
               <div>
                 <p>{it.a}</p>
               </div>

@@ -45,7 +45,7 @@ export default function Barrierefreiheit() {
             Der Verein {VEREIN.name} („{VEREIN.short}“) ist bemüht, seine Website nach den{' '}
             <ExternalLink href="https://www.w3.org/TR/WCAG22/">WCAG 2.2</ExternalLink> (Stufe AA) bzw. EN 301 549
             barrierefrei zu gestalten. Die Erklärung gilt für die Website und den Demo-Shop „Alps BTE Terrain“ mit allen
-            Unterseiten, Formularen und dem Checkout – nicht für das Spiel Minecraft selbst. Sie folgt dem Aufbau der
+            Unterseiten, Formularen und dem Checkout, aber nicht für das Spiel Minecraft selbst. Sie folgt dem Aufbau der
             Mustererklärung nach dem Web-Zugänglichkeits-Gesetz (WZG).
           </p>
         </Sec>

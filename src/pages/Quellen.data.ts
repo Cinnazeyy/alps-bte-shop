@@ -25,7 +25,7 @@ export const LICENSE_LIST: { key: LicenseKey; label: string }[] = [
 
 export const GEO_SOURCES: { source: string; use: string; license: string; key: LicenseKey; attribution: string }[] = [
   {
-    source: 'swisstopo – swissALTI3D, swissBUILDINGS3D 3.0, swissTLM3D, swissBATHY3D',
+    source: 'swisstopo: swissALTI3D, swissBUILDINGS3D 3.0, swissTLM3D, swissBATHY3D',
     use: 'Gelände, Gebäude, Straßen/Gewässer, Seegründe (CH, LI)',
     license: 'OGD swisstopo',
     key: 'swisstopo',
@@ -39,11 +39,11 @@ export const GEO_SOURCES: { source: string; use: string; license: string; key: L
     attribution: 'Datenquelle: basemap.at',
   },
   {
-    source: 'Stadt Wien – Generalisiertes Dachmodell (LOD2.1)',
+    source: 'Stadt Wien: Generalisiertes Dachmodell (LOD2.1)',
     use: 'Gebäudedächer in Wien',
     license: 'CC BY 4.0',
     key: 'ccby',
-    attribution: '© Stadt Wien – data.wien.gv.at',
+    attribution: '© Stadt Wien (data.wien.gv.at)',
   },
   {
     source: 'OpenStreetMap',
@@ -68,7 +68,7 @@ export const MEDIA: { medium: string; type: string; rights: string; key?: Licens
   { medium: 'Schrift Inter (selbst gehostet)', type: 'Schrift', rights: '© Rasmus Andersson, SIL OFL 1.1', key: 'ofl' },
   { medium: 'Icons (lucide-react)', type: 'Grafik (SVG)', rights: '© Lucide Contributors, ISC', key: 'isc' },
   { medium: 'Texte aller Seiten', type: 'Text', rights: '© Alps BTE, eigene Texte' },
-  { medium: 'Video und Audio', type: '–', rights: 'keine Video- oder Audiodateien verwendet' },
+  { medium: 'Video und Audio', type: 'nicht vorhanden', rights: 'keine Video- oder Audiodateien verwendet' },
 ];
 
 export const OSS: { name: string; license: string; holder: string; note: string; href: string }[] = [

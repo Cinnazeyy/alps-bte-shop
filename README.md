@@ -41,8 +41,8 @@ npx wrangler pages deploy dist --project-name alps-bte-shop --branch main
 ## Struktur
 
 - `src/data/site.ts` – zentrale Fakten (Verein, Adresse, E-Mails, Preise, Disclaimer)
-- `src/components/` – Layout, Header/Footer, Cookie-Banner + Consent (`localStorage: alpsbte_consent_v1`), Demo-Hinweis,
-  YouTube-2-Klick, Rechtstext-Layout
+- `src/components/` – Layout, Header/Footer, Cookie-Banner + Consent (`localStorage: alpsbte_consent_v2`), Demo-Hinweis,
+  Rechtstext-Layout
 - `src/pages/` – eine Datei pro Route
 - `public/img/` – Logo und Screenshots aus dem Alps-BTE-Community-Server (© Alps BTE; nicht Teil des Produkts)
 

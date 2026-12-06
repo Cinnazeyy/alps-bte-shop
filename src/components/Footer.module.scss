@@ -29,7 +29,7 @@
 .col {
   display: flex;
   flex-direction: column;
-  gap: $sp-3;
+  gap: $sp-4;
   h2 {
     @include eyebrow;
     color: $gray-400;
@@ -41,6 +41,10 @@
     text-decoration: none;
     font-size: $fs-sm;
     text-align: left;
+    min-height: 24px;
+    padding-block: 1px;
+    display: inline-flex;
+    align-items: center;
     &:hover {
       color: $white;
       text-decoration: underline;

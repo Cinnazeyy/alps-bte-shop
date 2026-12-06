@@ -1,4 +1,4 @@
-// Central facts about the operator and the shop. Pages import from here —
+// Central facts about the operator and the shop. Pages import from here;
 // never hard-code addresses, emails or prices elsewhere.
 
 export const VEREIN = {
@@ -11,7 +11,7 @@ export const VEREIN = {
   representative: 'Leon Louis Johannes Graber',
   representativeRole: 'Obmann',
   address: {
-    // Zustellanschrift laut Vereinsregister (dort: c/o Nikola Luca Satrapa – Name ohne Zustimmung nicht veröffentlicht)
+    // Zustellanschrift laut Vereinsregister (dort: c/o Nikola Luca Satrapa, Name ohne Zustimmung nicht veröffentlicht)
     co: 'Verein Alps BTE',
     street: 'Montleartstraße 1B/5/22',
     zip: '1140',
@@ -37,7 +37,7 @@ export const LINKS = {
 } as const;
 
 /**
- * Business model: exactly ONE offer – a one-time purchase (Einmalkauf), no subscriptions, no free tier.
+ * Business model: exactly ONE offer, a one-time purchase (Einmalkauf), no subscriptions, no free tier.
  * Price in EUR incl. 20 % Austrian USt. (OSS threshold of 10.000 € for EU B2C sales not exceeded → Austrian rate).
  */
 export const PRODUCT = {
@@ -48,7 +48,7 @@ export const PRODUCT = {
   includes: [
     'Installer für Windows, macOS und Linux (lädt Paper/FAWE von den offiziellen Quellen)',
     'Vorkonfigurierter Server mit TerraPlusMinus-Plugin und leerer Welt',
-    'Persönlicher API-Key – unbefristet, für die Dauer des Angebots, mit Fair-Use-Kontingent',
+    'Persönlicher API-Key (unbefristet für die Dauer des Angebots, mit Fair-Use-Kontingent)',
     'Updates für 12 Monate',
     'E-Mail-Support',
   ],
@@ -67,9 +67,9 @@ export const DISCLAIMERS = {
   minecraft:
     'Kein offizielles Minecraft-Produkt. Nicht von Mojang oder Microsoft genehmigt oder mit ihnen verbunden.',
   bte: 'Alps BTE ist ein regionales Team des BuildTheEarth-Projekts. Kein offizieller BuildTheEarth-Shop.',
-  build: 'Beispiel aus dem Alps-BTE-Community-Server – nicht im Produkt enthalten.',
+  build: 'Beispiel aus dem Alps-BTE-Community-Server. Nicht im Produkt enthalten.',
   geodata:
-    'Datenquellen: © swisstopo · © basemap.at (CC BY 4.0) · © Stadt Wien – data.wien.gv.at (CC BY 4.0) · © OpenStreetMap contributors (ODbL)',
+    'Datenquellen: © swisstopo · © basemap.at (CC BY 4.0) · © Stadt Wien (data.wien.gv.at, CC BY 4.0) · © OpenStreetMap contributors (ODbL)',
   demo:
     'Demo im Rahmen der Lehrveranstaltung „Daten- und Informatikrecht“ (TU Wien). Es werden keine echten Daten übermittelt, keine Zahlungen ausgeführt und keine API-Keys erzeugt.',
 } as const;

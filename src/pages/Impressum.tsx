@@ -57,7 +57,9 @@ export default function Impressum() {
               </dd>
               <dt>Vertretungsbefugt</dt>
               <dd>
-                {VEREIN.representativeRole} {VEREIN.representative}
+                {VEREIN.representativeRole} {VEREIN.representative}. Schriftliche Ausfertigungen des Vereins bedürfen
+                gemäß § 13 Abs 2 der Statuten der Unterschriften von Obmann/Obfrau und Schriftführer/in, in
+                Geldangelegenheiten von Obmann/Obfrau und Kassier/in.
               </dd>
               <dt>E-Mail</dt>
               <dd>{mail}</dd>
@@ -86,7 +88,7 @@ export default function Impressum() {
             <h2 id="gewerbe-h">Gewerbe, Umsatzsteuer und Aufsicht</h2>
             <dl>
               <dt>Gewerbeberechtigung</dt>
-              <dd>keine angegeben (Demo; vor echtem Betrieb zu prüfen) – Gewerbebehörde wäre der Magistrat der Stadt Wien</dd>
+              <dd>keine angegeben (Demo; vor echtem Betrieb zu prüfen). Gewerbebehörde wäre der Magistrat der Stadt Wien</dd>
               <dt>UID-Nummer</dt>
               <dd>keine angegeben; Preise in EUR inkl. 20 % USt.; Steuerstatus vor echtem Betrieb zu prüfen</dd>
               <dt>Aufsichtsbehörde</dt>

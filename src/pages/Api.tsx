@@ -14,7 +14,7 @@ const ENDPOINTS: [string, string, string][] = [
   ['/v1/roads/{z}/{x}/{y}', 'Straßen, Wege, Bahnen', 'swissTLM3D, basemap.at, OSM'],
   ['/v1/water/{z}/{x}/{y}', 'Seen, Flüsse, Uferlinien', 'swissTLM3D, OSM'],
   ['/v1/bathy/{z}/{x}/{y}', 'Seegründe', 'swissBATHY3D'],
-  ['/v1/health', 'Status der API', '–'],
+  ['/v1/health', 'Status der API', 'keine'],
 ];
 
 const EXAMPLE_RESPONSE = `GET /v1/terrain/12/2132/1442
@@ -23,7 +23,7 @@ const EXAMPLE_RESPONSE = `GET /v1/terrain/12/2132/1442
   "layer": "terrain",
   "source": ["swisstopo"],
   "license": ["OGD swisstopo"],
-  "attribution": "© swisstopo – swissALTI3D (OGD); Daten verändert",
+  "attribution": "© swisstopo, swissALTI3D (OGD); Daten verändert",
   "data": "base64-encoded-binary…"
 }`;
 
@@ -35,12 +35,12 @@ export default function Api() {
       <PageHero
         title="Terrain"
         highlight="API."
-        lead="Terrain, Gebäudehüllen, Straßen und Seegründe als Kacheln – abgerufen mit deinem API-Key."
+        lead="Terrain, Gebäudehüllen, Straßen und Seegründe als Kacheln. Du rufst sie mit deinem API-Key ab."
       />
 
       <section className="section" aria-labelledby="api-title">
         <div className="container container--narrow">
-          <DemoNotice>Demo-Dokumentation – es gibt keine echten Endpunkte, Keys oder Daten.</DemoNotice>
+          <DemoNotice>Demo-Dokumentation: Es gibt keine echten Endpunkte, Keys oder Daten.</DemoNotice>
 
           <div className={styles.block}>
             <SectionHeading id="api-title" title="Endpunkte" highlight="(Demo)" />
@@ -86,21 +86,21 @@ export default function Api() {
               <code>{EXAMPLE_RESPONSE}</code>
             </pre>
             <p>
-              <strong>Kontingent:</strong> {PRODUCT.fairUse} je API-Key; der Zugang ist im Einmalkauf enthalten – siehe{' '}
-              <Link to="/produkt#kaufen">Produkt & Preis</Link>.
+              <strong>Kontingent:</strong> {PRODUCT.fairUse} je API-Key. Der Zugang ist im Einmalkauf enthalten. Mehr
+              dazu unter <Link to="/produkt#kaufen">Produkt & Preis</Link>.
             </p>
             <p>
               <strong>Fehlercodes:</strong> <code>401</code> Key fehlt/ungültig · <code>403</code> Key gesperrt oder Region
               nicht abgedeckt · <code>429</code> Fair-Use-Kontingent überschritten · <code>500</code> Serverfehler.
             </p>
             <p>
-              <strong>Attribution:</strong> Jede Antwort nennt Quelle und Lizenz; bei öffentlicher Nutzung musst du
-              diese angeben, aus OpenStreetMap abgeleitete Daten unterliegen der ODbL 1.0 (Share-Alike) –{' '}
-              <Link to="/quellen#geodaten">alle Datenquellen</Link>.
+              <strong>Attribution:</strong> Jede Antwort nennt Quelle und Lizenz. Bei öffentlicher Nutzung musst du
+              beides angeben. Für aus OpenStreetMap abgeleitete Daten gilt zusätzlich die ODbL 1.0 (Share-Alike). Alle
+              Quellen findest du unter <Link to="/quellen#geodaten">Datenquellen</Link>.
             </p>
             <p>
               <strong>Datenschutz:</strong> Pro Anfrage protokollieren wir Key-ID, IP-Adresse, Zeitstempel, Endpunkt und
-              Datenvolumen (Logs 30 Tage) –{' '}
+              Datenvolumen. Die Logs bewahren wir 30 Tage auf. Details stehen in der{' '}
               <Link to="/datenschutz#api">Datenschutzerklärung, Abschnitt API</Link>.
             </p>
           </div>

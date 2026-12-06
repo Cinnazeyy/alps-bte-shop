@@ -154,7 +154,7 @@ export default function Lizenz() {
               Haftung nach dem Produkthaftungsgesetz (PHG) und andere zwingende Ansprüche bleiben unberührt.
             </li>
             <li>
-              <strong>Verbraucher:innen:</strong> Bei leichter Fahrlässigkeit haften wir – außer bei Personenschäden –
+              <strong>Verbraucher:innen:</strong> Bei leichter Fahrlässigkeit haften wir, außer bei Personenschäden,
               nicht für Folgeschäden und entgangenen Gewinn, soweit § 6 Abs 1 Z 9 KSchG dies zulässt.
             </li>
             <li>

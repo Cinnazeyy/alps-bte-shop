@@ -172,7 +172,7 @@ export default function Cookies() {
           </div>
           <p>
             Keine Werbe-Cookies, keine Cookie-Wall. Details:{' '}
-            <Link to="/datenschutz#cookies">Datenschutz – Cookies</Link>.
+            <Link to="/datenschutz#cookies">Datenschutz: Cookies</Link>.
           </p>
         </section>
       </div>

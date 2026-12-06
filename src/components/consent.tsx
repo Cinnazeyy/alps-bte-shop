@@ -41,7 +41,7 @@ export function ConsentProvider({ children }: { children: ReactNode }) {
     try {
       localStorage.setItem(CONSENT_KEY, JSON.stringify(value));
     } catch {
-      /* storage unavailable – keep in memory only */
+      /* storage unavailable; keep in memory only */
     }
     setConsent(value);
     setBannerOpen(false);

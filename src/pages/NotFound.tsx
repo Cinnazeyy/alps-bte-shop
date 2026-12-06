@@ -10,7 +10,7 @@ const LINKS = [
   { to: '/kontakt', label: 'Zum Kontakt', icon: Mail, primary: false },
 ];
 
-/** 404 – rendered for every unknown route (no redirect). */
+/** 404 page, rendered for every unknown route (no redirect). */
 export default function NotFound() {
   usePageTitle('Seite nicht gefunden');
   return (

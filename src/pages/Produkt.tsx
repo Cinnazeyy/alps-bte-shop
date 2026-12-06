@@ -13,18 +13,18 @@ const INCLUDED = [
   'Installer für Windows, macOS und Linux',
   'Paper-Server, vorbereitet (lädt Paper von der offiziellen Quelle)',
   'TerraPlusMinus-Plugin (MIT-Lizenz) und Configs',
-  'Leere Welt – keine Builds, nur die Landschaft',
-  `Persönlicher API-Key – unbefristet für die Dauer des Angebots, ${PRODUCT.fairUse}`,
+  'Leere Welt: keine Builds, nur die Landschaft',
+  `Persönlicher API-Key (unbefristet für die Dauer des Angebots, mit ${PRODUCT.fairUse})`,
   'Dokumentation, 12 Monate Updates und E-Mail-Support',
   'NOTICE-Datei mit allen Lizenzen und Attributionen',
 ];
 
 const EXCLUDED = [
   'Minecraft Java Edition (separat bei Mojang/Microsoft kaufen)',
-  'Hosting – der Server läuft bei dir',
-  'Community-Builds – die Welt ist leer',
-  'Rohdaten – nur API-Zugang im Rahmen der Lizenz',
-  'Bäume – in Version 1 deaktiviert',
+  'Hosting (der Server läuft bei dir)',
+  'Community-Builds (die Welt ist leer)',
+  'Rohdaten (nur API-Zugang im Rahmen der Lizenz)',
+  'Bäume (in Version 1 deaktiviert)',
 ];
 
 const REQUIREMENTS: [string, string, string][] = [
@@ -34,7 +34,7 @@ const REQUIREMENTS: [string, string, string][] = [
   ['Speicher', '2 GB frei', '10 GB frei'],
   ['Betriebssystem', 'Windows 10/11, macOS 12+, Linux', 'aktuelle Version'],
   ['Internet', 'für API und Downloads', 'Breitband'],
-  ['Bedrock Edition', 'nicht unterstützt', '–'],
+  ['Bedrock Edition', 'nicht unterstützt', 'keine'],
 ];
 
 const IMAGES = [
@@ -53,7 +53,7 @@ export default function Produkt() {
         lead="Ein Installer, eine leere Welt und ein API-Key: Österreich, die Schweiz und Liechtenstein als 1:1-Terrain auf deinem eigenen Minecraft-Server. Einmalig 15 €."
       >
         <Button to="/checkout" size="lg" iconRight={<ArrowRight aria-hidden="true" />}>
-          Jetzt kaufen – 15 €
+          Jetzt kaufen für 15 €
         </Button>
       </PageHero>
 
@@ -116,7 +116,12 @@ export default function Produkt() {
 
       <section className="section" aria-labelledby="examples-title">
         <div className="container">
-          <SectionHeading id="examples-title" title="So sieht es" highlight="aus" lead="Beispiele aus dem Alps-BTE-Community-Server – die Bauwerke sind nicht im Produkt enthalten." />
+          <SectionHeading
+            id="examples-title"
+            title="So sieht es"
+            highlight="aus"
+            lead="Beispiele aus dem Alps-BTE-Community-Server. Die Bauwerke sind nicht im Produkt enthalten."
+          />
           <ul className={styles.gallery}>
             {IMAGES.map((img) => (
               <li key={img.src}>

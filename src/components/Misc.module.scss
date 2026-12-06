@@ -73,6 +73,9 @@
   a {
     color: $gray-700;
     text-underline-offset: 3px;
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
     &:hover {
       color: $black;
       text-decoration-color: $red;

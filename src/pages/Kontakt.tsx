@@ -209,8 +209,8 @@ export default function Kontakt() {
                   <label htmlFor={fid('privacy')}>Ich habe die Datenschutzerklärung zur Kenntnis genommen.</label>
                 </div>
                 <p id={`${fid('privacy')}-hint`} className={`field-hint ${styles.checkHint}`}>
-                  Wir verarbeiten deine Angaben nur zur Bearbeitung deiner Anfrage (Art 6 Abs 1 lit b bzw. f DSGVO) – mehr dazu in
-                  der <Link to="/datenschutz#kontakt">Datenschutzerklärung</Link>.
+                  Wir verarbeiten deine Angaben nur zur Bearbeitung deiner Anfrage (Art 6 Abs 1 lit b bzw. f DSGVO). Mehr
+                  dazu in der <Link to="/datenschutz#kontakt">Datenschutzerklärung</Link>.
                 </p>
                 {errors.privacy && (
                   <p id={`${fid('privacy')}-error`} className={`field-error ${styles.checkHint}`}>
