@@ -209,7 +209,7 @@ export default function Widerruf() {
                       aria-describedby={`${fid('order')}-hint`}
                     />
                     <p id={`${fid('order')}-hint`} className="field-hint">
-                      Falls du sie zur Hand hast – zum Beispiel DEMO-2026-0042.
+                      Falls du sie zur Hand hast, zum Beispiel DEMO-2026-0042.
                     </p>
                   </div>
 

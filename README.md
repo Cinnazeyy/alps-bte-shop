@@ -1,7 +1,7 @@
 # Alps BTE Terrain – Demo-Webshop
 
-Mock-Webshop des Vereins **Alps BuildTheEarth – Virtueller Nachbau von Österreich, Schweiz und Liechtenstein**
-(ZVR 1028245614) für das Praxisbeispiel der VU *Daten- und Informatikrecht* (TU Wien, WS 2026).
+Demo-Webshop des Vereins **Alps BuildTheEarth – Virtueller Nachbau von Österreich, Schweiz und Liechtenstein**
+(ZVR 1028245614) im Rahmen eines Studienprojekts.
 
 Statische Single-Page-App (React 19, React Router 7, Vite 8, SCSS-Module). **Kein Backend**: Checkout,
 Kontaktformular und Cookie-Consent sind gemockt; es werden keine Daten übertragen, keine Zahlungen ausgeführt und keine
@@ -112,6 +112,6 @@ npx wrangler pages deploy dist --project-name alps-bte-shop --branch master
 
 ## Hinweise
 
-Studienarbeit, keine Rechtsberatung. Der Mock geht von der **Kleinunternehmerregelung** des Vereins aus
+Demo-/Studienprojekt, keine Rechtsberatung. Der Mock geht von der **Kleinunternehmerregelung** des Vereins aus
 (keine UID, keine USt.); vor einem echten Verkauf sind insbesondere Gewerbe-/Steuerstatus, Markenanmeldung,
 Rechte der Builder:innen an den Screenshots und die Datenschutz-Prozesse zu prüfen.

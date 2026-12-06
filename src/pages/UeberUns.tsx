@@ -108,7 +108,7 @@ export default function UeberUns() {
                 <div>
                   <dt>Geschäftsmodell</dt>
                   <dd>
-                    Einmalkauf: {PRODUCT.priceLabel}, keine Abos, kein Freemium. Details unter{' '}
+                    Einmalkauf: {PRODUCT.priceLabel}, kein Freemium. Details unter{' '}
                     <Link to="/produkt#kaufen">Produkt & Preis</Link>.
                   </dd>
                 </div>
@@ -157,18 +157,20 @@ export default function UeberUns() {
             <li className={styles.mark}>
               <div className={`${styles.specimen} ${styles.specimenDark}`}>
                 <img
-                  src={asset('/img/logo/logo.webp')}
-                  width={222}
-                  height={256}
-                  alt="Bildmarke von Alps BTE: ein Würfel in sechseckiger Silhouette, dessen drei Flächen die Flaggen von Österreich, der Schweiz und Liechtenstein zeigen"
+                  src={asset('/img/logo/logo.png')}
+                  width={512}
+                  height={592}
+                  alt="Bildmarke von Alps BTE: ein Würfel mit den Flaggen von Österreich, der Schweiz und Liechtenstein"
                 />
               </div>
               <span className={styles.markType}>2 · Bildmarke</span>
-              <h3>„Cube in Hexagon“</h3>
+              <h3>„Flaggenwürfel“</h3>
               <p>
-                Der Würfel steht für das Bauen in Blöcken, die drei Flächen für Österreich, die Schweiz und Liechtenstein. Die
-                sechseckige Form fasst sie zu einer Region zusammen. Verwendet als Signet ohne Schriftzug: Favicon, Installer,
-                Dokumentation. Die Gestaltung kommt ohne Minecraft-Texturen aus.
+                Der Würfel steht für das Bauen in Blöcken. Seine drei sichtbaren Flächen zeigen die Flaggen von Österreich, der
+                Schweiz und Liechtenstein. Verwendet als Signet ohne Schriftzug: Favicon, Installer, Dokumentation. Die
+                Blocktexturen stammen aus dem MIT-lizenzierten Projekt{' '}
+                <ExternalLink href="https://github.com/Decking-dsi/mc_vanilla_like">mc_vanilla_like</ExternalLink>;
+                offizielle Minecraft-Texturen werden nicht verwendet.
               </p>
             </li>
 

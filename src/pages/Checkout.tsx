@@ -460,7 +460,7 @@ export default function Checkout() {
                   </div>
                   <div>
                     <dt>Art</dt>
-                    <dd>Einmalkauf, kein Abo</dd>
+                    <dd>Einmalkauf</dd>
                   </div>
                   <div className={styles.total}>
                     <dt>Gesamtpreis</dt>

@@ -2,7 +2,7 @@
 // never hard-code addresses, emails or prices elsewhere.
 
 export const VEREIN = {
-  name: 'Alps BuildTheEarth – Virtueller Nachbau von Österreich, Schweiz und Liechtenstein',
+  name: 'Alps BuildTheEarth - Virtueller Nachbau von Österreich, Schweiz und Liechtenstein',
   short: 'Alps BTE',
   legalForm: 'Verein (nach dem Vereinsgesetz 2002)',
   zvr: '1028245614',
@@ -53,7 +53,7 @@ export const PRODUCT = {
   priceEUR: 15,
   priceLabel: '15 €',
   vatNote:
-    'Einmalzahlung, 15 €. Umsatzsteuer wird aufgrund der Kleinunternehmerregelung nicht ausgewiesen. Keine Versandkosten, kein Abo.',
+    'Einmalzahlung, 15 €. Umsatzsteuer wird aufgrund der Kleinunternehmerregelung nicht ausgewiesen. Keine Versandkosten.',
   includes: [
     'Installer für Windows, macOS und Linux (lädt Paper/FAWE von den offiziellen Quellen)',
     'Vorkonfigurierter Server mit TerraPlusMinus-Plugin und leerer Welt',
@@ -80,7 +80,7 @@ export const DISCLAIMERS = {
   geodata:
     'Datenquellen: © swisstopo · © basemap.at (CC BY 4.0) · © Stadt Wien (data.wien.gv.at, CC BY 4.0) · © OpenStreetMap contributors (ODbL)',
   demo:
-    'Demo im Rahmen der Lehrveranstaltung „Daten- und Informatikrecht“ (TU Wien). Es werden keine echten Daten übermittelt, keine Zahlungen ausgeführt und keine API-Keys erzeugt.',
+    'Es werden keine echten Daten übermittelt, keine Zahlungen ausgeführt und keine API-Keys erzeugt.',
 } as const;
 
 /** Main navigation (header). */

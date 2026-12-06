@@ -55,7 +55,7 @@ export default function Home() {
             Unsere Länder. <span className="hl">Block für Block.</span>
           </h1>
           <p className={styles.heroLead}>
-            Österreich, die Schweiz und Liechtenstein – im Maßstab 1:1 aus offenen Geodaten, auf deinem eigenen
+            Österreich, die Schweiz und Liechtenstein im Maßstab 1:1 aus offenen Geodaten, auf deinem eigenen
             Minecraft-Server.
           </p>
           <div className={styles.heroCtas}>
@@ -68,7 +68,7 @@ export default function Home() {
           </div>
           <p className={styles.heroCaption}>
             <Info aria-hidden="true" />
-            Bild: Doldenhorn (Schweiz) – Gelände generiert mit Alps BTE Terrain, ohne Bauwerke.
+            Bild: Doldenhorn (Schweiz). Gelände generiert mit Alps BTE Terrain, ohne Bauwerke.
           </p>
         </div>
       </section>

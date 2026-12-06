@@ -49,7 +49,7 @@ export function Footer() {
 
       <div className={`container ${styles.bottom}`}>
         <div className={styles.legal}>
-          <p>© {new Date().getFullYear()} Alps BTE · {DISCLAIMERS.demo}</p>
+          <p>© {new Date().getFullYear()} Alps BTE · Demo-Shop: {DISCLAIMERS.demo}</p>
           <p>{DISCLAIMERS.geodata}</p>
           <p>
             {DISCLAIMERS.minecraft} {DISCLAIMERS.bte}

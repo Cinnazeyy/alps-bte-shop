@@ -121,7 +121,7 @@ export default function Produkt() {
             id="examples-title"
             title="So sieht deine"
             highlight="Welt aus"
-            lead="Screenshots von Gelände, das mit Alps BTE Terrain aus Geodaten generiert wurde – ohne handgebaute Bauwerke."
+            lead="Screenshots von Gelände, das mit Alps BTE Terrain aus Geodaten generiert wurde. Handgebaute Bauwerke sind nicht enthalten."
           />
           <ul className={styles.gallery}>
             {IMAGES.map((img) => (
@@ -147,7 +147,7 @@ export default function Produkt() {
       <section className="section section--gray" aria-labelledby="kaufen-title" id="kaufen">
         <div className="container">
           <SectionHeading id="kaufen-title" title="Preis" highlight="und Kauf" />
-          <DemoNotice>Im Rahmen der LVA kommt kein Vertrag zustande und es wird nichts bezahlt.</DemoNotice>
+          <DemoNotice>Es kommt kein echter Vertrag zustande und es wird nichts bezahlt.</DemoNotice>
           <div className={styles.buy}>
             <article className={styles.card} aria-labelledby="produkt-name">
               <h3 id="produkt-name" className={styles.cardTitle}>

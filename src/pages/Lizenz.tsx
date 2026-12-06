@@ -49,8 +49,7 @@ export default function Lizenz() {
       />
       <LegalLayout toc={TOC} version="1.0 (Demo)">
         <DemoNotice>
-          Diese Bedingungen (zugleich AGB) gelten für den Demo-Shop der LVA „Daten- und Informatikrecht“ (TU Wien). Es
-          kommen keine echten Verträge zustande.
+          Diese Bedingungen (zugleich AGB) gelten nur für die Demo. Es kommen keine echten Verträge zustande.
         </DemoNotice>
 
         <Section id="anbieter" n={1} title="Lizenzgeber und Vertrag">
@@ -63,7 +62,7 @@ export default function Lizenz() {
             Gegenstand ist <strong>{PRODUCT.name}</strong> als <strong>Einmalkauf</strong> zum Preis von{' '}
             {PRODUCT.priceLabel}: Installer, vorkonfigurierter Server mit TerraPlusMinus und leerer Welt, ein
             persönlicher API-Key ({PRODUCT.fairUse}), Updates für 12 Monate und E-Mail-Support.
-            Es gibt kein Abo. Du erwirbst keine Minecraft-Lizenz, keine Rohdaten und keine Bauwerke vom
+            Der Kauf ist einmalig. Du erwirbst keine Minecraft-Lizenz, keine Rohdaten und keine Bauwerke vom
             Community-Server; Minecraft: Java Edition und einen Server brauchst du selbst.
           </p>
           <p>
@@ -109,7 +108,7 @@ export default function Lizenz() {
         <Section id="vorbehalt" n={3} title="Was beim Verein bleibt">
           <p>Alle nicht ausdrücklich eingeräumten Rechte bleiben bei uns oder den jeweiligen Rechteinhabern, insbesondere:</p>
           <ul>
-            <li>Marke „Alps BTE“, Logo (Cube im Hexagon), Farbe Alps Red und Shop-Design;</li>
+            <li>Marke „Alps BTE“, Logo (Flaggenwürfel), Farbe Alps Red und Shop-Design;</li>
             <li>Urheber- und Nutzungsrechte an Installer, Konfiguration, Terrain API, Dokumentation, Texten und Bildern;</li>
             <li>von uns aufbereitete Datenbestände, soweit geschützt;</li>
             <li>Rechte Dritter (z. B. Mojang/Microsoft an Minecraft, Geodatenanbieter, PaperMC).</li>

@@ -9,6 +9,7 @@ export const LICENSE_URLS = {
   gpl3: 'https://www.gnu.org/licenses/gpl-3.0.html',
   isc: 'https://opensource.org/license/isc-license-txt',
   minecraft: 'https://www.minecraft.net/de-de/usage-guidelines',
+  mcvanillalike: 'https://github.com/Decking-dsi/mc_vanilla_like',
 } as const;
 export type LicenseKey = keyof typeof LICENSE_URLS;
 
@@ -21,6 +22,7 @@ export const LICENSE_LIST: { key: LicenseKey; label: string }[] = [
   { key: 'isc', label: 'ISC License' },
   { key: 'ofl', label: 'SIL Open Font License 1.1' },
   { key: 'minecraft', label: 'Minecraft Usage Guidelines' },
+  { key: 'mcvanillalike', label: 'mc_vanilla_like (MIT)' },
 ];
 
 export const GEO_SOURCES: { source: string; use: string; license: string; key: LicenseKey; attribution: string }[] = [
@@ -58,7 +60,7 @@ const BUILD = '© Alps BTE / Builder:innen der Community; Nutzungsrechte vom Ver
 const TERRAIN = '© Alps BTE, eigene Screenshots des mit Alps BTE Terrain generierten Geländes; zugrunde liegende Geodaten siehe Tabelle oben (u. a. © swisstopo, © OpenStreetMap contributors)';
 
 export const MEDIA: { medium: string; type: string; rights: string; key?: LicenseKey }[] = [
-  { medium: 'Logo „Cube im Hexagon“ (/img/logo/logo.webp)', type: 'Grafik', rights: '© Alps BTE, alle Rechte vorbehalten' },
+  { medium: 'Logo „Flaggenwürfel“ (/img/logo/logo.png)', type: 'Grafik', rights: '© Alps BTE, eigene Gestaltung; Blocktexturen aus mc_vanilla_like (MIT)', key: 'mcvanillalike' },
   { medium: 'Favicon (/favicon.ico)', type: 'Grafik', rights: '© Alps BTE' },
   { medium: 'Hexagon-Muster, Hervorhebungsbalken, Markengrafiken', type: 'Grafik (SVG/CSS)', rights: '© Alps BTE, eigene Gestaltung' },
   { medium: 'Startseite und Seitenbanner: Doldenhorn (/img/terrain/doldenhorn.webp)', type: 'Bild (Screenshot)', rights: TERRAIN, key: 'minecraft' },
