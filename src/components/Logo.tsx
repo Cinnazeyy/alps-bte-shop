@@ -7,7 +7,7 @@ export function Logo({ size = 40, withText = true, invert = false }: { size?: nu
       <img src="/img/logo/logo.webp" width={Math.round(size * 0.867)} height={size} alt="" />
       {withText && (
         <span className={styles.word}>
-          Alps<span>BTE</span>
+          Alps <span>BTE</span>
         </span>
       )}
     </span>

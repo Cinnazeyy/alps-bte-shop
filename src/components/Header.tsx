@@ -35,8 +35,9 @@ export function Header() {
   return (
     <header className={`${styles.header} ${solid ? styles.solid : ''}`}>
       <div className={styles.inner}>
-        <Link to="/" className={styles.brand} aria-label="Alps BTE Terrain – Startseite">
+        <Link to="/" className={styles.brand}>
           <Logo size={38} />
+          <span className="visually-hidden"> – zur Startseite</span>
         </Link>
 
         <nav className={styles.nav} aria-label="Hauptnavigation">

@@ -1,0 +1,226 @@
+.grid {
+  display: grid;
+  gap: $sp-5;
+  margin-top: $sp-5;
+  grid-template-columns: minmax(0, 1fr);
+  @include up(md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.block {
+  margin-top: $sp-5;
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: $sp-4;
+  padding: $sp-5;
+  border: 2px solid $gray-200;
+  border-radius: $radius-lg;
+  background: $white;
+  min-width: 0;
+}
+.cardHead {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: $sp-2 $sp-4;
+}
+.cardTitle {
+  font-size: $fs-h4;
+  font-weight: 800;
+}
+.text,
+.hint {
+  font-size: $fs-sm;
+  color: $gray-700;
+  a {
+    font-weight: 700;
+    text-decoration-color: $red;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+    &:hover {
+      color: $red-dark;
+    }
+  }
+}
+.hint {
+  color: $gray-600;
+}
+.period {
+  font-size: $fs-sm;
+  color: $gray-600;
+  strong {
+    color: $black;
+  }
+}
+
+.dl {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  font-size: $fs-sm;
+  > div {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: $sp-1 $sp-4;
+    padding-block: $sp-2;
+    border-bottom: 1px solid $gray-200;
+  }
+  dt {
+    color: $gray-600;
+  }
+  dd {
+    margin: 0;
+    font-weight: 700;
+    text-align: right;
+  }
+}
+.pill {
+  display: inline-block;
+  padding: 0.1rem 0.6rem;
+  border-radius: 999px;
+  background: $black;
+  color: $white;
+  font-size: $fs-xs;
+  font-weight: 700;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $sp-2 $sp-3;
+}
+
+// ---- API key ----
+.keyLabel {
+  font-size: $fs-sm;
+  font-weight: 700;
+}
+.key {
+  display: block;
+  margin-top: -$sp-3;
+  padding: $sp-3 $sp-4;
+  background: $gray-900;
+  color: $white;
+  border-radius: $radius;
+  font-size: $fs-sm;
+  word-break: break-all;
+  letter-spacing: 0.02em;
+}
+
+// ---- Usage ----
+.usageGrid {
+  display: grid;
+  gap: $sp-5;
+  grid-template-columns: minmax(0, 1fr);
+  @include up(md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.usage {
+  display: flex;
+  flex-direction: column;
+  gap: $sp-2;
+}
+.usageHead {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: $sp-1 $sp-3;
+  font-size: $fs-sm;
+}
+.usageLabel {
+  font-weight: 700;
+}
+.usageValue {
+  color: $gray-700;
+}
+.bar {
+  height: 12px;
+  border-radius: 999px;
+  background: $gray-200;
+  border: 1px solid $gray-500;
+  overflow: hidden;
+  span {
+    display: block;
+    height: 100%;
+    background: $black;
+  }
+}
+
+// ---- Table ----
+.num {
+  text-align: right !important;
+  white-space: nowrap;
+}
+.linkBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: $sp-2;
+  min-height: 24px;
+  padding: $sp-1 0;
+  background: none;
+  border: 0;
+  font-weight: 700;
+  font-size: inherit;
+  white-space: nowrap;
+  text-decoration: underline;
+  text-decoration-color: $red;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  svg {
+    width: 16px;
+    height: 16px;
+  }
+  &:hover {
+    color: $red-dark;
+  }
+}
+
+.status {
+  font-size: $fs-sm;
+  font-weight: 700;
+  &:empty {
+    margin-top: -$sp-4; // cancel the flex gap while no message is shown
+  }
+}
+
+// ---- Dialog ----
+.dialog {
+  width: min(520px, calc(100vw - 2rem));
+  max-height: calc(100vh - 2rem);
+  overflow: auto;
+  border: 0;
+  border-top: 6px solid $red;
+  border-radius: $radius-lg;
+  padding: $sp-5;
+  color: $black;
+  background: $white;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+  &::backdrop {
+    background: rgba(0, 0, 0, 0.6);
+  }
+}
+.dialogTitle {
+  font-size: $fs-h4;
+  font-weight: 800;
+}
+.dialogBody {
+  margin-top: $sp-4;
+  display: flex;
+  flex-direction: column;
+  gap: $sp-3;
+  font-size: $fs-sm;
+  color: $gray-700;
+}
+.dialogActions {
+  margin-top: $sp-5;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: $sp-2 $sp-3;
+}
