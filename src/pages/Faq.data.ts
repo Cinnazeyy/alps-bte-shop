@@ -24,7 +24,7 @@ export const FAQ: FaqCategory[] = [
       },
       {
         q: 'Welche Regionen sind abgedeckt?',
-        a: 'Österreich, die Schweiz und Liechtenstein. Welche Datenquelle wo genutzt wird, steht auf der Seite „Datenquellen“.',
+        a: 'Die Geodaten decken Österreich, die Schweiz und Liechtenstein ab. Der Demo-Checkout verkauft derzeit nur nach Österreich, Deutschland und in andere EU-Länder; die Schweiz und Liechtenstein sind für diese Abgabe ausgeklammert.',
       },
       {
         q: 'Gibt es ein Abo oder eine kostenlose Version?',

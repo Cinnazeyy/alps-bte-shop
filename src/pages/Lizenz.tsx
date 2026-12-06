@@ -63,13 +63,18 @@ export default function Lizenz() {
             {PRODUCT.priceLabel}: Installer, vorkonfigurierter Server mit TerraPlusMinus und leerer Welt, ein
             persönlicher API-Key ({PRODUCT.fairUse}), Updates für 12 Monate und E-Mail-Support.
             Der Kauf ist einmalig. Du erwirbst keine Minecraft-Lizenz, keine Rohdaten und keine Bauwerke vom
-            Community-Server; Minecraft: Java Edition und einen Server brauchst du selbst.
+            Community-Server; Minecraft: Java Edition und die nötige Hardware/Infrastruktur brauchst du selbst.
           </p>
           <p>
-            Der Vertrag kommt zustande, wenn du im <Link to="/checkout">Checkout</Link> auf „Jetzt kaufen“ klickst und
-            wir per E-Mail bestätigen. Preise sind Endpreise in EUR; Umsatzsteuer wird aufgrund der
-            Kleinunternehmerregelung nicht ausgewiesen. „Verbraucher:in“ und „Unternehmer:in“ im Sinne des
+            Der Vertrag kommt zustande, wenn du im <Link to="/checkout">Checkout</Link> auf „Zahlungspflichtig
+            bestellen“ klickst und wir per E-Mail bestätigen. Preise sind Endpreise in EUR; Umsatzsteuer wird aufgrund
+            der Kleinunternehmerregelung nicht ausgewiesen. „Verbraucher:in“ und „Unternehmer:in“ im Sinne des
             § 1 KSchG; abweichende AGB von Unternehmer:innen gelten nur mit schriftlicher Zustimmung.
+          </p>
+          <p>
+            Die Zahlung erfolgt über die im Checkout angebotenen Zahlungsarten (Demo: Kreditkarte, PayPal, SEPA).
+            Digitale Inhalte werden unmittelbar nach der Bestellung bereitgestellt; Versandkosten fallen nicht an.
+            Vertragssprache ist Deutsch.
           </p>
         </Section>
 

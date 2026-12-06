@@ -24,8 +24,7 @@ export default function Impressum() {
         <div className="prose">
           <p className={styles.basis}>
             Informationen gemäß § 5 E-Commerce-Gesetz (ECG) und Offenlegung gemäß § 24 und § 25 Mediengesetz
-            (MedienG). Der Verein ist nicht im Firmenbuch eingetragen; Angaben nach § 14 Unternehmensgesetzbuch (UGB)
-            entfallen daher.
+            (MedienG).
           </p>
 
           <section aria-labelledby="inhaber-h">
@@ -102,8 +101,6 @@ export default function Impressum() {
               <dd>{VEREIN.vat}</dd>
               <dt>Aufsichtsbehörde</dt>
               <dd>Landespolizeidirektion Wien als Vereinsbehörde</dd>
-              <dt>Kammerzugehörigkeit</dt>
-              <dd>keine</dd>
               <dt>Rechtsvorschriften</dt>
               <dd>
                 <ExternalLink href={RIS.verg}>Vereinsgesetz 2002</ExternalLink>,{' '}

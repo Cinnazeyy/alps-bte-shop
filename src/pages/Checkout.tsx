@@ -413,7 +413,8 @@ export default function Checkout() {
                     ))}
                   </select>
                   <span id="co-country-hint" className="field-hint">
-                    Für die Rechnungsadresse. Preis: {TOTAL} einmalig.
+                    Für die Rechnungsadresse. Demo-Verkauf: Österreich, Deutschland und andere EU-Länder;
+                    Schweiz/Liechtenstein sind nicht enthalten. Preis: {TOTAL} einmalig.
                   </span>
                 </div>
               </fieldset>

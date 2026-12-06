@@ -67,14 +67,16 @@ export default function Quellen() {
               eine Visualisierung, kein amtliches Kartenwerk. OGD und CC BY 4.0 erlauben kommerzielle Nutzung mit
               Namensnennung und Änderungshinweis. Die ODbL verlangt zusätzlich Share-Alike für abgeleitete Datenbanken;
               solche Daten stellen wir auf Anfrage unter der ODbL bereit. Exklusive Rechte an den Rohdaten beanspruchen
-              wir nicht (siehe <Link to="/lizenz#rechte">Lizenz</Link>).
+              wir nicht (siehe <Link to="/lizenz#rechte">Lizenz</Link>). Soweit Datenbankherstellerrechte nach §§ 76c ff
+              UrhG bestehen, bleiben sie beim jeweiligen Anbieter; die Nutzung erfolgt im Rahmen der genannten Lizenzen.
             </p>
           </Sec>
 
           <Sec id="medien" title="Medien-Credits">
             <p>
-              Die Screenshots zeigen Bauwerke vom Alps-BTE-Community-Server; sie sind Beispiele und{' '}
-              <strong>nicht im Produkt enthalten</strong>. Die sichtbaren Minecraft-Texturen sind © Mojang; die Nutzung
+              Die Screenshots zeigen teils generiertes Terrain, teils Bauwerke vom Alps-BTE-Community-Server; die
+              Bauwerke sind Beispiele und <strong>nicht im Produkt enthalten</strong>. Die sichtbaren Minecraft-Texturen
+              sind © Mojang; die Nutzung
               erfolgt nach den <ExternalLink href={LICENSE_URLS.minecraft}>Minecraft Usage Guidelines</ExternalLink>.
             </p>
             <div className="table-wrap" tabIndex={0} role="region" aria-label="Tabelle: Medien-Credits">

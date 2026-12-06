@@ -23,7 +23,7 @@ const TOC: TocItem[] = [
   { id: 'bstats', label: 'bStats und PluginUpdater' },
   { id: 'empfaenger', label: 'Empfänger und Drittländer' },
   { id: 'rechte', label: 'Deine Rechte' },
-  { id: 'sonstiges', label: 'Sicherheit, Minderjährige, Änderungen' },
+  { id: 'sonstiges', label: 'Sicherheit, DSFA, KI-VO, Änderungen' },
 ];
 
 /** Compact Zweck / Daten / Rechtsgrundlage / Speicherdauer list for one processing activity. */
@@ -100,14 +100,18 @@ export default function Datenschutz() {
 
         <Sec id="hosting" n={2} title="Hosting und Server-Logs">
           <p>
-            Die Website wird über <strong>Cloudflare Pages</strong> (Cloudflare, Inc., USA) als Auftragsverarbeiter
-            ausgeliefert.
+            Die Website wird über <strong>GitHub Pages</strong> (GitHub, Inc., USA) ausgeliefert. GitHub verarbeitet beim
+            Abruf technische Verbindungsdaten; wir führen keine eigenen Server-Logs. Weitere Informationen in der{' '}
+            <ExternalLink href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">
+              GitHub-Datenschutzerklärung
+            </ExternalLink>
+            .
           </p>
           <Facts
             zweck="Auslieferung der Website, Abwehr von Angriffen, Fehleranalyse."
             daten="IP-Adresse, Zeitpunkt, aufgerufene URL, User-Agent, ggf. Referrer."
             grundlage="Art. 6 Abs 1 lit f DSGVO (sicherer Betrieb)."
-            dauer="höchstens 30 Tage; wir werten keine Logs personenbezogen aus."
+            dauer="nach den Aufbewahrungsfristen von GitHub; wir erhalten keine eigenen Server-Logs."
           />
         </Sec>
 
@@ -199,13 +203,13 @@ export default function Datenschutz() {
         <Sec id="empfaenger" n={10} title="Empfänger und Drittlandübermittlung">
           <p>Wir verkaufen keine Daten. Empfänger (Auftragsverarbeiter mit Vertrag nach Art. 28 DSGVO, wo zutreffend):</p>
           <ul>
-            <li>Cloudflare, Inc. (USA) für Hosting;</li>
+            <li>GitHub, Inc. (USA) für Hosting;</li>
             <li>E-Mail-Provider (EU) für Anfragen;</li>
             <li>geplant: Stripe Payments Europe (IE), PayPal Europe (LU), Bank (AT), Newsletter-Dienst (EU);</li>
             <li>Steuerberatung und Finanzbehörden bei gesetzlicher Pflicht.</li>
           </ul>
           <p>
-            Übermittlungen in die USA (Cloudflare, Stripe) stützen sich auf den Angemessenheitsbeschluss zum{' '}
+            Übermittlungen in die USA (GitHub, Stripe) stützen sich auf den Angemessenheitsbeschluss zum{' '}
             <strong>EU-US Data Privacy Framework</strong> (Art. 45 DSGVO), sonst auf Standardvertragsklauseln (Art. 46
             DSGVO). Daten werden gelöscht, sobald der Zweck wegfällt und keine Aufbewahrungspflicht besteht.
           </p>
@@ -225,7 +229,7 @@ export default function Datenschutz() {
           </p>
         </Sec>
 
-        <Sec id="sonstiges" n={12} title="Sicherheit, Minderjährige, Änderungen">
+        <Sec id="sonstiges" n={12} title="Sicherheit, DSFA, KI-VO, Änderungen">
           <ul>
             <li>
               <strong>Sicherheit (Art. 32 DSGVO):</strong> HTTPS, statische Seite ohne Datenbank, im Echtbetrieb gehashte
@@ -238,6 +242,14 @@ export default function Datenschutz() {
             </li>
             <li>
               <strong>Keine automatisierte Entscheidung</strong> und kein Profiling (Art. 22 DSGVO).
+            </li>
+            <li>
+              <strong>Datenschutz-Folgenabschätzung:</strong> Eine DSFA ist nicht erforderlich; es liegt keine
+              systematische umfangreiche Überwachung und keine Verarbeitung besonderer Datenkategorien vor.
+            </li>
+            <li>
+              <strong>KI-VO:</strong> Das Produkt ist kein KI-System im Sinne der KI-VO; die Weltgenerierung erfolgt
+              deterministisch aus Geodaten, nicht mit KI-Modellen.
             </li>
             <li>
               <strong>Änderungen:</strong> Wir passen die Erklärung bei neuen Prozessen oder Rechtslagen an; es gilt die

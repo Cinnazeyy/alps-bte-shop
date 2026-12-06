@@ -13,7 +13,7 @@ const CARDS = [
   {
     icon: Code2,
     title: 'Eigener Generator',
-    text: 'Unser Plug-in haben wir selbst entwickelt. Es erzeugt Terrain, Gebäudehüllen, Straßen und Gewässer direkt aus den Geodaten. TerraPlusMinus von Build the Earth Germany ist nur die Fork-Grundlage.',
+    text: 'Der Generator erzeugt Terrain, Gebäudehüllen, Straßen und Gewässer direkt auf deinem Server. Du kannst die Welt erkunden, ohne sie vorher selbst zu bauen.',
     link: { to: '/produkt', label: 'Zum Produkt' },
   },
   {

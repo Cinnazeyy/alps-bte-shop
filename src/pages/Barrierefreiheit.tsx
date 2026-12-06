@@ -91,7 +91,7 @@ export default function Barrierefreiheit() {
 
         <Sec id="erstellung" n={5} title="Erstellung dieser Erklärung">
           <p>
-            Erstellt am {LEGAL_DATE} durch Selbstbewertung nach WCAG 2.2 AA: automatisierte Tests (axe DevTools, WAVE,
+            Erstellt am {LEGAL_DATE} durch Selbstbewertung nach WCAG 2.2 AA: automatisierte Tests (axe DevTools,
             Lighthouse), manuelle Tastaturprüfung sowie Prüfung bei 200 %/400 % Zoom und 320 px Breite.
             Screenreader-Stichproben mit NVDA und VoiceOver sind für die finale Version vorgesehen. Überprüfung bei
             wesentlichen Änderungen, mindestens jährlich.
