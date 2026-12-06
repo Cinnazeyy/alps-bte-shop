@@ -38,15 +38,29 @@ export const LINKS = {
   odr: 'https://ec.europa.eu/consumers/odr',
 } as const;
 
-/** Pricing (demo values from the briefing, 10_OPEN_QUESTIONS.md). All prices incl. 20 % USt. */
-export const PLANS = [
-  { id: 'demo', name: 'Demo', price: 0, interval: 'einmalig', priceLabel: '0 €' },
-  { id: 'world', name: 'World Pack', price: 39, interval: 'einmalig', priceLabel: '39 €' },
-  { id: 'explorer', name: 'Explorer', price: 9.9, interval: 'Monat', priceLabel: '9,90 €' },
-  { id: 'builder', name: 'Builder', price: 24.9, interval: 'Monat', priceLabel: '24,90 €' },
-  { id: 'studio', name: 'Studio', price: 79, interval: 'Monat', priceLabel: '79 €' },
-] as const;
-export type PlanId = (typeof PLANS)[number]['id'];
+/**
+ * Business model: exactly ONE offer – a one-time purchase (Einmalkauf), no subscriptions, no free tier.
+ * EUR price incl. 20 % Austrian USt. (EU customers; OSS threshold of 10.000 € not exceeded → Austrian rate).
+ * CHF price for customers in Switzerland/Liechtenstein: final price, no Swiss MWST charged
+ * (worldwide turnover below the CHF 100.000 registration threshold – zu prüfen).
+ */
+export const PRODUCT = {
+  name: 'Alps BTE Terrain',
+  priceEUR: 15,
+  priceCHF: 15,
+  priceLabel: '15 € bzw. 15 CHF',
+  vatNote:
+    'Einmalzahlung. 15 € inkl. 20 % USt. für Kund:innen in der EU; 15 CHF Endpreis für Kund:innen in der Schweiz und in Liechtenstein (keine Schweizer MWST ausgewiesen). Keine Versandkosten, kein Abo.',
+  includes: [
+    'Installer für Windows, macOS und Linux (lädt Paper/FAWE von den offiziellen Quellen)',
+    'Vorkonfigurierter Server mit TerraPlusMinus-Plugin und leerer Welt',
+    'Persönlicher API-Key – unbefristet, für die Dauer des Angebots, mit Fair-Use-Kontingent',
+    'Updates für 12 Monate',
+    'E-Mail-Support',
+  ],
+  license: 'Private, nicht-kommerzielle Nutzung auf einem eigenen Server; kommerzielle Nutzung nur nach Anfrage.',
+  fairUse: '5 GB bzw. 100.000 Requests pro Monat (Fair Use)',
+} as const;
 
 /** Formats a euro amount the Austrian way: 24,90 €. */
 export const eur = (n: number) =>
