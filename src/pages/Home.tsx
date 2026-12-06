@@ -3,6 +3,7 @@ import { ArrowRight, Code2, Database, Download, Info } from 'lucide-react';
 import { usePageTitle } from '@/hooks/usePageTitle';
 import { asset } from '@/lib/asset';
 import { Button } from '@/components/Button';
+import { HexPattern } from '@/components/HexPattern';
 import { SectionHeading } from '@/components/SectionHeading';
 import { ExampleImage } from '@/components/ExampleImage';
 import { DISCLAIMERS } from '@/data/site';
@@ -50,6 +51,7 @@ export default function Home() {
           fetchPriority="high"
         />
         <div className={styles.heroShade} />
+        <HexPattern className={styles.heroHex} cols={5} rows={5} r={60} fade="left" />
         <div className={`container ${styles.heroInner}`}>
           <h1 id="home-title">
             Unsere Länder. <span className="hl">Block für Block.</span>
