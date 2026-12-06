@@ -3,8 +3,8 @@
 Mock-Webshop des Vereins **Alps BuildTheEarth – Virtueller Nachbau von Österreich, Schweiz und Liechtenstein**
 (ZVR 1028245614) für das Praxisbeispiel der VU *Daten- und Informatikrecht* (TU Wien, WS 2026).
 
-Statische Single-Page-App (React 19, React Router 7, Vite 8, SCSS-Module). **Kein Backend**: Checkout, Konto/API-Dashboard,
-Kontaktformular und Newsletter sind gemockt; es werden keine Daten übertragen, keine Zahlungen ausgeführt und keine
+Statische Single-Page-App (React 19, React Router 7, Vite 8, SCSS-Module). **Kein Backend**: Checkout,
+Kontaktformular und Cookie-Consent sind gemockt; es werden keine Daten übertragen, keine Zahlungen ausgeführt und keine
 API-Keys erzeugt. Das Design basiert auf der bestehenden Vereins-Website (`website-rework`, gleiche Tokens/Komponenten).
 
 ## Abdeckung der Aufgaben
